@@ -3,15 +3,15 @@
   "origin": "independent",
   "month": "2026-11",
   "id": "summary-2026-11",
-  "asOf": "2026-12-05",
-  "cutoff": "2026-12-05",
+  "asOf": "2026-12-07",
+  "cutoff": "2026-12-07",
   "headline": "수출 월간 신기록과 내수 조정 · 기준금리 인상 속 조달비 차별화",
   "metrics": [
     {
       "id": "provided-m-4-1",
       "category": "macro",
       "title": "수출액",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "1,216.4억 달러",
       "period": "2026-11",
       "published": "2026-12-01",
@@ -49,7 +49,7 @@
       ],
       "coverageStatus": "current",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-07",
       "tone": "positive",
       "history": {
         "previousLabel": "10월",
@@ -62,7 +62,7 @@
       "id": "provided-m-4-2",
       "category": "macro",
       "title": "코스피",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "5,221.17 pt",
       "period": "2026-11-30",
       "published": "2026-11-30",
@@ -91,7 +91,7 @@
       ],
       "coverageStatus": "current",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-07",
       "tone": "risk",
       "publicationDateStatus": "market_close",
       "history": {
@@ -105,7 +105,7 @@
       "id": "provided-m-4-3",
       "category": "macro",
       "title": "원/달러 환율",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "1,324.80원",
       "period": "2026-11-30",
       "published": "2026-11-30",
@@ -134,7 +134,7 @@
       ],
       "coverageStatus": "current",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-07",
       "publicationDateStatus": "market_close",
       "history": {
         "previousLabel": "10월 말",
@@ -147,7 +147,7 @@
       "id": "provided-m-4-4",
       "category": "macro",
       "title": "한은 경제전망",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "2026년 +3.9% · 2027년 +4.1%",
       "period": "2026/2027/2028 전망",
       "published": "2026-11-26",
@@ -174,7 +174,7 @@
       ],
       "coverageStatus": "reference",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-07",
       "displayNote": "2028년 전망 +3.0%. 전망 수정폭이며 월간 실적과 구분",
       "history": {
         "previousLabel": "8월 전망",
@@ -187,7 +187,7 @@
       "id": "provided-m-4-5",
       "category": "macro",
       "title": "산업활동",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "생산 −2.1% · 소매판매 −4.2% · 설비투자 −0.9%",
       "period": "2026-10",
       "published": "2026-11-30",
@@ -196,7 +196,7 @@
         "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156791335"
       },
       "deltaText": "전월 대비 생산·소매판매·설비투자 동반 감소",
-      "basis": "국가데이터처 10월 계절조정 월간 실적 · 12월 5일 기준 11월분 발표 없음",
+      "basis": "국가데이터처 10월 계절조정 실적 · 이번 달 발표 없음(11월분 12월 30일 예정)",
       "meaning": "9월 일시 확대 이후 생산·소비 조정",
       "impact": "업종별 주문·재고 실적과 분리 점검",
       "frequency": "monthly",
@@ -206,20 +206,24 @@
           "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156791335"
         },
         {
+          "name": "국가데이터처 12월 보도계획",
+          "url": "https://mods.go.kr/newsPln.es?mid=a10305000000&oa_mm=12"
+        },
+        {
           "name": "KDI · 10월 산업활동 재배포",
           "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=290396"
         }
       ],
       "coverageStatus": "prior",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-07",
       "tone": "risk"
     },
     {
       "id": "provided-m-4-6",
       "category": "macro",
       "title": "한·미 기준금리",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "한국 3.25% · 미국 3.75~4.00%",
       "period": "2026-11",
       "published": "2026-11-26",
@@ -250,7 +254,7 @@
       ],
       "coverageStatus": "current",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-07",
       "tone": "risk",
       "history": {
         "previousLabel": "10월 말",
@@ -264,7 +268,7 @@
       "id": "provided-m-4-7",
       "category": "macro",
       "title": "美 10년물 국채금리",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "4.93%",
       "period": "2026-11-30",
       "published": "2026-11-30",
@@ -293,7 +297,7 @@
       ],
       "coverageStatus": "current",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-07",
       "publicationDateStatus": "market_close",
       "history": {
         "previousLabel": "10월 말",
@@ -306,7 +310,7 @@
       "id": "provided-m-4-8",
       "category": "macro",
       "title": "美 PCE 물가",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "+3.8% · 근원 +3.3%",
       "period": "2026-10",
       "published": "2026-11-25",
@@ -315,7 +319,7 @@
         "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026"
       },
       "deltaText": "9월 대비 종합·근원 각각 +0.2%p",
-      "basis": "미 경제분석국 10월 PCE 전년동월비 · 11월분 12.23 예정",
+      "basis": "미 경제분석국 10월 PCE 전년동월비 · 이번 달 발표 없음(11월분 12월 23일 예정)",
       "meaning": "미국 소비 지출 기준 물가",
       "impact": "근원 물가의 하락 여부가 긴축 지속 판단에 중요",
       "frequency": "monthly",
@@ -331,7 +335,7 @@
       ],
       "coverageStatus": "prior",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-07",
       "tone": "risk",
       "history": {
         "previousLabel": "9월",
@@ -344,7 +348,7 @@
       "id": "provided-m-4-9",
       "category": "macro",
       "title": "나스닥 종합지수",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "24,479.21 pt",
       "period": "2026-11-30",
       "published": "2026-11-30",
@@ -373,7 +377,7 @@
       ],
       "coverageStatus": "current",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-07",
       "tone": "risk",
       "publicationDateStatus": "market_close",
       "history": {
@@ -388,7 +392,7 @@
       "id": "provided-m-4-10",
       "category": "macro",
       "title": "국제유가 (WTI)",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "82.77달러/배럴",
       "period": "2026-11-30",
       "published": "2026-12-02",
@@ -417,7 +421,7 @@
       ],
       "coverageStatus": "alternate",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-07",
       "displayNote": "미 EIA 쿠싱 현물 일별표에서 두 월말 동시 조회. 기존 10월 104.12달러는 선물 정산 비교값으로 별도 보존. EIA 표 발표일 12월 2일",
       "history": {
         "previousLabel": "10월 30일",
@@ -430,7 +434,7 @@
       "id": "provided-m-5-11",
       "category": "realestate",
       "title": "주택 매매가격",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "+0.31%",
       "period": "2026-11",
       "published": "2026-11-29",
@@ -461,7 +465,7 @@
       ],
       "coverageStatus": "current",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-07",
       "history": {
         "previousLabel": "10월",
         "previousValue": "+0.22%",
@@ -474,7 +478,7 @@
       "id": "provided-m-5-12",
       "category": "realestate",
       "title": "주택 매매 거래량",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "53,721건",
       "period": "2026-10",
       "published": "2026-11-30",
@@ -484,7 +488,7 @@
         "published": "2026-11-30"
       },
       "deltaText": "9월 48,997건 대비 +9.6%",
-      "basis": "국토교통부 전국 주택 매매 신고 기준 · 12월 5일 기준 11월분 발표 없음",
+      "basis": "국토교통부 10월 전국 주택 매매 신고 기준 · 이번 달 발표 없음(11월분)",
       "meaning": "거래 유동성 지표",
       "impact": "수도권 거래는 오히려 −1.7%",
       "frequency": "monthly",
@@ -507,19 +511,20 @@
       ],
       "coverageStatus": "prior",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-07",
       "history": {
         "previousLabel": "9월",
         "previousValue": "48,997건",
         "currentLabel": "10월",
         "change": "9월 48,997건 대비 +9.6%"
-      }
+      },
+      "displayNote": "국토교통부 10월 주택통계와 KDI 동일 배포본 대조. 11월 거래 신고와 가격 조사 기준은 별도"
     },
     {
       "id": "provided-m-5-13",
       "category": "realestate",
       "title": "주택 전세가격",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "+0.34%",
       "period": "2026-11",
       "published": "2026-11-29",
@@ -550,7 +555,7 @@
       ],
       "coverageStatus": "current",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-07",
       "tone": "risk",
       "history": {
         "previousLabel": "10월",
@@ -563,7 +568,7 @@
       "id": "provided-m-5-14",
       "category": "realestate",
       "title": "준공 후 미분양",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "27,545호",
       "period": "2026-10",
       "published": "2026-11-30",
@@ -573,7 +578,7 @@
         "published": "2026-11-30"
       },
       "deltaText": "9월 말보다 4호 감소(−0.01%)",
-      "basis": "전국 준공 후 미분양 · 12월 5일 기준 11월분 발표 없음",
+      "basis": "국토교통부 10월 전국 준공 후 미분양 · 이번 달 발표 없음(11월분)",
       "meaning": "준공 이후 남아 있는 재고",
       "impact": "지역별 분양가·회수기간 검토에 활용",
       "frequency": "monthly",
@@ -596,7 +601,7 @@
       ],
       "coverageStatus": "prior",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-07",
       "history": {
         "previousLabel": "9월 말",
         "previousValue": "27,549호",
@@ -608,7 +613,7 @@
       "id": "provided-m-6-15",
       "category": "mobility",
       "title": "월간 자동차 수출액",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "62.3억 달러",
       "period": "2026-11",
       "published": "2026-12-01",
@@ -640,7 +645,7 @@
       ],
       "coverageStatus": "current",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-07",
       "tone": "risk",
       "history": {
         "previousLabel": "10월",
@@ -653,9 +658,9 @@
       "id": "provided-m-6-16",
       "category": "mobility",
       "title": "국내 신차 전체 판매량",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "137,166대",
-      "basis": "산업통상부 전국 신차 내수 판매 · 12월 5일 기준 11월 월간 통합 발표 없음",
+      "basis": "산업통상부 10월 국내 자동차 판매 · 이번 달 발표 없음(11월 통합 월보)",
       "meaning": "승용·상용 완성차 내수 판매 동향",
       "impact": "내수 위축이 길어지면 국내 판매 비중이 큰 부품사의 실적 부담이 커질 수 있음",
       "deltaText": "9월 135,370대 대비 +1.33% · 전년비 +7.9%",
@@ -672,6 +677,10 @@
           "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172411/view"
         },
         {
+          "name": "KDI · 10월 자동차산업 동향 재배포",
+          "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=289595"
+        },
+        {
           "name": "산업통상부",
           "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172302/view"
         },
@@ -682,35 +691,54 @@
       ],
       "coverageStatus": "prior",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-07",
       "history": {
         "previousLabel": "9월",
         "previousValue": "135,370대",
         "currentLabel": "10월",
         "change": "9월 135,370대 대비 +1.33% · 전년비 +7.9%"
-      }
+      },
+      "displayNote": "12월 7일 산업통상부·KDI에서 10월 월보가 최신. 국산 5사 판매와 수입 승용 등록은 집계 방식 차이로 합산 제외"
     },
     {
       "id": "provided-m-6-17",
       "category": "mobility",
       "title": "중국 NEV 시장 침투율",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "70.2% (잠정)",
-      "basis": "CPCA 중국 국내 승용차 소매 잠정 · NEV 118.9만 대 ÷ 전체 169.3만 대",
+      "basis": "CPCA 중국 국내 승용차 소매 잠정 · 11월 NEV 118.9만 대 / 전체 169.3만 대",
       "meaning": "승용차 소매 판매에서 신에너지차가 차지하는 비중",
       "impact": "중국 현지 승용차 전동화 흐름과 부품 수요 검토에 활용",
-      "deltaText": "10월 확정 67.5% 참고 · 잠정·확정 차이로 증감 유보",
+      "deltaText": "10월 같은 잠정치 67.8% 대비 +2.4%p",
       "frequency": "monthly",
       "period": "2026-11",
       "published": "2026-12-03",
       "source": {
-        "name": "경제관찰망 · CPCA 12월 3일 잠정통계 재배포",
-        "url": "https://www.eeo.com.cn/2026/1204/1112374.shtml"
+        "name": "중국자동차유통협회 CPCA · 11월 잠정 원문",
+        "url": "https://www.cada.cn/Trends/info_91_10604.html",
+        "published": "2026-12-04"
       },
       "sources": [
         {
+          "name": "중국자동차유통협회 CPCA · 11월 잠정 원문",
+          "url": "https://www.cada.cn/Trends/info_91_10604.html",
+          "published": "2026-12-04"
+        },
+        {
           "name": "경제관찰망 · CPCA 12월 3일 잠정통계 재배포",
           "url": "https://www.eeo.com.cn/2026/1204/1112374.shtml"
+        },
+        {
+          "name": "중국자동차유통협회 CPCA · 10월 잠정 원문",
+          "url": "https://cada.cn/Trends/info_91_10593.html"
+        },
+        {
+          "name": "중국자동차유통협회 CPCA · 10월 확정 원문",
+          "url": "https://cada.cn/Trends/info_91_10597.html"
+        },
+        {
+          "name": "IT之家 · 12월 3일 CPCA 공표 전재",
+          "url": "https://www.ithome.com/1/036/632.htm"
         },
         {
           "name": "Mysteel · CPCA 잠정치 재배포",
@@ -723,15 +751,22 @@
         }
       ],
       "coverageStatus": "current",
-      "comparisonStatus": "not_available",
-      "checkedAt": "2026-12-05",
-      "displayNote": "12월 3일 발표를 12월 4일 두 매체가 재배포. 최종 월보에서 재산출"
+      "comparisonStatus": "same_series",
+      "checkedAt": "2026-12-07",
+      "displayNote": "CPCA 공식 웹 게시 12월 4일, 잠정치 발표 12월 3일. 10월·11월 잠정 주보에 공개된 침투율로 비교. 10월 공식 확정 67.5%는 참고",
+      "observationLabel": "11월 승용차 소매 · 잠정",
+      "history": {
+        "previousLabel": "10월 잠정",
+        "previousValue": "67.8%",
+        "currentLabel": "11월 잠정",
+        "change": "+2.4%p"
+      }
     },
     {
       "id": "provided-m-6-18",
       "category": "defense",
       "title": "글로벌 우주 경제 규모",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "4,290억 달러",
       "period": "2025",
       "published": "2026-05-13",
@@ -759,7 +794,7 @@
       "id": "provided-m-6-19",
       "category": "defense",
       "title": "상업 위성 지상 장비 시장",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "1,652억 달러",
       "period": "2025",
       "published": "2026-05-13",
@@ -786,25 +821,36 @@
     {
       "id": "provided-m-6-20",
       "category": "defense",
-      "title": "우주항공청 정부예산안",
-      "asOf": "2026-12-05",
-      "valueText": "1조 6,491억 원",
-      "basis": "대체 지표 · 2027년 우주항공청 전체 정부예산안 · 우주개발 R&D 단독 범위와 구분",
-      "meaning": "우주항공청 전체 지출 계획. R&D 외 지출 포함",
-      "impact": "국회 심의 이후 확정 예산과 사업별 발주 확인 필요",
-      "deltaText": "2026년 예산 1조 1,201억 원 대비 +5,290억 원(+47.2%)",
+      "title": "우주항공청 예산",
+      "asOf": "2026-12-07",
+      "valueText": "1조 6,251억 원",
+      "basis": "대체 지표 · 2027년 우주항공청 전체 확정 예산·기금운용계획",
+      "meaning": "국회 의결을 거친 기관 전체 지출 계획",
+      "impact": "우주 공급망의 연도별 사업 공고와 확정 지출 추적",
+      "deltaText": "2026년 1조 1,201억 원 대비 +5,050억 원(+45.1%)",
       "frequency": "annual",
       "replaces": "provided-m-6-20",
       "period": "2027",
-      "published": "2026-09-01",
+      "published": "2026-12-03",
       "source": {
-        "name": "우주항공청 · 정책브리핑",
-        "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156776389"
+        "name": "우주항공청 · 국회 확정 예산 설명",
+        "url": "https://www.korea.kr/news/policyFocusView.do?newsId=148977118&pWise=main&pWiseMain=F2&pkgId=49500845",
+        "published": "2026-12-03"
       },
       "sources": [
         {
+          "name": "우주항공청 · 국회 확정 예산 설명",
+          "url": "https://www.korea.kr/news/policyFocusView.do?newsId=148977118&pWise=main&pWiseMain=F2&pkgId=49500845",
+          "published": "2026-12-03"
+        },
+        {
           "name": "우주항공청 · 정책브리핑",
           "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156776389"
+        },
+        {
+          "name": "연합뉴스 · 국회 확정액 대조",
+          "url": "https://www.yna.co.kr/view/AKR20261203081100017",
+          "published": "2026-12-03"
         },
         {
           "name": "우주항공청 공식 발표",
@@ -812,16 +858,22 @@
         }
       ],
       "coverageStatus": "alternate",
-      "comparisonStatus": "not_available",
-      "checkedAt": "2026-12-05",
-      "observationLabel": "2027년 정부 제출안",
-      "displayNote": "정부 제출안 기준. 국회 확정액과 우주개발 R&D 단독 예산은 범위가 달라 별도 확인"
+      "comparisonStatus": "same_series",
+      "checkedAt": "2026-12-07",
+      "observationLabel": "2027년 국회 확정 · 연간",
+      "displayNote": "12월 2일 국회 의결, 12월 3일 발표. 9월 정부안 1조 6,491억 원 대비 240억 원 감소. 우주개발 R&D 단독 예산과 기관 전체 예산·기금 구분",
+      "history": {
+        "previousLabel": "2026년 예산",
+        "previousValue": "1조 1,201억 원",
+        "currentLabel": "2027년 확정",
+        "change": "+45.1%"
+      }
     },
     {
       "id": "provided-m-6-21",
       "category": "defense",
       "title": "천궁-II UAE 실전 요격률",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "96% (업계 인용)",
       "basis": "2026년 3월 UAE 실전 사례 · 정책주간지가 방산업계 수치 인용",
       "meaning": "단일 실전 사례에 대한 업계 집계",
@@ -853,7 +905,7 @@
       "id": "provided-m-6-22",
       "category": "defense",
       "title": "국내 방산 4사 합산 수주잔고",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "약 95.35조 원",
       "basis": "2026년 9월 말 · 한화에어로·KAI·현대로템 방산 3사 집계와 LIG D&A IR 수치 합산",
       "meaning": "3사 집계 70.8083조 원과 LIG D&A 24.54조 원 합산. KAI 등 회사별 공시 범위 차이 유의",
@@ -896,7 +948,7 @@
       "id": "provided-m-6-23",
       "category": "defense",
       "title": "방산 4사 연결 합산 영업이익률",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "8.59%",
       "basis": "대체 지표 · 2026년 3분기 연결 잠정 실적 합산 · 비방산 사업 포함",
       "meaning": "합산 영업이익 8,461억 원 ÷ 합산 매출 9조 8,506억 원",
@@ -946,7 +998,7 @@
       "id": "provided-m-7-24",
       "category": "robotics",
       "title": "ROBO",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "2,892.73 pt",
       "period": "2026-11-30",
       "published": "2026-11-30",
@@ -967,8 +1019,8 @@
       ],
       "coverageStatus": "current",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-05",
-      "displayNote": "공식 차트 → Net Total Return → 3M → 10월 30일·11월 30일 툴팁 확인. 가격지수·3개월 수익률·ETF 가격과 구분",
+      "checkedAt": "2026-12-07",
+      "displayNote": "공식 차트 → Net Total Return → 3M → 10월 30일·11월 30일 툴팁 확인. 가격지수·3개월 수익률·ETF 가격과 구분 · 12월 7일 양월 툴팁 재대조",
       "tone": "risk",
       "publicationDateStatus": "market_close",
       "history": {
@@ -983,7 +1035,7 @@
       "id": "provided-m-7-25",
       "category": "ai",
       "title": "Indxx AI·빅데이터 지수",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "8,498.29 pt",
       "period": "2026-11-30",
       "published": "2026-11-30",
@@ -1005,8 +1057,8 @@
       "publicationDateStatus": "market_close",
       "coverageStatus": "current",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-05",
-      "displayNote": "공식 차트 PR 선택 및 종료일 10.30과 11.30 각각 지정. NTR 및 ETF 종가와 구분",
+      "checkedAt": "2026-12-07",
+      "displayNote": "공식 차트 PR 선택 및 종료일 10.30과 11.30 각각 지정. NTR 및 ETF 종가와 구분 · 12월 7일 두 날짜 재조회",
       "tone": "risk",
       "history": {
         "previousLabel": "10월 말",
@@ -1020,7 +1072,7 @@
       "id": "provided-m-7-26",
       "category": "ai",
       "title": "AI 성능 · AA Intelligence Index",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "57점 · Astra 62점",
       "basis": "GPT-6.2 Sol (Max) 57점, Astra (Max) 62점 · AA Intelligence Index v5.0.1",
       "meaning": "정해진 과제 묶음에서의 성능",
@@ -1052,14 +1104,14 @@
       ],
       "coverageStatus": "current",
       "comparisonStatus": "not_available",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-07",
       "observationLabel": "11월 17일 독립 벤치마크"
     },
     {
       "id": "provided-m-7-27",
       "category": "ai",
       "title": "AI 비용 · Sol (max) 과제당 비용",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "1.01달러/과제",
       "basis": "GPT-6.2 Sol (Max) · AA 평가 과제당 모델 추론 비용 · Astra (Max) 4.00달러",
       "meaning": "지정 평가 과제당 산출 비용",
@@ -1091,14 +1143,14 @@
       ],
       "coverageStatus": "current",
       "comparisonStatus": "not_available",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-07",
       "observationLabel": "11월 17일 과제당 비용"
     },
     {
       "id": "provided-m-8-28",
       "category": "battery",
       "title": "탄산리튬 가격",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "85,750위안/톤",
       "basis": "CCMN 장강종합 배터리급 99.5% 탄산리튬 현물 일별 평균",
       "meaning": "배터리급 탄산리튬의 중국 현물 가격",
@@ -1117,14 +1169,23 @@
           "url": "https://pb.ccmn.cn/news/ZX018/202612/42e676c8982d45378bdb9514a12774c1.html"
         },
         {
+          "name": "CCMN · 12월 1일 오전 발표의 11월 말 실제값",
+          "url": "https://pb.ccmn.cn/news/ZX003/202612/76bcde47e13d479596173efab46b15e4.html",
+          "published": "2026-12-01"
+        },
+        {
+          "name": "Mysteel · 11월 30일 별도 현물 호가 범위",
+          "url": "https://list1.mysteel.com/zhishi/2026ntslxq.html"
+        },
+        {
           "name": "장강유색금속망(CCMN) · 10월 30일 현물 호가",
           "url": "https://pb.ccmn.cn/news/ZX003/202610/fb6478f02a28412192f2bf66003b8050.html"
         }
       ],
       "coverageStatus": "current",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-05",
-      "displayNote": "12월 1일 고시 85,750위안/톤이 전일과 동일함을 원문에서 명시. 중국 선물·타 순도 산식과 구분",
+      "checkedAt": "2026-12-07",
+      "displayNote": "CCMN 12월 1일 오전 발표가 직전 거래일 평균 85,750위안/톤과 전일비 +750위안을 명시. 10월 말 CCMN 같은 규격·시장과 비교. Mysteel 월말 호가는 가격 범위 참고",
       "history": {
         "previousLabel": "10월 30일",
         "previousValue": "93,500위안/톤",
@@ -1136,25 +1197,35 @@
       "id": "provided-m-8-29",
       "category": "battery",
       "title": "양극재 수출액",
-      "asOf": "2026-12-05",
-      "valueText": "5.4억 달러",
-      "basis": "10월 양극재 전체 · 산업통상 자료를 바탕으로 한 하나증권 집계",
+      "asOf": "2026-12-07",
+      "valueText": "4.1억 달러",
+      "basis": "11월 양극재 전체 · 하나증권 무역통계 집계",
       "meaning": "양극재 수출 금액. NCM+NCA만 합산한 수치와 범위 구분",
-      "impact": "양극재 수출 금액은 전월비 감소, 중량은 +0.4%. 수출 단가와 품목 구성 분리 점검",
-      "deltaText": "10월 실적 전월비 −1.7% · 11월 동일 범위 비교 보류",
+      "impact": "전월비 수출 중량 −22.1%, 단가 −1.6%. 물량과 단가 분리 점검",
+      "deltaText": "전월비 −23.3% · 전년비 +14.5% (하나증권 동일 집계)",
       "frequency": "monthly",
-      "period": "2026-10",
-      "published": "2026-11-09",
+      "period": "2026-11",
+      "published": "2026-12-07",
       "source": {
-        "name": "하나증권 · 11월 9일 2차전지 Weekly, 19쪽",
-        "url": "https://file.hanaw.com/download/research/FileServer/WEB/industry/industry/2026/11/08/Battery_Weekly_2026.11.09.pdf#page=19",
-        "published": "2026-11-09"
+        "name": "하나증권 · 12월 7일 2차전지 Weekly, 19쪽",
+        "url": "https://file.hanaw.com/download/research/FileServer/WEB/industry/industry/2026/12/06/Battery_Weekly_2026.12.07%280%29.pdf#page=19",
+        "published": "2026-12-07"
       },
       "sources": [
+        {
+          "name": "하나증권 · 12월 7일 2차전지 Weekly, 19쪽",
+          "url": "https://file.hanaw.com/download/research/FileServer/WEB/industry/industry/2026/12/06/Battery_Weekly_2026.12.07%280%29.pdf#page=19",
+          "published": "2026-12-07"
+        },
         {
           "name": "하나증권 · 11월 9일 2차전지 Weekly, 19쪽",
           "url": "https://file.hanaw.com/download/research/FileServer/WEB/industry/industry/2026/11/08/Battery_Weekly_2026.11.09.pdf#page=19",
           "published": "2026-11-09"
+        },
+        {
+          "name": "관세청 · 11월 통관 잠정 총괄",
+          "url": "https://www.customs.go.kr/kcs/na/ntt/selectNttInfo.do?bbsId=1362&mi=2891&nttSn=10185204&nttSnUrl=b03a9d261f991a110951aee142529601",
+          "published": "2026-12-01"
         },
         {
           "name": "하나증권 · 11월 16일 동일 집계 재수록",
@@ -1170,11 +1241,11 @@
           "url": "https://tradedata.go.kr/cts/index.do"
         }
       ],
-      "coverageStatus": "prior",
-      "comparisonStatus": "not_available",
-      "checkedAt": "2026-12-05",
-      "observationLabel": "10월 참고 · 하나증권 집계",
-      "displayNote": "12월 5일까지 동일 전체 양극재 범위의 11월 발표 확인 경로에서 수치 대조 불가. 관세청 HS 코드 합계와 NCM·NCA 부분 합계를 별도 관리",
+      "coverageStatus": "current",
+      "comparisonStatus": "same_series",
+      "checkedAt": "2026-12-07",
+      "observationLabel": "11월 실적 · 하나증권 범위",
+      "displayNote": "하나증권 12월 7일 원문 19쪽의 전체 행 적용. 10월 5.4억 달러는 반올림 표기이며 전월비는 발표값 −23.3%. 11월 NCM+NCA 합계도 반올림 4.1억 달러이나 전월비 −22.9%로 별도 범위. 관세청 총괄 속보의 품목으로 동일 코드 합계 독립 대조 불가",
       "checkedSources": [
         {
           "name": "관세청 수출입무역통계",
@@ -1204,13 +1275,20 @@
           "name": "산업통상부 · 11월 통관 품목별 표",
           "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view"
         }
-      ]
+      ],
+      "tone": "risk",
+      "history": {
+        "previousLabel": "10월",
+        "previousValue": "5.4억 달러",
+        "currentLabel": "11월",
+        "change": "전월비 −23.3% · 원문 발표값"
+      }
     },
     {
       "id": "provided-m-8-30",
       "category": "battery",
       "title": "이차전지 수출액",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "8.25억 달러",
       "period": "2026-11",
       "published": "2026-12-01",
@@ -1231,6 +1309,11 @@
           "published": "2026-12-01"
         },
         {
+          "name": "하나증권 · 12월 7일 2차전지 Weekly, 19쪽",
+          "url": "https://file.hanaw.com/download/research/FileServer/WEB/industry/industry/2026/12/06/Battery_Weekly_2026.12.07%280%29.pdf#page=19",
+          "published": "2026-12-07"
+        },
+        {
           "name": "산업통상부 · 11월 수출입 동향",
           "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view",
           "published": "2026-12-01"
@@ -1243,20 +1326,21 @@
       ],
       "coverageStatus": "current",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-07",
       "tone": "positive",
       "history": {
         "previousLabel": "10월",
         "previousValue": "7.41억 달러",
         "currentLabel": "11월",
         "change": "전년비 +22.7% · 10월 대비 +11.34%"
-      }
+      },
+      "displayNote": "산업통상부 첨부 11쪽의 MTI 집계(825백만 달러). 12월 7일 하나증권의 별도 품목 집계 6.0억 달러는 범위 차이로 월간 증감 계산에 제외"
     },
     {
       "id": "provided-m-8-31",
       "category": "energy",
       "title": "두바이유 가격",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "88.10달러/배럴",
       "period": "2026-11-30",
       "published": "2026-12-05",
@@ -1293,13 +1377,14 @@
         "previousValue": "118.70달러/배럴",
         "currentLabel": "11월 말",
         "change": "−25.78%"
-      }
+      },
+      "checkedAt": "2026-12-07"
     },
     {
       "id": "provided-m-8-32",
       "category": "energy",
       "title": "LNG 가격",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "16.66달러/MMBtu",
       "basis": "대체 지표 · 세계은행 일본 LNG 수입가격 월평균 · JKM 선물과 별도",
       "meaning": "일본 LNG 수입의 월간 조달가격",
@@ -1320,6 +1405,10 @@
           "published": "2026-12-02"
         },
         {
+          "name": "YCharts · 세계은행 10·11월 값 재게시",
+          "url": "https://ycharts.com/indicators/japan_liquefied_natural_gas_import_price"
+        },
+        {
           "name": "BOP Data · 세계은행 표 재게시",
           "url": "https://data.bop.ink/gia/hang-hoa-nguyen-lieu/commodities/"
         },
@@ -1330,7 +1419,7 @@
       ],
       "coverageStatus": "alternate",
       "comparisonStatus": "same_series",
-      "displayNote": "12월판은 10월 값을 16.20달러로 수록. 이전 발표 16.59달러 대신 같은 판본의 비교값 적용 공개 근월물 11월 30일 27.430달러는 일본 수입가격과 별도이며, 계약월 전환 때문에 기존 10월 말 12월물 비교에 사용하지 않음",
+      "displayNote": "세계은행 12월판의 10월 수정값 16.20과 11월 16.66 비교. 공개 JKM 근월물의 11월 30일 27.430달러는 계약월 전환에 따라 10월 말의 12월물 선물과 직접 비교 제외",
       "history": {
         "previousLabel": "10월(수정) ",
         "previousValue": "16.20달러/MMBtu",
@@ -1342,13 +1431,14 @@
           "name": "Investing.com · JKM 근월물 일별표",
           "url": "https://uk.investing.com/commodities/lng-japan-korea-marker-platts-futures-historical-data"
         }
-      ]
+      ],
+      "checkedAt": "2026-12-07"
     },
     {
       "id": "provided-m-8-33",
       "category": "energy",
       "title": "계통한계가격",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "134.16원/kWh",
       "period": "2026-11",
       "published": "2026-12-05",
@@ -1374,8 +1464,8 @@
       "publicationDateStatus": "unknown",
       "coverageStatus": "current",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-05",
-      "displayNote": "12월 5일 두 공식 표에서 동일값 대조",
+      "checkedAt": "2026-12-07",
+      "displayNote": "전력거래소 두 공식 공개표에서 10월 110.02, 11월 134.16 대조. 원표 최초 게시일 미표기, 12월 5일 1차 확인 및 7일 재대조",
       "tone": "risk",
       "history": {
         "previousLabel": "10월",
@@ -1388,7 +1478,7 @@
       "id": "provided-m-8-34",
       "category": "energy",
       "title": "국내 배출권 가격",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "29,400원/tCO₂",
       "basis": "KRX 2026 이행연도 할당배출권 KAU26 · 11월 말 종가",
       "meaning": "시장에서 거래되는 26년 이행연도용 국내 배출권 종가",
@@ -1428,13 +1518,14 @@
         "previousValue": "30,250원/tCO₂",
         "currentLabel": "11월 말",
         "change": "−2.81%"
-      }
+      },
+      "checkedAt": "2026-12-07"
     },
     {
       "id": "provided-m-8-35",
       "category": "energy",
       "title": "EU 배출권 가격",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "84.06유로/tCO₂",
       "basis": "Investing.com EEX EUA 2026년 12월물 선물 · 11월 말 종가",
       "meaning": "EU 배출권 12월물의 거래가격",
@@ -1493,18 +1584,19 @@
         "previousValue": "89.19유로/tCO₂",
         "currentLabel": "11월 말",
         "change": "−5.75%"
-      }
+      },
+      "checkedAt": "2026-12-07"
     },
     {
       "id": "provided-m-8-36",
       "category": "energy",
       "title": "국내 RE100 기업 수",
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-07",
       "valueText": "1,747개사",
       "basis": "2026년 8월 말 민간 집계 참고값 · 원문 게시일 미표기",
       "meaning": "국내 K-RE100 참여기업 수의 민간 집계 참고값",
       "impact": "재생전력 조달 참여 저변 참고. 공단 공식 등록 현황과 대조 필요",
-      "deltaText": "11월 말 공단 전체 등록기업과 비교 가능한 집계 없음",
+      "deltaText": "11월 말 공단 전체 등록기업 누계와 10월 말 동일 범위 비교 보류",
       "frequency": "snapshot",
       "period": "2026-08-31",
       "published": "2026-11-09",
@@ -1519,15 +1611,19 @@
           "url": "https://ls-est.com/re100presentation/"
         },
         {
+          "name": "OpenEnergy · 12월 5일 공단 등록자료 재게시 범위",
+          "url": "https://biz-energy.org/data-hub"
+        },
+        {
           "name": "한국에너지공단 K-RE100 등록정보",
           "url": "https://www.data.go.kr/data/15093741/openapi.do"
         }
       ],
       "coverageStatus": "prior",
       "comparisonStatus": "not_available",
-      "checkedAt": "2026-12-05",
+      "checkedAt": "2026-12-07",
       "observationLabel": "8월 말 참고 · 민간 집계",
-      "displayNote": "공단 등록정보 API와 부분 공개 데이터허브에서 11월 말 전체 등록 고유 기업 합계 대조 불가. 거래 현황·부분 집계는 별도 모집단",
+      "displayNote": "12월 5일 OpenEnergy 재게시의 공단 API 원자료는 643건이며 1건 조회 오류를 명시. 11월 말 전체 고유기업의 범위·중복 제거와 양월 동일 기준을 확인할 수 없어 8월 말 민간 집계를 참고값으로 유지",
       "checkedSources": [
         {
           "name": "한국에너지공단 K-RE100 등록정보 API",
@@ -1806,6 +1902,35 @@
       "tone": "neutral"
     },
     {
+      "id": "nov-mid-n-supply-meeting",
+      "category": "realestate",
+      "tag": "부동산",
+      "published": "2026-11-27",
+      "eventDate": "2026-11-27",
+      "dateLabel": "2026.11.27",
+      "stage": "관계부처 점검회의",
+      "headline": "제5차 범부처 주택 신속공급 점검회의",
+      "facts": [
+        "국무총리 주재로 주택공급과 제도 개선 진행 상황 및 LH·한국부동산원 역량 강화 방안 점검"
+      ],
+      "analysis": "공급 발표 물량과 단계별 집행 여력을 함께 확인할 필요",
+      "track": "사업지별 착공·분양·입주 일정",
+      "source": {
+        "name": "국무조정실 · 회의 결과",
+        "url": "https://www.opm.go.kr/opm/news/press-release.do?articleNo=164338&attachNo=158102&mode=download#page=1",
+        "published": "2026-11-27"
+      },
+      "sources": [
+        {
+          "name": "국무조정실 · 회의 결과",
+          "url": "https://www.opm.go.kr/opm/news/press-release.do?articleNo=164338&attachNo=158102&mode=download#page=1",
+          "published": "2026-11-27"
+        }
+      ],
+      "period": null,
+      "tone": "neutral"
+    },
+    {
       "id": "nov-n-outlook",
       "category": "macro",
       "tag": "경제·사회·규제·정치",
@@ -1859,6 +1984,11 @@
         {
           "name": "산업연구원 · 11월 산업 AX·피지컬 AI 정리",
           "url": "https://www.kiet.re.kr/research/tpcView?portal_menu=001001003&tpc_no=10"
+        },
+        {
+          "name": "Hexagon Robotics · 공동 발표 상대방",
+          "url": "https://robotics.hexagon.com/volvo-cars-aeon-humanoid-robots-for-manufacturing/",
+          "published": "2026-11-26"
         }
       ],
       "tone": "neutral"
@@ -1920,6 +2050,39 @@
       ],
       "tone": "neutral",
       "period": null
+    },
+    {
+      "id": "nov-mid-n-sentiment",
+      "category": "macro",
+      "tag": "경제·사회·규제·정치",
+      "published": "2026-11-25",
+      "eventDate": "2026-11-25",
+      "dateLabel": "2026.11.25",
+      "stage": "공식 공표",
+      "headline": "제조·비제조 기업심리지수 동반 하락",
+      "facts": [
+        "제조업 104.8(−0.8p), 비제조업 102.5(−0.7p), 경제심리지수 99.9(−0.9p)"
+      ],
+      "analysis": "수출 증가에도 내수·비제조 업종의 체감이 동반 약화",
+      "track": "다음 조사와 부문별 업황·수주 추적",
+      "source": {
+        "name": "한국은행 · 11월 기업경기조사",
+        "url": "https://www.bok.or.kr/portal/bbs/B0000501/view.do?menuNo=200690&nttId=11066975",
+        "published": "2026-11-25"
+      },
+      "sources": [
+        {
+          "name": "한국은행 · 11월 기업경기조사",
+          "url": "https://www.bok.or.kr/portal/bbs/B0000501/view.do?menuNo=200690&nttId=11066975",
+          "published": "2026-11-25"
+        },
+        {
+          "name": "KDI 공식 조사 재배포",
+          "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=290085"
+        }
+      ],
+      "period": "2026-11",
+      "tone": "risk"
     },
     {
       "id": "nov-n-sentiment",
@@ -2025,6 +2188,10 @@
         {
           "name": "방위사업청",
           "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156790463"
+        },
+        {
+          "name": "방위사업청 원문",
+          "url": "https://www.dapa.go.kr/dapa/doc/selectDoc.do?bbsSeq=326&docSeq=59511&menuSeq=3069"
         }
       ],
       "tone": "neutral"
@@ -2142,6 +2309,69 @@
       "period": null
     },
     {
+      "id": "nov-mid-n-kia-finalist",
+      "category": "mobility",
+      "tag": "자동차",
+      "published": "2026-11-20",
+      "eventDate": "2026-11-19",
+      "dateLabel": "2026.11.20",
+      "stage": "후보 선정",
+      "headline": "기아 EV3·K4 해치백, 북미 올해의 차 최종 후보 선정",
+      "facts": [
+        "EV3는 유틸리티 부문, K4 해치백은 승용차 부문 최종 후보에 선정됨"
+      ],
+      "analysis": "북미 엔트리 전기차와 소형 승용 라인업의 현지 반응을 가늠할 자료",
+      "track": "최종 결과·북미 판매와 가격 경쟁력",
+      "source": {
+        "name": "기아 · 현대자동차그룹 뉴스룸",
+        "url": "https://www.hyundaimotorgroup.co.kr/en/news/kia-ev3-and-k4-hatchback-named-as-finalists-in-2027-north-american-car-truck-and-utility-vehicle-of-the-year-awards",
+        "published": "2026-11-20"
+      },
+      "sources": [
+        {
+          "name": "기아 · 현대자동차그룹 뉴스룸",
+          "url": "https://www.hyundaimotorgroup.co.kr/en/news/kia-ev3-and-k4-hatchback-named-as-finalists-in-2027-north-american-car-truck-and-utility-vehicle-of-the-year-awards",
+          "published": "2026-11-20"
+        },
+        {
+          "name": "기아 발표 영문 배포",
+          "url": "https://www.prnewswire.com/news-releases/kia-ev3-and-k4-hatchback-named-as-finalists-in-2027-north-american-car-truck-and-utility-vehicle-of-the-year-awards-302944866.html",
+          "published": "2026-11-19"
+        }
+      ],
+      "period": null,
+      "tone": "neutral"
+    },
+    {
+      "id": "nov-mid-n-buildings",
+      "category": "energy",
+      "tag": "에너지·ESG",
+      "published": "2026-11-19",
+      "eventDate": "2026-11-19",
+      "dateLabel": "2026.11.19",
+      "stage": "정책 포럼",
+      "headline": "기후대응위, 건물·도시 탄소중립 포럼 개최",
+      "facts": [
+        "건물과 도시 단위 기후 대응 의제를 놓고 기후대응위와 국회가 공동 포럼을 개최함"
+      ],
+      "analysis": "건물 에너지 성능 개선과 도시 단위 탈탄소 사업의 정책 논의 확대",
+      "track": "효율개선 지원 사업과 인센티브의 후속 발표",
+      "source": {
+        "name": "국가기후위기대응위원회 · 포럼 보도자료",
+        "url": "https://www.opm.go.kr/opm/news/press-release.do?articleNo=164243&attachNo=157938&mode=download#page=1",
+        "published": "2026-11-19"
+      },
+      "sources": [
+        {
+          "name": "국가기후위기대응위원회 · 포럼 보도자료",
+          "url": "https://www.opm.go.kr/opm/news/press-release.do?articleNo=164243&attachNo=157938&mode=download#page=1",
+          "published": "2026-11-19"
+        }
+      ],
+      "period": null,
+      "tone": "neutral"
+    },
+    {
       "id": "nov-n-gemini",
       "category": "ai",
       "tag": "AI",
@@ -2225,6 +2455,39 @@
         }
       ],
       "tone": "positive"
+    },
+    {
+      "id": "nov-mid-n-lges-data-center",
+      "category": "battery",
+      "tag": "2차전지",
+      "published": "2026-11-18",
+      "eventDate": "2026-11-17",
+      "dateLabel": "2026.11.18",
+      "stage": "전시 공개",
+      "headline": "LG에너지솔루션, AI 데이터센터 통합 전력 솔루션 공개",
+      "facts": [
+        "미국 RE+ 2026에서 AI 데이터센터용 ESS와 통합 전력 인프라 제안을 공개함"
+      ],
+      "analysis": "데이터센터 설비 수요와 배터리 공급 수주로의 전환을 별도 추적",
+      "track": "실제 발주와 비상전력·운영 조건",
+      "source": {
+        "name": "LG에너지솔루션 글로벌 뉴스룸",
+        "url": "https://news.lgensol.com/company-news/press-releases/5631/",
+        "published": "2026-11-18"
+      },
+      "sources": [
+        {
+          "name": "LG에너지솔루션 글로벌 뉴스룸",
+          "url": "https://news.lgensol.com/company-news/press-releases/5631/",
+          "published": "2026-11-18"
+        },
+        {
+          "name": "LG 그룹 국문 보도자료",
+          "url": "https://lg.co.kr/media/release/30785"
+        }
+      ],
+      "period": null,
+      "tone": "neutral"
     },
     {
       "id": "nov-n-autos",
@@ -2316,6 +2579,68 @@
       "tone": "positive"
     },
     {
+      "id": "nov-mid-n-hanwha-aero",
+      "category": "defense",
+      "tag": "항공우주·방산",
+      "published": "2026-11-13",
+      "eventDate": "2026-11-13",
+      "dateLabel": "2026.11.13",
+      "stage": "연구개발 과제 수주",
+      "headline": "한화에어로스페이스 항공엔진 개발 과제 수주 발표",
+      "facts": [
+        "한화에어로스페이스가 항공엔진 연구개발 과제 수주를 발표함"
+      ],
+      "analysis": "연구개발 참여와 양산 매출 사이 일정 차이",
+      "track": "개발 사업의 단계별 예산과 공시 실적",
+      "source": {
+        "name": "한화에어로스페이스 뉴스룸",
+        "url": "https://www.hanwhaaerospace.com/kor/media/newsroom/view.do?seq=672",
+        "published": "2026-11-13"
+      },
+      "sources": [
+        {
+          "name": "한화에어로스페이스 뉴스룸",
+          "url": "https://www.hanwhaaerospace.com/kor/media/newsroom/view.do?seq=672",
+          "published": "2026-11-13"
+        }
+      ],
+      "period": null,
+      "tone": "neutral"
+    },
+    {
+      "id": "nov-mid-n-lge-quality",
+      "category": "robotics",
+      "tag": "휴머노이드·로봇",
+      "published": "2026-11-16",
+      "eventDate": "2026-11-13",
+      "dateLabel": "2026.11.16",
+      "stage": "업무협약",
+      "headline": "LG전자·로봇산업진흥원 휴머노이드 품질 협약",
+      "facts": [
+        "11월 13일 업무협약을 체결하고 휴머노이드의 안전·품질 검증과 시험 협력을 추진함"
+      ],
+      "analysis": "공급업체는 안전·신뢰성 검증과 현장 적용 기준 구체화에 대비할 필요",
+      "track": "공동 평가 항목과 실제 시험·인증 성과",
+      "source": {
+        "name": "LG전자 뉴스룸",
+        "url": "https://www.lge.co.kr/story/newsroom/236241",
+        "published": "2026-11-16"
+      },
+      "sources": [
+        {
+          "name": "LG전자 뉴스룸",
+          "url": "https://www.lge.co.kr/story/newsroom/236241",
+          "published": "2026-11-16"
+        },
+        {
+          "name": "한국로봇산업진흥원 보도자료 목록",
+          "url": "https://www.kiria.org/portal/info/portalInfoNewsClipSideList.do"
+        }
+      ],
+      "period": null,
+      "tone": "neutral"
+    },
+    {
       "id": "nov-n-loans",
       "category": "macro",
       "tag": "경제·사회·규제·정치",
@@ -2367,6 +2692,68 @@
           "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156788898"
         }
       ],
+      "tone": "neutral"
+    },
+    {
+      "id": "nov-mid-n-hydrogen",
+      "category": "ai",
+      "tag": "AI",
+      "published": "2026-11-12",
+      "eventDate": "2026-11-12",
+      "dateLabel": "2026.11.12",
+      "stage": "모델 공개",
+      "headline": "Google Gemini 4 Hydrogen 공개",
+      "facts": [
+        "Google이 업무 자동화와 에이전트 작업에 맞춘 Gemini 4 Hydrogen을 공개함"
+      ],
+      "analysis": "응답 지연과 비용에 민감한 업무의 모델 선택지 확대",
+      "track": "업무별 정확도·지연·단위 비용",
+      "source": {
+        "name": "Google 공식 블로그",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+        "published": "2026-11-12"
+      },
+      "sources": [
+        {
+          "name": "Google 공식 블로그",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+          "published": "2026-11-12"
+        },
+        {
+          "name": "Google DeepMind 모델 카드",
+          "url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/"
+        }
+      ],
+      "period": null,
+      "tone": "neutral"
+    },
+    {
+      "id": "nov-mid-n-lges-vertech",
+      "category": "battery",
+      "tag": "2차전지",
+      "published": "2026-11-12",
+      "eventDate": "2026-11-12",
+      "dateLabel": "2026.11.12",
+      "stage": "제품 출시",
+      "headline": "LG에너지솔루션 Vertech, ESS 운영 분석 서비스 출시",
+      "facts": [
+        "ESS 운영 데이터로 설비 상태와 보증 조건을 분석하는 AEROS Intelligence 출시"
+      ],
+      "analysis": "하드웨어 수주와 별도로 유지보수·분석 서비스 매출 기회",
+      "track": "유상 고객의 적용 범위와 유지보수 효과",
+      "source": {
+        "name": "LG에너지솔루션 뉴스룸",
+        "url": "https://news.lgensol.com/company-news/press-releases/5607/",
+        "published": "2026-11-12"
+      },
+      "sources": [
+        {
+          "name": "LG에너지솔루션 뉴스룸",
+          "url": "https://news.lgensol.com/company-news/press-releases/5607/",
+          "published": "2026-11-12"
+        }
+      ],
+      "period": null,
       "tone": "neutral"
     },
     {
@@ -2422,6 +2809,64 @@
       ],
       "tone": "neutral",
       "period": "2026-10"
+    },
+    {
+      "id": "nov-mid-n-re-pulse",
+      "category": "battery",
+      "tag": "2차전지",
+      "published": "2026-11-10",
+      "eventDate": "2026-11-10",
+      "dateLabel": "2026.11.10",
+      "stage": "수상 발표",
+      "headline": "LG에너지솔루션 사용 후 배터리 진단 기술 CES 혁신상",
+      "facts": [
+        "사용 후 배터리의 상태를 진단하는 소프트웨어 Re.Pulse가 CES 2027 혁신상에 선정됨"
+      ],
+      "analysis": "중고 배터리 가치 평가와 재사용 판정 서비스의 사업화 가능성",
+      "track": "현장 정확도와 고객사 적용 사례",
+      "source": {
+        "name": "LG에너지솔루션 뉴스룸",
+        "url": "https://news.lgensol.com/company-news/press-releases/5575/",
+        "published": "2026-11-10"
+      },
+      "sources": [
+        {
+          "name": "LG에너지솔루션 뉴스룸",
+          "url": "https://news.lgensol.com/company-news/press-releases/5575/",
+          "published": "2026-11-10"
+        }
+      ],
+      "period": null,
+      "tone": "neutral"
+    },
+    {
+      "id": "nov-mid-n-fuelcell",
+      "category": "energy",
+      "tag": "에너지·ESG",
+      "published": "2026-11-10",
+      "eventDate": "2026-11-10",
+      "dateLabel": "2026.11.10",
+      "stage": "형식승인",
+      "headline": "한화에어로스페이스 선박용 수소연료전지 형식승인",
+      "facts": [
+        "한국선급이 선박용 수소연료전지의 형식승인을 부여함"
+      ],
+      "analysis": "선박 전력원의 인증 진전. 실제 선박 탑재와 상용 수주 시점은 별도",
+      "track": "선박 탑재·실증·수주와 연료 공급 조건",
+      "source": {
+        "name": "한화그룹 뉴스룸",
+        "url": "https://www.hanwha.co.kr/newsroom/media_center/news/news_view.do?seq=16428",
+        "published": "2026-11-10"
+      },
+      "sources": [
+        {
+          "name": "한화그룹 뉴스룸",
+          "url": "https://www.hanwha.co.kr/newsroom/media_center/news/news_view.do?seq=16428",
+          "published": "2026-11-10"
+        }
+      ],
+      "period": null,
+      "tone": "neutral"
     },
     {
       "id": "nov-n-chinamix",
@@ -2621,6 +3066,34 @@
       "tone": "neutral"
     },
     {
+      "id": "nov-mid-p-market-stability",
+      "category": "macro",
+      "published": "2026-11-30",
+      "eventDate": "2026-11-30",
+      "stage": "출자금 납입 개시",
+      "headline": "증권시장안정펀드 출자금 납입 개시",
+      "content": "11월 29일 출자 요청을 의결하고 30일 기존 약정액 10조 7,600억 원에 대한 납입을 개시함",
+      "analysis": "출자 약정·납입과 실제 시장 집행 시점을 구분해 주가 변동성 점검",
+      "source": {
+        "name": "금융위원회 · 금융권 긴급 점검회의",
+        "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148976794",
+        "published": "2026-11-30"
+      },
+      "sources": [
+        {
+          "name": "금융위원회 · 금융권 긴급 점검회의",
+          "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148976794",
+          "published": "2026-11-30"
+        },
+        {
+          "name": "연합뉴스 · 금융위원회 발표 대조",
+          "url": "https://www.yna.co.kr/view/AKR20261130074052002"
+        }
+      ],
+      "period": null,
+      "tone": "neutral"
+    },
+    {
       "id": "nov-p-dc",
       "category": "ai",
       "published": "2026-11-29",
@@ -2660,6 +3133,30 @@
           "url": "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/65908a46506681816647f6729d2fe455#page=1"
         }
       ],
+      "tone": "neutral"
+    },
+    {
+      "id": "nov-mid-p-tech-transfer",
+      "category": "macro",
+      "published": "2026-11-30",
+      "eventDate": "2026-11-27",
+      "stage": "계획 의결",
+      "headline": "제9차 기술이전·사업화 촉진계획 의결",
+      "content": "11월 27일 국가과학기술자문회의 운영위원회가 관계부처 합동 2026~2028년 기술사업화 혁신방안을 의결함",
+      "analysis": "기업은 세부 사업의 기술도입 조건과 지원 공고를 확인할 필요",
+      "source": {
+        "name": "산업통상부 · 촉진계획 발표",
+        "url": "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/a0790cf07c7cf83db84e86e6b400c60d#page=1",
+        "published": "2026-11-30"
+      },
+      "sources": [
+        {
+          "name": "산업통상부 · 촉진계획 발표",
+          "url": "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/a0790cf07c7cf83db84e86e6b400c60d#page=1",
+          "published": "2026-11-30"
+        }
+      ],
+      "period": "2026/2028 계획",
       "tone": "neutral"
     },
     {
@@ -2734,6 +3231,102 @@
       "tone": "positive"
     },
     {
+      "id": "nov-mid-p-inclusive-finance",
+      "category": "macro",
+      "published": "2026-11-26",
+      "eventDate": "2026-11-26",
+      "stage": "추진방안 논의",
+      "headline": "금융권 포용금융 확대 방안 논의",
+      "content": "제8차 포용적 금융 대전환 회의에서 금융권 건전성 규제 합리화, 은행·저축은행 온렌딩 추진 및 연체채권 관리 공시안을 논의함",
+      "analysis": "대출 공급과 자본 부담의 변화는 개별 규정 개정과 공시 적용 일정에서 확인",
+      "source": {
+        "name": "금융위원회 · 제8차 포용적 금융 대전환 회의",
+        "url": "https://www.fsc.go.kr/no010101/88232",
+        "published": "2026-11-26"
+      },
+      "sources": [
+        {
+          "name": "금융위원회 · 제8차 포용적 금융 대전환 회의",
+          "url": "https://www.fsc.go.kr/no010101/88232",
+          "published": "2026-11-26"
+        }
+      ],
+      "period": null,
+      "tone": "neutral"
+    },
+    {
+      "id": "nov-mid-p-housing-purchase",
+      "category": "realestate",
+      "published": "2026-11-26",
+      "eventDate": "2026-11-26",
+      "stage": "지원방안 발표",
+      "headline": "LH 매입확약·준공 후 미분양 매입 확대 발표",
+      "content": "LH 매입확약 대상을 공공·민간택지로 넓히고, 준공 후 미분양 매입은 수도권 비규제지역까지 확대할 계획 발표",
+      "analysis": "사업자 자금조달과 재고 회수에 영향. 신청 조건·매입 가격은 12월 공고 확인",
+      "source": {
+        "name": "국토교통부 · 제4차 정례브리핑",
+        "url": "https://m.korea.kr/briefing/policyBriefingView.do?newsId=156791026",
+        "published": "2026-11-26"
+      },
+      "sources": [
+        {
+          "name": "국토교통부 · 제4차 정례브리핑",
+          "url": "https://m.korea.kr/briefing/policyBriefingView.do?newsId=156791026",
+          "published": "2026-11-26"
+        }
+      ],
+      "period": null,
+      "tone": "neutral"
+    },
+    {
+      "id": "nov-mid-p-public-ai",
+      "category": "ai",
+      "published": "2026-11-24",
+      "eventDate": "2026-11-25",
+      "stage": "가이드라인 배포",
+      "headline": "공공 AI 서비스 UI·UX 기준 배포",
+      "content": "행정안전부가 안내·정보 입력·선택과 결과 제공 등 공공 AI 서비스 설계 가이드라인을 중앙부처·지자체·공공기관에 배포한다고 발표함",
+      "analysis": "공공 서비스 납품 시 이용자 고지와 접근성 기준 반영에 활용",
+      "source": {
+        "name": "행정안전부 · 공공 AI 서비스 가이드라인",
+        "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=131199",
+        "published": "2026-11-24"
+      },
+      "sources": [
+        {
+          "name": "행정안전부 · 공공 AI 서비스 가이드라인",
+          "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=131199",
+          "published": "2026-11-24"
+        }
+      ],
+      "period": null,
+      "tone": "neutral"
+    },
+    {
+      "id": "nov-mid-p-privacy",
+      "category": "ai",
+      "published": "2026-11-23",
+      "eventDate": "2026-11-23",
+      "stage": "입법예고",
+      "headline": "AI 개발 개인정보 처리 특례 시행령 입법예고",
+      "content": "개인정보위가 안전장치와 심의 절차를 규정하는 시행령안을 2027년 1월 4일까지 예고함",
+      "analysis": "기존 적법 수집 정보의 개발 활용은 안전조치와 심의 등 적용 요건 확인 필요",
+      "source": {
+        "name": "개인정보보호위원회 · 시행령 입법예고",
+        "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156790321",
+        "published": "2026-11-23"
+      },
+      "sources": [
+        {
+          "name": "개인정보보호위원회 · 시행령 입법예고",
+          "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156790321",
+          "published": "2026-11-23"
+        }
+      ],
+      "period": null,
+      "tone": "neutral"
+    },
+    {
       "id": "nov-p-occcm",
       "category": "energy",
       "published": "2026-11-16",
@@ -2778,6 +3371,34 @@
         }
       ],
       "tone": "positive"
+    },
+    {
+      "id": "nov-mid-p-ess-bid-rules",
+      "category": "battery",
+      "published": "2026-11-30",
+      "eventDate": "2026-11-11",
+      "stage": "중앙계약시장위원회 의결",
+      "headline": "전력거래소 ESS 입찰 평가·상한가격 산정안 의결",
+      "content": "11월 11일 중앙계약시장위원회가 입찰제안서 평가계획과 상한가격 산정안을 의결함. 11월 30일 공개",
+      "analysis": "사업자는 향후 회차 공고의 계통 안정 기여도 기준과 가격 산정방식 점검",
+      "source": {
+        "name": "전력거래소 · 제26-12차 중앙계약시장위원회 공개 의결서",
+        "url": "https://kpx.or.kr/boardDownload.es?bid=0095&list_no=78604&seq=1#page=1",
+        "published": "2026-11-30"
+      },
+      "sources": [
+        {
+          "name": "전력거래소 · 제26-12차 중앙계약시장위원회 공개 의결서",
+          "url": "https://kpx.or.kr/boardDownload.es?bid=0095&list_no=78604&seq=1#page=1",
+          "published": "2026-11-30"
+        },
+        {
+          "name": "전력거래소 위원회 회의 결과 목록",
+          "url": "https://new.kpx.or.kr/board.es?bid=0095&mid=a10102090000&nPage=1"
+        }
+      ],
+      "period": null,
+      "tone": "neutral"
     },
     {
       "id": "nov-p-parts",
@@ -3035,28 +3656,29 @@
         "battery"
       ],
       "event": "제3차 ESS 중앙계약시장 최종 결과",
-      "watch": "우선협상 수치와 실제 낙찰·계약 규모 구분",
+      "watch": "11월 26일 자료가 안내한 일정. 12월 7일 전력거래소 공개 목록에서 최종 별도 공고를 찾지 못해 1,194MW는 우선협상 수치로 유지",
       "source": {
         "name": "기후에너지환경부·전력거래소",
         "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156791125"
       },
-      "stage": "11월 공고 일정",
-      "checkedAt": "2026-12-05"
+      "stage": "11월 공고 일정 · 최종 공고 재조회",
+      "checkedAt": "2026-12-07"
     },
     {
-      "date": "12. 7·10 점검",
+      "date": "12. 7",
       "sector": "2차전지",
       "categories": [
         "battery"
       ],
-      "event": "양극재 11월 품목별 수출통계 보강",
-      "watch": "하나증권 원표와 관세청 품목 코드·중량 확인",
+      "event": "하나증권 11월 양극재 수출 집계 공개",
+      "watch": "월간 수출액과 중량·단가의 전월비 대조",
       "source": {
-        "name": "관세청 수출입무역통계",
-        "url": "https://tradedata.go.kr/cts/index.do"
+        "name": "하나증권 · 12월 7일 2차전지 Weekly, 19쪽",
+        "url": "https://file.hanaw.com/download/research/FileServer/WEB/industry/industry/2026/12/06/Battery_Weekly_2026.12.07%280%29.pdf#page=19",
+        "published": "2026-12-07"
       },
-      "stage": "보고서 추적 일정",
-      "checkedAt": "2026-12-05"
+      "stage": "발표 완료",
+      "checkedAt": "2026-12-07"
     },
     {
       "date": "12월 중",
@@ -3102,6 +3724,68 @@
         "name": "한국자동차공학회 행사 안내",
         "url": "https://www.ksae.org/bbs/?category=&code=notice&gubun=&keyfield=&keyword=&mode=view&number=71788&page=1"
       }
+    },
+    {
+      "date": "12. 9",
+      "sector": "경제·사회·규제·정치",
+      "categories": [
+        "macro"
+      ],
+      "event": "한국은행 3분기 국민소득 잠정치",
+      "watch": "속보와 잠정치의 실질 GDP 차이 및 성장 기여도 확인",
+      "source": {
+        "name": "한국은행 월간 통계 일정",
+        "url": "https://www.bok.or.kr/portal/submain/submain/sts.do?menuNo=200094&viewType=SUBMAIN"
+      },
+      "stage": "공식 일정",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "date": "12. 30",
+      "sector": "경제·사회·규제·정치",
+      "categories": [
+        "macro"
+      ],
+      "event": "국가데이터처 11월 산업활동동향",
+      "watch": "생산·소매판매·설비투자의 10월 대비 흐름 확인",
+      "source": {
+        "name": "국가데이터처 12월 공표계획",
+        "url": "https://mods.go.kr/newsPln.es?mid=a10305000000&oa_mm=12"
+      },
+      "stage": "공식 일정",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "date": "12월 중",
+      "sector": "부동산",
+      "categories": [
+        "realestate"
+      ],
+      "event": "LH 매입확약·준공 후 미분양 매입 공고",
+      "watch": "신청 가능 지역·주택형·착공 기한 및 매입 기준 확인",
+      "source": {
+        "name": "국토교통부 · 제4차 정례브리핑",
+        "url": "https://m.korea.kr/briefing/policyBriefingView.do?newsId=156791026",
+        "published": "2026-11-26"
+      },
+      "stage": "발표 예정",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "date": "12월 중",
+      "sector": "AI",
+      "categories": [
+        "ai"
+      ],
+      "event": "AI 개인정보 처리 특례 시행령 의견 수렴",
+      "watch": "적법 수집 정보와 심의·안전조치 요건 검토. 2027년 1월 4일까지",
+      "source": {
+        "name": "개인정보보호위원회 · 시행령 입법예고",
+        "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156790321",
+        "published": "2026-11-23"
+      },
+      "stage": "의견 수렴 기간",
+      "checkedAt": "2026-12-07"
     }
   ],
   "sectorSummaries": [
@@ -3246,7 +3930,7 @@
         "battery",
         "energy"
       ],
-      "message": "전지 수출 확대와 리튬 현물 약세 병존 · 국내 도매전력 상승·원유 월말 하락",
+      "message": "전지 수출 증가·양극재 출하 감소 · 국내 도매전력 상승·원유 월말 하락",
       "stats": [
         [
           "이차전지 수출액",
@@ -3254,9 +3938,9 @@
           "2026-11"
         ],
         [
-          "탄산리튬 가격",
-          "85,750위안/톤",
-          "2026-11-30"
+          "양극재 수출액",
+          "4.1억 달러",
+          "11월 · 하나증권 집계"
         ],
         [
           "계통한계가격",
@@ -3570,59 +4254,158 @@
           "url": "https://hyundaimotorgroup.co.kr/ko/news/kia-november-2026-sales"
         }
       ]
+    },
+    {
+      "id": "nov-mid-s-cathode",
+      "categories": [
+        "battery"
+      ],
+      "title": "전지 수출과 양극재 출하의 흐름 차이",
+      "points": [
+        "산업통상부 이차전지 11월 수출 8.25억 달러, 10월 대비 +11.34%. 하나증권 11월 양극재 4.1억 달러, 전월비 −23.3%",
+        "양극재의 전월비 중량 −22.1%, 단가 −1.6%. 완제품 수출과 소재 출하의 고객·품목 차이와 출하 시차 점검"
+      ],
+      "sources": [
+        {
+          "name": "하나증권 · 12월 7일 2차전지 Weekly, 19쪽",
+          "url": "https://file.hanaw.com/download/research/FileServer/WEB/industry/industry/2026/12/06/Battery_Weekly_2026.12.07%280%29.pdf#page=19",
+          "published": "2026-12-07"
+        },
+        {
+          "name": "산업통상부 · 수출입 품목별 첨부표",
+          "url": "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/1c518cc2b46be58447d92230951193ec/778bdbf5db9ced7c8fd52756c00bf0cd#page=11",
+          "published": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "id": "nov-mid-s-auto",
+      "categories": [
+        "mobility"
+      ],
+      "title": "국내 신차 시장의 내수 판매·등록 구분",
+      "points": [
+        "11월 국산 완성차 5사 내수 판매 110,529대(전년비 −4.7%), 현대차 국내 56,813대",
+        "11월 수입 승용차 신규 등록 33,025대, 10월 등록 31,117대 대비 +6.1%. 차종과 거래 기준이 다른 두 수치의 합계는 제외"
+      ],
+      "sources": [
+        {
+          "name": "현대자동차그룹 · 11월 실적",
+          "url": "https://www.hyundaimotorgroup.com/ko/news/hyundai-motor-company-november-2026-sales",
+          "published": "2026-12-01"
+        },
+        {
+          "name": "M포스트 · 국내 완성차 5사 집계",
+          "url": "https://www.mobilitypost.co.kr/news/articleView.html?idxno=4833",
+          "published": "2026-12-01"
+        },
+        {
+          "name": "한국수입자동차협회 · 수입 승용차 신규 등록",
+          "url": "https://www.kaida.co.kr/ko/kaida/bbsView.do?articleSeq=59759&boardSeq=15"
+        }
+      ]
+    },
+    {
+      "id": "nov-mid-s-budget",
+      "categories": [
+        "defense"
+      ],
+      "title": "우주항공청 확정 예산과 기업 실적의 기준 구분",
+      "points": [
+        "12월 2일 국회 의결로 2027년 우주항공청 예산·기금 1조 6,251억 원 확정. 9월 정부안보다 240억 원 감소",
+        "기업 수주잔고와 영업이익률은 3분기 기준. 확정 예산의 후속 공고·발주와 기업 공시의 매출 인식 시점을 별도 추적"
+      ],
+      "sources": [
+        {
+          "name": "우주항공청 · 국회 확정 예산 설명",
+          "url": "https://www.korea.kr/news/policyFocusView.do?newsId=148977118&pWise=main&pWiseMain=F2&pkgId=49500845",
+          "published": "2026-12-03"
+        },
+        {
+          "name": "우주항공청 · 정책브리핑",
+          "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156776389"
+        },
+        {
+          "name": "헤럴드경제 · 3사 수주잔고 집계",
+          "url": "https://mbiz.heraldcorp.com/article/10925241"
+        }
+      ]
+    },
+    {
+      "id": "nov-mid-s-reserves",
+      "categories": [
+        "macro"
+      ],
+      "title": "11월 말 외환보유액 보조지표",
+      "points": [
+        "11월 말 외환보유액 4,492.6억 달러. 10월 말 대비 61.0억 달러 증가",
+        "금융기관 외화예수금과 운용수익 등 변동 요인을 서울시장 환율 15:30 종가와 분리해 해석"
+      ],
+      "sources": [
+        {
+          "name": "한국은행 · 11월 말 외환보유액",
+          "url": "https://www.bok.or.kr/portal/bbs/B0000502/view.do?menuNo=201263&nttId=11067393",
+          "published": "2026-12-03"
+        },
+        {
+          "name": "KDI · 한국은행 자료 재배포",
+          "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=290667",
+          "published": "2026-12-03"
+        }
+      ]
     }
   ],
   "sectorCoverage": {
     "macro": {
-      "news": 7,
-      "policy": 2,
-      "calendar": 2,
-      "notes": "산업통상부·관세청 11월 수출 및 첨부, 한국은행 11월 통화정책·경제전망·소비심리, 국가데이터처 고용·산업활동·물가, 국무회의 브리핑 및 거래소 일별 흐름 대조"
+      "news": 8,
+      "policy": 5,
+      "calendar": 4,
+      "notes": "한국은행 경제전망·금통위·월간 공표표·기업경기, 국가데이터처 12월 공표표, 산업통상부·관세청 첨부, 금융위원회와 KDI 대조"
     },
     "realestate": {
-      "news": 3,
-      "policy": 2,
-      "calendar": 2,
-      "notes": "국토교통부 주택통계 상세·KDI 재배포, 제3차 공급 브리핑, 한국부동산원 공표표, KB 월간 조사와 두 재배포 경로 점검"
+      "news": 4,
+      "policy": 3,
+      "calendar": 3,
+      "notes": "국토교통부 10월 주택통계와 KDI 원문 재배포, 3·4차 공급 브리핑, 국무조정실 신속공급 점검회의, KB 월간 주택종합 조사·전재와 한국부동산원 공표표 대조"
     },
     "mobility": {
-      "news": 5,
+      "news": 6,
       "policy": 1,
       "calendar": 3,
-      "notes": "산업통상부 품목별 통관·자동차 월보, 현대자동차그룹·기아 뉴스룸, CPCA 잠정·확정의 두 재배포 비교"
+      "notes": "산업통상부 자동차산업 동향과 KDI, 현대·기아 뉴스룸, 국산 판매 집계·KAIDA 등록표, CPCA 양월 잠정·10월 확정 원문 비교"
     },
     "defense": {
-      "news": 7,
+      "news": 8,
       "policy": 1,
       "calendar": 2,
-      "notes": "우주항공청 11월 보도자료의 상세설계·인증·펀드, 방위사업청 공동위, KAI·한화에어로·LIG D&A·현대로템 3분기 IR와 공시 경로 대조"
+      "notes": "우주항공청 보도자료·확정 예산, 방위사업청 목록·브라질 공동위 원문, 한화에어로·LIG 공시, 현대로템 IR·KAI 분기자료 경로 대조"
     },
     "ai": {
-      "news": 4,
-      "policy": 1,
-      "calendar": 2,
-      "notes": "OpenAI·Anthropic·Google DeepMind 발표, 독립 Artificial Analysis 평가, Indxx IAIQP PR 두 월말과 과기정통부 정책 대조"
+      "news": 5,
+      "policy": 3,
+      "calendar": 3,
+      "notes": "Artificial Analysis 출시 평가·모델별 비용표, Indxx IAIQP 차트, Google·OpenAI·Anthropic 뉴스룸, 행안부·개인정보위·과기정통부 발표 대조"
     },
     "robotics": {
-      "news": 5,
+      "news": 6,
       "policy": 1,
       "calendar": 2,
-      "notes": "산업통상부·국가표준 보도자료, Agility IR·Boston Dynamics·Volvo Cars 원문, 로봇 산업 브리핑과 VettaFi NTR 공식 차트 대조"
+      "notes": "VettaFi NTR 차트 3개월 구간 월말 툴팁, 로봇산업진흥원 목록·LG전자, Volvo Cars·Hexagon 공동 발표, Agility 상장 IR 및 산업통상부 표준안 대조"
     },
     "battery": {
-      "news": 4,
-      "policy": 1,
-      "calendar": 2,
-      "notes": "산업통상부 첨부 품목별표, CCMN 일별 현물, 하나증권 범위와 관세청 코드를 검토. 삼성SDI·LG에너지솔루션 발표 및 전력거래소 중앙계약 대조"
-    },
-    "energy": {
-      "news": 2,
+      "news": 7,
       "policy": 2,
       "calendar": 2,
-      "notes": "에너지시장 일별표, EIA·세계은행 자료, 전력거래소 두 표, KRX 배출권 시황 재배포, EEX 경매, 공단 등록정보·재배포 범위 및 기후부·외교부 발표 대조"
+      "notes": "하나증권 원표 19쪽·관세청 잠정 첨부·산업통상부 MTI 표, CCMN 전일 현물·Mysteel 범위, LG에너지솔루션·삼성SDI 뉴스룸과 전력거래소 위원회 목록 대조"
+    },
+    "energy": {
+      "news": 4,
+      "policy": 2,
+      "calendar": 2,
+      "notes": "세계은행 Pink Sheet, Dubai Cash·KPX 통합 SMP와 EUA CFI2Zc1, KRX KAU26 시황·배출권협회, 에너지공단 API와 재게시 범위, 기후대응위·외교부 원문 대조"
     }
   },
-  "revisionNote": "12월 5일 11월 첫 발행. 8개 섹터의 발표와 36개 지표 점검. ROBO NTR·Indxx PR 두 월말 직접 대조, 월별·분기·연간 및 대체 계열 구분.",
+  "revisionNote": "12월 7일 중간 보강. 양극재 수출 11월 집계 반영, CPCA 양월 잠정 비교, 우주항공청 2027년 확정 예산, 탄산리튬 직전 거래일 원문 및 11월 이슈·정책 추가. 5일판 보존 이력과 36개 지표 대조 경로 누적.",
   "releaseReviews": [
     {
       "checkedAt": "2026-12-05",
@@ -4759,6 +5542,1581 @@
           "note": "공단 등록정보 API와 부분 공개 데이터허브에서 11월 말 전체 등록 고유 기업 합계 대조 불가. 거래 현황·부분 집계는 별도 모집단"
         }
       ]
+    },
+    {
+      "checkedAt": "2026-12-07",
+      "window": {
+        "from": "2026-11-01",
+        "to": "2026-11-30"
+      },
+      "sections": [
+        {
+          "category": "macro",
+          "scope": "한국은행 경제전망·금통위·월간 공표표·기업경기, 국가데이터처 12월 공표표, 산업통상부·관세청 첨부, 금융위원회와 KDI 대조",
+          "changes": [
+            {
+              "id": "nov-n-industry",
+              "published": "2026-11-30",
+              "eventDate": "2026-11-30",
+              "period": "2026-10",
+              "source": {
+                "name": "국가데이터처",
+                "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156791335"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-outlook",
+              "published": "2026-11-26",
+              "eventDate": "2026-11-26",
+              "period": "2026/2027 전망",
+              "source": {
+                "name": "한국은행",
+                "url": "https://www.bok.or.kr/portal/bbs/B0000502/view.do?menuNo=200690&nttId=11067101"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-sentiment",
+              "published": "2026-11-24",
+              "eventDate": "2026-11-24",
+              "period": "2026-11",
+              "source": {
+                "name": "한국은행",
+                "url": "https://www.bok.or.kr/portal/bbs/B0000501/view.do?menuNo=201264&nttId=11066918"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-cabinet",
+              "published": "2026-11-24",
+              "eventDate": "2026-11-24",
+              "period": null,
+              "source": {
+                "name": "국무회의 브리핑",
+                "url": "https://www.korea.kr/briefing/stateCouncilView.do?newsId=148976402"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-trade",
+              "published": "2026-11-19",
+              "eventDate": "2026-11-19",
+              "period": "2026-01/2026-11",
+              "source": {
+                "name": "산업통상부",
+                "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172422/view"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-loans",
+              "published": "2026-11-12",
+              "eventDate": "2026-11-12",
+              "period": "2026-10",
+              "source": {
+                "name": "금융위원회",
+                "url": "https://www.fsc.go.kr/po010102/88124"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-jobs",
+              "published": "2026-11-11",
+              "eventDate": "2026-11-11",
+              "period": "2026-10",
+              "source": {
+                "name": "국가데이터처",
+                "url": "https://mods.go.kr/board.es?act=view&bid=210&list_no=447893&mainXml=Y&mid=a10301010000"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-mid-n-sentiment",
+              "published": "2026-11-25",
+              "eventDate": "2026-11-25",
+              "period": "2026-11",
+              "source": {
+                "name": "한국은행 · 11월 기업경기조사",
+                "url": "https://www.bok.or.kr/portal/bbs/B0000501/view.do?menuNo=200690&nttId=11066975",
+                "published": "2026-11-25"
+              },
+              "previouslyIncluded": false,
+              "result": "중간 보강에 추가",
+              "addedSources": [
+                {
+                  "name": "한국은행 · 11월 기업경기조사",
+                  "url": "https://www.bok.or.kr/portal/bbs/B0000501/view.do?menuNo=200690&nttId=11066975",
+                  "published": "2026-11-25"
+                },
+                {
+                  "name": "KDI 공식 조사 재배포",
+                  "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=290085"
+                }
+              ]
+            },
+            {
+              "id": "nov-p-rate",
+              "published": "2026-11-26",
+              "eventDate": "2026-11-26",
+              "period": null,
+              "source": {
+                "name": "한국은행",
+                "url": "https://www.bok.or.kr/portal/bbs/P0000559/view.do?menuNo=200690&nttId=11067084&programType=newsData"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-p-rule",
+              "published": "2026-11-03",
+              "eventDate": "2026-11-03",
+              "period": null,
+              "source": {
+                "name": "국무조정실 원문",
+                "url": "https://www.opm.go.kr/opm/news/press-release.do?articleNo=164048&attachNo=157609&mode=download#page=1"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-mid-p-market-stability",
+              "published": "2026-11-30",
+              "eventDate": "2026-11-30",
+              "period": null,
+              "source": {
+                "name": "금융위원회 · 금융권 긴급 점검회의",
+                "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148976794",
+                "published": "2026-11-30"
+              },
+              "previouslyIncluded": false,
+              "result": "중간 보강에 추가",
+              "addedSources": [
+                {
+                  "name": "금융위원회 · 금융권 긴급 점검회의",
+                  "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148976794",
+                  "published": "2026-11-30"
+                },
+                {
+                  "name": "연합뉴스 · 금융위원회 발표 대조",
+                  "url": "https://www.yna.co.kr/view/AKR20261130074052002"
+                }
+              ]
+            },
+            {
+              "id": "nov-mid-p-inclusive-finance",
+              "published": "2026-11-26",
+              "eventDate": "2026-11-26",
+              "period": null,
+              "source": {
+                "name": "금융위원회 · 제8차 포용적 금융 대전환 회의",
+                "url": "https://www.fsc.go.kr/no010101/88232",
+                "published": "2026-11-26"
+              },
+              "previouslyIncluded": false,
+              "result": "중간 보강에 추가",
+              "addedSources": [
+                {
+                  "name": "금융위원회 · 제8차 포용적 금융 대전환 회의",
+                  "url": "https://www.fsc.go.kr/no010101/88232",
+                  "published": "2026-11-26"
+                }
+              ]
+            },
+            {
+              "id": "nov-mid-p-tech-transfer",
+              "published": "2026-11-30",
+              "eventDate": "2026-11-27",
+              "period": "2026/2028 계획",
+              "source": {
+                "name": "산업통상부 · 촉진계획 발표",
+                "url": "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/a0790cf07c7cf83db84e86e6b400c60d#page=1",
+                "published": "2026-11-30"
+              },
+              "previouslyIncluded": false,
+              "result": "중간 보강에 추가",
+              "addedSources": [
+                {
+                  "name": "산업통상부 · 촉진계획 발표",
+                  "url": "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/a0790cf07c7cf83db84e86e6b400c60d#page=1",
+                  "published": "2026-11-30"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "category": "realestate",
+          "scope": "국토교통부 10월 주택통계와 KDI 원문 재배포, 3·4차 공급 브리핑, 국무조정실 신속공급 점검회의, KB 월간 주택종합 조사·전재와 한국부동산원 공표표 대조",
+          "changes": [
+            {
+              "id": "nov-n-housing",
+              "published": "2026-11-30",
+              "eventDate": "2026-11-30",
+              "period": "2026-10",
+              "source": {
+                "name": "국토교통부",
+                "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092655"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-homeprices",
+              "published": "2026-11-29",
+              "eventDate": "2026-11-29",
+              "period": "2026-11",
+              "source": {
+                "name": "연합뉴스 · KB부동산 조사 재배포",
+                "url": "https://www.yna.co.kr/view/AKR20261129029700003"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-landmark",
+              "published": "2026-11-29",
+              "eventDate": "2026-11-29",
+              "period": "2026-11",
+              "source": {
+                "name": "연합뉴스 · KB부동산 조사 재배포",
+                "url": "https://www.yna.co.kr/view/AKR20261129029700003"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-mid-n-supply-meeting",
+              "published": "2026-11-27",
+              "eventDate": "2026-11-27",
+              "period": null,
+              "source": {
+                "name": "국무조정실 · 회의 결과",
+                "url": "https://www.opm.go.kr/opm/news/press-release.do?articleNo=164338&attachNo=158102&mode=download#page=1",
+                "published": "2026-11-27"
+              },
+              "previouslyIncluded": false,
+              "result": "중간 보강에 추가",
+              "addedSources": [
+                {
+                  "name": "국무조정실 · 회의 결과",
+                  "url": "https://www.opm.go.kr/opm/news/press-release.do?articleNo=164338&attachNo=158102&mode=download#page=1",
+                  "published": "2026-11-27"
+                }
+              ]
+            },
+            {
+              "id": "nov-p-public",
+              "published": "2026-11-26",
+              "eventDate": "2026-11-26",
+              "period": null,
+              "source": {
+                "name": "국토교통부·정책브리핑",
+                "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790999"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-p-supply",
+              "published": "2026-11-13",
+              "eventDate": "2026-11-13",
+              "period": null,
+              "source": {
+                "name": "국토교통부·관계부처",
+                "url": "https://molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092595"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-mid-p-housing-purchase",
+              "published": "2026-11-26",
+              "eventDate": "2026-11-26",
+              "period": null,
+              "source": {
+                "name": "국토교통부 · 제4차 정례브리핑",
+                "url": "https://m.korea.kr/briefing/policyBriefingView.do?newsId=156791026",
+                "published": "2026-11-26"
+              },
+              "previouslyIncluded": false,
+              "result": "중간 보강에 추가",
+              "addedSources": [
+                {
+                  "name": "국토교통부 · 제4차 정례브리핑",
+                  "url": "https://m.korea.kr/briefing/policyBriefingView.do?newsId=156791026",
+                  "published": "2026-11-26"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "category": "mobility",
+          "scope": "산업통상부 자동차산업 동향과 KDI, 현대·기아 뉴스룸, 국산 판매 집계·KAIDA 등록표, CPCA 양월 잠정·10월 확정 원문 비교",
+          "changes": [
+            {
+              "id": "nov-n-guangzhou",
+              "published": "2026-11-27",
+              "eventDate": "2026-11-27",
+              "period": null,
+              "source": {
+                "name": "현대자동차그룹",
+                "url": "https://www.hyundaimotorgroup.com/en/news/hyundai-motor-company-china-ioniq-auto-guangzhou-2026"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-charger",
+              "published": "2026-11-25",
+              "eventDate": "2026-11-25",
+              "period": null,
+              "source": {
+                "name": "현대자동차그룹",
+                "url": "https://www.hyundaimotorgroup.com/ko/news/hyundai-motor-group-hmg-global-slow-ev-charger-unveiled"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-elantra",
+              "published": "2026-11-19",
+              "eventDate": "2026-11-19",
+              "period": null,
+              "source": {
+                "name": "현대자동차그룹",
+                "url": "https://www.hyundaimotorgroup.com/en/news/hyundai-motor-unveils-the-all-new-elantra-bringing-dynamic-confidence-to-the-compact-sedan"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-autos",
+              "published": "2026-11-16",
+              "eventDate": "2026-11-16",
+              "period": "2026-10",
+              "source": {
+                "name": "산업통상부",
+                "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172411/view"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-chinamix",
+              "published": "2026-11-09",
+              "eventDate": "2026-11-09",
+              "period": "2026-10",
+              "source": {
+                "name": "Mysteel · CPCA 월보 재배포",
+                "url": "https://news.mysteel.com/a/26110913/F4EFA9FE8C958763.html"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-mid-n-kia-finalist",
+              "published": "2026-11-20",
+              "eventDate": "2026-11-19",
+              "period": null,
+              "source": {
+                "name": "기아 · 현대자동차그룹 뉴스룸",
+                "url": "https://www.hyundaimotorgroup.co.kr/en/news/kia-ev3-and-k4-hatchback-named-as-finalists-in-2027-north-american-car-truck-and-utility-vehicle-of-the-year-awards",
+                "published": "2026-11-20"
+              },
+              "previouslyIncluded": false,
+              "result": "중간 보강에 추가",
+              "addedSources": [
+                {
+                  "name": "기아 · 현대자동차그룹 뉴스룸",
+                  "url": "https://www.hyundaimotorgroup.co.kr/en/news/kia-ev3-and-k4-hatchback-named-as-finalists-in-2027-north-american-car-truck-and-utility-vehicle-of-the-year-awards",
+                  "published": "2026-11-20"
+                },
+                {
+                  "name": "기아 발표 영문 배포",
+                  "url": "https://www.prnewswire.com/news-releases/kia-ev3-and-k4-hatchback-named-as-finalists-in-2027-north-american-car-truck-and-utility-vehicle-of-the-year-awards-302944866.html",
+                  "published": "2026-11-19"
+                }
+              ]
+            },
+            {
+              "id": "nov-p-parts",
+              "published": "2026-11-09",
+              "eventDate": "2026-11-09",
+              "period": null,
+              "source": {
+                "name": "산업통상부 공고 2026-696",
+                "url": "https://www.motir.go.kr/kor/article/ATCLc01b2801b/71417/view"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            }
+          ]
+        },
+        {
+          "category": "defense",
+          "scope": "우주항공청 보도자료·확정 예산, 방위사업청 목록·브라질 공동위 원문, 한화에어로·LIG 공시, 현대로템 IR·KAI 분기자료 경로 대조",
+          "changes": [
+            {
+              "id": "nov-n-water",
+              "published": "2026-11-30",
+              "eventDate": "2026-11-30",
+              "period": null,
+              "source": {
+                "name": "우주항공청 보도자료 목록",
+                "url": "https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/list.do"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-fund",
+              "published": "2026-11-27",
+              "eventDate": "2026-11-27",
+              "period": null,
+              "source": {
+                "name": "우주항공청 보도자료 목록",
+                "url": "https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/list.do"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-airtest",
+              "published": "2026-11-27",
+              "eventDate": "2026-11-27",
+              "period": null,
+              "source": {
+                "name": "우주항공청 보도자료 목록",
+                "url": "https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/list.do"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-brazil",
+              "published": "2026-11-24",
+              "eventDate": "2026-11-23",
+              "period": null,
+              "source": {
+                "name": "방위사업청",
+                "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156790463"
+              },
+              "previouslyIncluded": true,
+              "result": "기존 항목 유지 및 대조 원문 추가",
+              "addedSources": [
+                {
+                  "name": "방위사업청 원문",
+                  "url": "https://www.dapa.go.kr/dapa/doc/selectDoc.do?bbsSeq=326&docSeq=59511&menuSeq=3069"
+                }
+              ]
+            },
+            {
+              "id": "nov-n-lig",
+              "published": "2026-11-16",
+              "eventDate": "2026-11-16",
+              "period": "2026-Q3",
+              "source": {
+                "name": "LIG D&A 공식 공시 목록",
+                "url": "https://www.ligdefenseaerospace.com/ir/posting.do"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-cheollian",
+              "published": "2026-11-12",
+              "eventDate": "2026-11-12",
+              "period": null,
+              "source": {
+                "name": "관계부처 공동 발표",
+                "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156788898"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-indonesia",
+              "published": "2026-11-11",
+              "eventDate": "2026-11-11",
+              "period": null,
+              "source": {
+                "name": "방위사업청",
+                "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156788769"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-mid-n-hanwha-aero",
+              "published": "2026-11-13",
+              "eventDate": "2026-11-13",
+              "period": null,
+              "source": {
+                "name": "한화에어로스페이스 뉴스룸",
+                "url": "https://www.hanwhaaerospace.com/kor/media/newsroom/view.do?seq=672",
+                "published": "2026-11-13"
+              },
+              "previouslyIncluded": false,
+              "result": "중간 보강에 추가",
+              "addedSources": [
+                {
+                  "name": "한화에어로스페이스 뉴스룸",
+                  "url": "https://www.hanwhaaerospace.com/kor/media/newsroom/view.do?seq=672",
+                  "published": "2026-11-13"
+                }
+              ]
+            },
+            {
+              "id": "nov-p-satstand",
+              "published": "2026-11-30",
+              "eventDate": "2026-11-30",
+              "period": null,
+              "source": {
+                "name": "우주항공청 보도자료 목록",
+                "url": "https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/list.do"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            }
+          ]
+        },
+        {
+          "category": "ai",
+          "scope": "Artificial Analysis 출시 평가·모델별 비용표, Indxx IAIQP 차트, Google·OpenAI·Anthropic 뉴스룸, 행안부·개인정보위·과기정통부 발표 대조",
+          "changes": [
+            {
+              "id": "nov-n-dc",
+              "published": "2026-11-29",
+              "eventDate": "2026-11-28",
+              "period": null,
+              "source": {
+                "name": "과학기술정보통신부",
+                "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148976705"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-gemini",
+              "published": "2026-11-18",
+              "eventDate": "2026-11-18",
+              "period": null,
+              "source": {
+                "name": "Google DeepMind",
+                "url": "https://deepmind.google/models/model-cards/gemini-4-neon/"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-gpt",
+              "published": "2026-11-17",
+              "eventDate": "2026-11-17",
+              "period": null,
+              "source": {
+                "name": "OpenAI 공식 출시 자료",
+                "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/internal-deployment-of-gpt-6.2-astra-and-gpt-6.2-sol"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-claude",
+              "published": "2026-11-09",
+              "eventDate": "2026-11-09",
+              "period": null,
+              "source": {
+                "name": "Anthropic",
+                "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-mid-n-hydrogen",
+              "published": "2026-11-12",
+              "eventDate": "2026-11-12",
+              "period": null,
+              "source": {
+                "name": "Google 공식 블로그",
+                "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+                "published": "2026-11-12"
+              },
+              "previouslyIncluded": false,
+              "result": "중간 보강에 추가",
+              "addedSources": [
+                {
+                  "name": "Google 공식 블로그",
+                  "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+                  "published": "2026-11-12"
+                },
+                {
+                  "name": "Google DeepMind 모델 카드",
+                  "url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/"
+                }
+              ]
+            },
+            {
+              "id": "nov-p-dc",
+              "published": "2026-11-29",
+              "eventDate": "2026-11-29",
+              "period": null,
+              "source": {
+                "name": "과학기술정보통신부",
+                "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148976705"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-mid-p-privacy",
+              "published": "2026-11-23",
+              "eventDate": "2026-11-23",
+              "period": null,
+              "source": {
+                "name": "개인정보보호위원회 · 시행령 입법예고",
+                "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156790321",
+                "published": "2026-11-23"
+              },
+              "previouslyIncluded": false,
+              "result": "중간 보강에 추가",
+              "addedSources": [
+                {
+                  "name": "개인정보보호위원회 · 시행령 입법예고",
+                  "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156790321",
+                  "published": "2026-11-23"
+                }
+              ]
+            },
+            {
+              "id": "nov-mid-p-public-ai",
+              "published": "2026-11-24",
+              "eventDate": "2026-11-25",
+              "period": null,
+              "source": {
+                "name": "행정안전부 · 공공 AI 서비스 가이드라인",
+                "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=131199",
+                "published": "2026-11-24"
+              },
+              "previouslyIncluded": false,
+              "result": "중간 보강에 추가",
+              "addedSources": [
+                {
+                  "name": "행정안전부 · 공공 AI 서비스 가이드라인",
+                  "url": "https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=131199",
+                  "published": "2026-11-24"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "category": "robotics",
+          "scope": "VettaFi NTR 차트 3개월 구간 월말 툴팁, 로봇산업진흥원 목록·LG전자, Volvo Cars·Hexagon 공동 발표, Agility 상장 IR 및 산업통상부 표준안 대조",
+          "changes": [
+            {
+              "id": "nov-n-volvo",
+              "published": "2026-11-26",
+              "eventDate": "2026-11-26",
+              "period": null,
+              "source": {
+                "name": "Volvo Cars",
+                "url": "https://www.volvocars.com/intl/media/press-releases/CC9EB8A9723DD536/"
+              },
+              "previouslyIncluded": true,
+              "result": "기존 항목 유지 및 대조 원문 추가",
+              "addedSources": [
+                {
+                  "name": "Hexagon Robotics · 공동 발표 상대방",
+                  "url": "https://robotics.hexagon.com/volvo-cars-aeon-humanoid-robots-for-manufacturing/",
+                  "published": "2026-11-26"
+                }
+              ]
+            },
+            {
+              "id": "nov-n-agilitylead",
+              "published": "2026-11-18",
+              "eventDate": "2026-11-18",
+              "period": null,
+              "source": {
+                "name": "Agility Robotics IR",
+                "url": "https://investors.agilityrobotics.com/node/7726/pdf#page=1"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-agility",
+              "published": "2026-11-05",
+              "eventDate": "2026-11-05",
+              "period": null,
+              "source": {
+                "name": "Agility Robotics",
+                "url": "https://www.agilityrobotics.com/content/agility-becomes-first-u-s-publicly-listed-humanoid-robotics-compa"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-world",
+              "published": "2026-11-04",
+              "eventDate": "2026-11-04",
+              "period": null,
+              "source": {
+                "name": "산업통상부",
+                "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156787899"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-stretch",
+              "published": "2026-11-03",
+              "eventDate": "2026-11-03",
+              "period": null,
+              "source": {
+                "name": "Boston Dynamics",
+                "url": "https://bostondynamics.com/news/boston-dynamics-launches-next-generation-stretch-robot/"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-mid-n-lge-quality",
+              "published": "2026-11-16",
+              "eventDate": "2026-11-13",
+              "period": null,
+              "source": {
+                "name": "LG전자 뉴스룸",
+                "url": "https://www.lge.co.kr/story/newsroom/236241",
+                "published": "2026-11-16"
+              },
+              "previouslyIncluded": false,
+              "result": "중간 보강에 추가",
+              "addedSources": [
+                {
+                  "name": "LG전자 뉴스룸",
+                  "url": "https://www.lge.co.kr/story/newsroom/236241",
+                  "published": "2026-11-16"
+                },
+                {
+                  "name": "한국로봇산업진흥원 보도자료 목록",
+                  "url": "https://www.kiria.org/portal/info/portalInfoNewsClipSideList.do"
+                }
+              ]
+            },
+            {
+              "id": "nov-p-ks",
+              "published": "2026-11-27",
+              "eventDate": "2026-11-27",
+              "period": null,
+              "source": {
+                "name": "산업통상부 국가기술표준원 · 원문 PDF",
+                "url": "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/65908a46506681816647f6729d2fe455#page=1"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            }
+          ]
+        },
+        {
+          "category": "battery",
+          "scope": "하나증권 원표 19쪽·관세청 잠정 첨부·산업통상부 MTI 표, CCMN 전일 현물·Mysteel 범위, LG에너지솔루션·삼성SDI 뉴스룸과 전력거래소 위원회 목록 대조",
+          "changes": [
+            {
+              "id": "nov-n-sdienvironment",
+              "published": "2026-11-25",
+              "eventDate": "2026-11-25",
+              "period": null,
+              "source": {
+                "name": "삼성SDI",
+                "url": "https://news.samsungsdi.com/ko/click?seq=528"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-lithium",
+              "published": "2026-11-23",
+              "eventDate": "2026-11-23",
+              "period": null,
+              "source": {
+                "name": "CCMN",
+                "url": "https://zn.ccmn.cn/news/ZX003/202611/35e8d3823f1b41f6a470c9299cb76062.html"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-sdi",
+              "published": "2026-11-16",
+              "eventDate": "2026-11-16",
+              "period": null,
+              "source": {
+                "name": "삼성SDI 국문 보도자료",
+                "url": "https://www.samsungsdi.co.kr/sdi-now/sdi-news/5101.html"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-lges",
+              "published": "2026-11-03",
+              "eventDate": "2026-11-03",
+              "period": "2026-Q3",
+              "source": {
+                "name": "LG에너지솔루션",
+                "url": "https://news.lgensol.com/company-news/press-releases/5549/"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-mid-n-lges-vertech",
+              "published": "2026-11-12",
+              "eventDate": "2026-11-12",
+              "period": null,
+              "source": {
+                "name": "LG에너지솔루션 뉴스룸",
+                "url": "https://news.lgensol.com/company-news/press-releases/5607/",
+                "published": "2026-11-12"
+              },
+              "previouslyIncluded": false,
+              "result": "중간 보강에 추가",
+              "addedSources": [
+                {
+                  "name": "LG에너지솔루션 뉴스룸",
+                  "url": "https://news.lgensol.com/company-news/press-releases/5607/",
+                  "published": "2026-11-12"
+                }
+              ]
+            },
+            {
+              "id": "nov-mid-n-lges-data-center",
+              "published": "2026-11-18",
+              "eventDate": "2026-11-17",
+              "period": null,
+              "source": {
+                "name": "LG에너지솔루션 글로벌 뉴스룸",
+                "url": "https://news.lgensol.com/company-news/press-releases/5631/",
+                "published": "2026-11-18"
+              },
+              "previouslyIncluded": false,
+              "result": "중간 보강에 추가",
+              "addedSources": [
+                {
+                  "name": "LG에너지솔루션 글로벌 뉴스룸",
+                  "url": "https://news.lgensol.com/company-news/press-releases/5631/",
+                  "published": "2026-11-18"
+                },
+                {
+                  "name": "LG 그룹 국문 보도자료",
+                  "url": "https://lg.co.kr/media/release/30785"
+                }
+              ]
+            },
+            {
+              "id": "nov-mid-n-re-pulse",
+              "published": "2026-11-10",
+              "eventDate": "2026-11-10",
+              "period": null,
+              "source": {
+                "name": "LG에너지솔루션 뉴스룸",
+                "url": "https://news.lgensol.com/company-news/press-releases/5575/",
+                "published": "2026-11-10"
+              },
+              "previouslyIncluded": false,
+              "result": "중간 보강에 추가",
+              "addedSources": [
+                {
+                  "name": "LG에너지솔루션 뉴스룸",
+                  "url": "https://news.lgensol.com/company-news/press-releases/5575/",
+                  "published": "2026-11-10"
+                }
+              ]
+            },
+            {
+              "id": "nov-p-ess",
+              "published": "2026-11-26",
+              "eventDate": "2026-11-26",
+              "period": null,
+              "source": {
+                "name": "기후에너지환경부·전력거래소",
+                "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156791125"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-mid-p-ess-bid-rules",
+              "published": "2026-11-30",
+              "eventDate": "2026-11-11",
+              "period": null,
+              "source": {
+                "name": "전력거래소 · 제26-12차 중앙계약시장위원회 공개 의결서",
+                "url": "https://kpx.or.kr/boardDownload.es?bid=0095&list_no=78604&seq=1#page=1",
+                "published": "2026-11-30"
+              },
+              "previouslyIncluded": false,
+              "result": "중간 보강에 추가",
+              "addedSources": [
+                {
+                  "name": "전력거래소 · 제26-12차 중앙계약시장위원회 공개 의결서",
+                  "url": "https://kpx.or.kr/boardDownload.es?bid=0095&list_no=78604&seq=1#page=1",
+                  "published": "2026-11-30"
+                },
+                {
+                  "name": "전력거래소 위원회 회의 결과 목록",
+                  "url": "https://new.kpx.or.kr/board.es?bid=0095&mid=a10102090000&nPage=1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "category": "energy",
+          "scope": "세계은행 Pink Sheet, Dubai Cash·KPX 통합 SMP와 EUA CFI2Zc1, KRX KAU26 시황·배출권협회, 에너지공단 API와 재게시 범위, 기후대응위·외교부 원문 대조",
+          "changes": [
+            {
+              "id": "nov-n-eex",
+              "published": "2026-11-24",
+              "eventDate": "2026-11-24",
+              "period": null,
+              "source": {
+                "name": "EEX 거래소 원문",
+                "url": "https://www.eex.com/fileadmin/Global/News/EEX/EEX_Customer_Information/2026/20261124_CI_Adjustment_of_Auction_Calendar.pdf"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-n-cop",
+              "published": "2026-11-23",
+              "eventDate": "2026-11-22",
+              "period": null,
+              "source": {
+                "name": "외교부",
+                "url": "https://www.mofa.go.kr/www/brd/m_4080/view.do?page=2&pitem=10&seq=377801"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-mid-n-fuelcell",
+              "published": "2026-11-10",
+              "eventDate": "2026-11-10",
+              "period": null,
+              "source": {
+                "name": "한화그룹 뉴스룸",
+                "url": "https://www.hanwha.co.kr/newsroom/media_center/news/news_view.do?seq=16428",
+                "published": "2026-11-10"
+              },
+              "previouslyIncluded": false,
+              "result": "중간 보강에 추가",
+              "addedSources": [
+                {
+                  "name": "한화그룹 뉴스룸",
+                  "url": "https://www.hanwha.co.kr/newsroom/media_center/news/news_view.do?seq=16428",
+                  "published": "2026-11-10"
+                }
+              ]
+            },
+            {
+              "id": "nov-mid-n-buildings",
+              "published": "2026-11-19",
+              "eventDate": "2026-11-19",
+              "period": null,
+              "source": {
+                "name": "국가기후위기대응위원회 · 포럼 보도자료",
+                "url": "https://www.opm.go.kr/opm/news/press-release.do?articleNo=164243&attachNo=157938&mode=download#page=1",
+                "published": "2026-11-19"
+              },
+              "previouslyIncluded": false,
+              "result": "중간 보강에 추가",
+              "addedSources": [
+                {
+                  "name": "국가기후위기대응위원회 · 포럼 보도자료",
+                  "url": "https://www.opm.go.kr/opm/news/press-release.do?articleNo=164243&attachNo=157938&mode=download#page=1",
+                  "published": "2026-11-19"
+                }
+              ]
+            },
+            {
+              "id": "nov-p-occcm",
+              "published": "2026-11-16",
+              "eventDate": "2026-11-16",
+              "period": null,
+              "source": {
+                "name": "기후에너지환경부",
+                "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156789503&pWise=mSub&pWiseSub=C4"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            },
+            {
+              "id": "nov-p-cbam",
+              "published": "2026-11-12",
+              "eventDate": "2026-11-05",
+              "period": null,
+              "source": {
+                "name": "산업통상부·기후에너지환경부",
+                "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156788828"
+              },
+              "previouslyIncluded": true,
+              "result": "1차판 수록 확인"
+            }
+          ]
+        }
+      ],
+      "statistics": [
+        {
+          "id": "provided-m-4-1",
+          "period": "2026-11",
+          "published": "2026-12-01",
+          "source": {
+            "name": "산업통상부 · 11월 수출입 동향",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view",
+            "published": "2026-12-01"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "산업통상부 통관 잠정 본문·첨부 및 관세청 동일 기간 총괄 재대조."
+        },
+        {
+          "id": "provided-m-4-2",
+          "period": "2026-11-30",
+          "published": "2026-11-30",
+          "source": {
+            "name": "KRX 정보데이터시스템",
+            "url": "https://data.krx.co.kr/contents/MDC/MAIN/main/index.cmd"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "11월 30일 5,221.17과 10월 30일 5,730.74 거래일의 종가·마감 재게시 구분."
+        },
+        {
+          "id": "provided-m-4-3",
+          "period": "2026-11-30",
+          "published": "2026-11-30",
+          "source": {
+            "name": "연합뉴스 · 서울 외환시장 11월 말 주간 마감",
+            "url": "https://www.yna.co.kr/view/AKR20261130136900002"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "서울외국환중개·연합인포맥스 15:30 시황과 뉴스 대조. 주간 마감과 매매기준율 구분."
+        },
+        {
+          "id": "provided-m-4-4",
+          "period": "2026/2027/2028 전망",
+          "published": "2026-11-26",
+          "source": {
+            "name": "한국은행 · 11월 경제전망",
+            "url": "https://www.bok.or.kr/portal/bbs/B0000502/view.do?menuNo=200690&nttId=11067101",
+            "published": "2026-11-26"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "한국은행 11월 정례 전망과 8월 비교. 연간 전망치 유지."
+        },
+        {
+          "id": "provided-m-4-5",
+          "period": "2026-10",
+          "published": "2026-11-30",
+          "source": {
+            "name": "국가데이터처 · 10월 산업활동 공식 재배포",
+            "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156791335"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "국가데이터처·KDI 10월 계절조정 증감 재대조. 11월분 공식 공표는 12월 30일 예정."
+        },
+        {
+          "id": "provided-m-4-6",
+          "period": "2026-11",
+          "published": "2026-11-26",
+          "source": {
+            "name": "한국은행 · 11월 통화정책방향",
+            "url": "https://www.bok.or.kr/portal/bbs/P0000559/view.do?menuNo=200690&nttId=11067084&programType=newsData",
+            "published": "2026-11-26"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "한국은행 11월 26일 결정과 연준 10월 28일 성명 및 12월 회의 일정 대조."
+        },
+        {
+          "id": "provided-m-4-7",
+          "period": "2026-11-30",
+          "published": "2026-11-30",
+          "source": {
+            "name": "미 재무부 · 11월 일별 국채 수익률",
+            "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202611&type=daily_treasury_yield_curve"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "미 재무부 월별표와 연준 DGS10 동일 만기 11월 30일 4.93, 10월 30일 4.94 비교."
+        },
+        {
+          "id": "provided-m-4-8",
+          "period": "2026-10",
+          "published": "2026-11-25",
+          "source": {
+            "name": "미 경제분석국 · 10월 PCE",
+            "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "BEA 10월 PCE와 다음 공표 일정 재확인. 11월분 12월 23일 예정."
+        },
+        {
+          "id": "provided-m-4-9",
+          "period": "2026-11-30",
+          "published": "2026-11-30",
+          "source": {
+            "name": "Nasdaq · FRED 공식 시계열",
+            "url": "https://fred.stlouisfed.org/graph/?g=21baZ"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "Nasdaq Composite FRED 시계열과 11월·10월 거래일 종가 대조."
+        },
+        {
+          "id": "provided-m-4-10",
+          "period": "2026-11-30",
+          "published": "2026-12-02",
+          "source": {
+            "name": "미 에너지정보청 · WTI 쿠싱 현물 일별표",
+            "url": "https://www.eia.gov/dnav/pet/hist/rwtcd.htm"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "EIA 쿠싱 현물 일별표의 11월 30일 82.77, 10월 30일 107.56 확인. 선물값 구분."
+        },
+        {
+          "id": "provided-m-5-11",
+          "period": "2026-11",
+          "published": "2026-11-29",
+          "source": {
+            "name": "연합뉴스 · KB 11월 전국주택가격동향 전재",
+            "url": "https://www.yna.co.kr/view/AKR20261129029700003",
+            "published": "2026-11-29"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "KB 월간 주택종합 11월 전재와 KB 11월 리뷰에 수록된 10월 값 대조. 아파트 범위 제외."
+        },
+        {
+          "id": "provided-m-5-12",
+          "period": "2026-10",
+          "published": "2026-11-30",
+          "source": {
+            "name": "국토교통부 10월 주택통계",
+            "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092655",
+            "published": "2026-11-30"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "국토교통부 첨부 및 KDI 동일 재배포 10월 신고일 거래 원자료 검토."
+        },
+        {
+          "id": "provided-m-5-13",
+          "period": "2026-11",
+          "published": "2026-11-29",
+          "source": {
+            "name": "연합뉴스 · KB 11월 전국주택가격동향 전재",
+            "url": "https://www.yna.co.kr/view/AKR20261129029700003",
+            "published": "2026-11-29"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "KB 주택종합 11월 조사 전재와 10월 KB 전세 리뷰 대조. 전국 아파트 조사값과 구분."
+        },
+        {
+          "id": "provided-m-5-14",
+          "period": "2026-10",
+          "published": "2026-11-30",
+          "source": {
+            "name": "국토교통부 10월 주택통계",
+            "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092655",
+            "published": "2026-11-30"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "국토교통부 및 KDI 9·10월 전국 준공 후 미분양 원표 대조."
+        },
+        {
+          "id": "provided-m-6-15",
+          "period": "2026-11",
+          "published": "2026-12-01",
+          "source": {
+            "name": "산업통상부 · 11월 수출입 동향",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view",
+            "published": "2026-12-01"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "산업통상부 월별 통관 본문과 자동차 품목 첨부, 10월 자동차 월보 재대조."
+        },
+        {
+          "id": "provided-m-6-16",
+          "period": "2026-10",
+          "published": "2026-11-16",
+          "source": {
+            "name": "산업통상부 · 10월 자동차 산업 동향",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172411/view"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "산업통상부·KDI 10월 월보, 11월 5사 판매·수입 등록 별도 확인. 합산 제외."
+        },
+        {
+          "id": "provided-m-6-17",
+          "period": "2026-11",
+          "published": "2026-12-03",
+          "source": {
+            "name": "중국자동차유통협회 CPCA · 11월 잠정 원문",
+            "url": "https://www.cada.cn/Trends/info_91_10604.html",
+            "published": "2026-12-04"
+          },
+          "previouslyIncluded": true,
+          "result": "11월 공식 잠정 원문·10월 잠정 동계열 비교 추가",
+          "comparisonStatus": "same_series",
+          "note": "CADA 주간 스캔의 10·11월 말 두 잠정 침투율 비교. 10월 확정치와 발표 단계 구분."
+        },
+        {
+          "id": "provided-m-6-18",
+          "period": "2025",
+          "published": "2026-05-13",
+          "source": {
+            "name": "미국위성산업협회",
+            "url": "https://sia.org/affordability-productivity-drive-historic-satellite-industry-growth-satellite-industry-association-releases-29th-annual-state-of-the-satellite-industry-report/"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "SIA 2025년 연간 우주경제 보고서 사용. 이번 기간 새 연간 발표 확인 경로는 SIA."
+        },
+        {
+          "id": "provided-m-6-19",
+          "period": "2025",
+          "published": "2026-05-13",
+          "source": {
+            "name": "미국위성산업협회",
+            "url": "https://sia.org/affordability-productivity-drive-historic-satellite-industry-growth-satellite-industry-association-releases-29th-annual-state-of-the-satellite-industry-report/"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "SIA 2025년 연간 위성 지상 장비 세부 범위 유지. 월간 시장 실적과 구분."
+        },
+        {
+          "id": "provided-m-6-20",
+          "period": "2027",
+          "published": "2026-12-03",
+          "source": {
+            "name": "우주항공청 · 국회 확정 예산 설명",
+            "url": "https://www.korea.kr/news/policyFocusView.do?newsId=148977118&pWise=main&pWiseMain=F2&pkgId=49500845",
+            "published": "2026-12-03"
+          },
+          "previouslyIncluded": true,
+          "result": "2027년 제출안에서 국회 확정액으로 갱신",
+          "comparisonStatus": "same_series",
+          "note": "국회 확정 2027년 예산으로 갱신. 2026년 확정 예산과 비교하고 9월 제출안도 기록."
+        },
+        {
+          "id": "provided-m-6-21",
+          "period": "2026-03",
+          "published": "2026-03-24",
+          "source": {
+            "name": "대한민국 정책주간지 K-공감",
+            "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148961207"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "not_applicable",
+          "note": "2026년 3월 업계 인용 단일 사례. 신규 월간 공식표 제시 근거 없음."
+        },
+        {
+          "id": "provided-m-6-22",
+          "period": "2026-Q3",
+          "published": "2026-11-06",
+          "source": {
+            "name": "헤럴드경제 · 3사 수주잔고 집계",
+            "url": "https://mbiz.heraldcorp.com/article/10925241"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "4사 IR·공시와 기존 3사 집계 대조 경로 재점검. 3분기 합산의 기업별 범위 유의."
+        },
+        {
+          "id": "provided-m-6-23",
+          "period": "2026-Q3",
+          "published": "2026-11-06",
+          "source": {
+            "name": "한화에어로스페이스 3분기 실적 발표",
+            "url": "https://m.hanwhaaerospace.com/kor/media/newsroom/view.do?seq=664"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "not_available",
+          "note": "3분기 연결 실적 합산 영업이익 8,461억 원/매출 98,506억 원. 월간·방산 순수부문 비교 제외."
+        },
+        {
+          "id": "provided-m-7-24",
+          "period": "2026-11-30",
+          "published": "2026-11-30",
+          "source": {
+            "name": "VettaFi · 공식 차트",
+            "url": "https://www.vettafi.com/indexing/index/robo"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "VettaFi Chart view–Net Total Return–3M에서 10.30·11.30 툴팁 직접 재조회."
+        },
+        {
+          "id": "provided-m-7-25",
+          "period": "2026-11-30",
+          "published": "2026-11-30",
+          "source": {
+            "name": "Indxx 공식 IAIQP PR 차트",
+            "url": "https://www.indxx.com/index/indxx-artificial-intelligence-big-data-index"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "Indxx IAIQP PR 종료일을 10.30·11.30으로 각각 지정해 직접 재조회."
+        },
+        {
+          "id": "provided-m-7-26",
+          "period": "2026-11-17",
+          "published": "2026-11-17",
+          "source": {
+            "name": "Artificial Analysis · GPT-6.2 출시 평가",
+            "url": "https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol",
+            "published": "2026-11-17"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "not_available",
+          "note": "Artificial Analysis 출시 글·벤치마크 설정 재대조. 10월 카드의 평가 버전과 직접 증감 보류."
+        },
+        {
+          "id": "provided-m-7-27",
+          "period": "2026-11-17",
+          "published": "2026-11-17",
+          "source": {
+            "name": "Artificial Analysis · GPT-6.2 출시 평가",
+            "url": "https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol",
+            "published": "2026-11-17"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "not_available",
+          "note": "Artificial Analysis 동일 모델·노력 설정의 과제당 비용표 재대조. 토큰 가격과 구분."
+        },
+        {
+          "id": "provided-m-8-28",
+          "period": "2026-11-30",
+          "published": "2026-12-01",
+          "source": {
+            "name": "CCMN · 12월 1일 현물 시세의 전일 동일값",
+            "url": "https://pb.ccmn.cn/news/ZX018/202612/42e676c8982d45378bdb9514a12774c1.html"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "CCMN 12월 1일 오전 공표에서 11월 말 현물 평균 직접 판독. 타 호가·선물은 보조."
+        },
+        {
+          "id": "provided-m-8-29",
+          "period": "2026-11",
+          "published": "2026-12-07",
+          "source": {
+            "name": "하나증권 · 12월 7일 2차전지 Weekly, 19쪽",
+            "url": "https://file.hanaw.com/download/research/FileServer/WEB/industry/industry/2026/12/06/Battery_Weekly_2026.12.07%280%29.pdf#page=19",
+            "published": "2026-12-07"
+          },
+          "previouslyIncluded": true,
+          "result": "11월 실적과 동일 기관 비교값 갱신",
+          "comparisonStatus": "same_series",
+          "note": "하나증권 12월 7일 원문 19쪽의 전체 양극재 4.1억 달러, 발표 전월비 −23.3% 적용."
+        },
+        {
+          "id": "provided-m-8-30",
+          "period": "2026-11",
+          "published": "2026-12-01",
+          "source": {
+            "name": "산업통상부 · 수출입 품목별 첨부표",
+            "url": "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/1c518cc2b46be58447d92230951193ec/778bdbf5db9ced7c8fd52756c00bf0cd#page=11",
+            "published": "2026-12-01"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "산업통상부 MTI 상세 825백만 달러 유지. 하나증권의 별도 이차전지 구성은 혼용 제외."
+        },
+        {
+          "id": "provided-m-8-31",
+          "period": "2026-11-30",
+          "published": "2026-12-05",
+          "source": {
+            "name": "CommodityScope · Dubai Cash FOB 일별 시장표",
+            "url": "https://commodityscope.com/markets/dubai-cash?series=CS-CRUDE-CARBON-GRADE-DUBAI-KG-BBL"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "CommodityScope Dubai Cash FOB 두 월말표 관측값 재대조. 한국석유공사 일별 원계열은 별도."
+        },
+        {
+          "id": "provided-m-8-32",
+          "period": "2026-11",
+          "published": "2026-12-02",
+          "source": {
+            "name": "세계은행 · 12월 Pink Sheet 첫 장",
+            "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf#page=1",
+            "published": "2026-12-02"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "세계은행 12월표 10월 수정·11월 월평균 및 시계열 재게시. JKM 계약월과 구분."
+        },
+        {
+          "id": "provided-m-8-33",
+          "period": "2026-11",
+          "published": "2026-12-05",
+          "source": {
+            "name": "전력거래소 · 월별 통합 SMP",
+            "url": "https://www.kpx.or.kr/smpMonthly.es?device=mbl&mid=a30303000000"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "전력거래소 통합 월평균 110.02→134.16, 별도 공식 경로 표 일치."
+        },
+        {
+          "id": "provided-m-8-34",
+          "period": "2026-11-30",
+          "published": "2026-12-01",
+          "source": {
+            "name": "데일리e뉴스 · KAU26 4거래일 동일 종가 시황",
+            "url": "https://dailyenews.co.kr/news/articleView.html?idxno=54890"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "KAU26 거래소 경로와 산업협회·전문 시황 재점검. 월말값은 12월 1일의 4거래일 동일 종가 보도에 근거."
+        },
+        {
+          "id": "provided-m-8-35",
+          "period": "2026-11-30",
+          "published": "2026-11-30",
+          "source": {
+            "name": "Investing.com AU · EUA 12월물 일별표",
+            "url": "https://au.investing.com/commodities/european-union-allowance-eua-year-futures-historical-data"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "same_series",
+          "note": "12월물 11월 30일 일별표와 10월 30일 전문 시황 종가 대조. 경매 월평균과 구분."
+        },
+        {
+          "id": "provided-m-8-36",
+          "period": "2026-08-31",
+          "published": "2026-11-09",
+          "source": {
+            "name": "ESTCOMPANY · 8월 말 K-RE100 시장 현황",
+            "url": "https://ls-est.com/re100presentation/"
+          },
+          "previouslyIncluded": true,
+          "result": "1차판 숫자·범위 유지",
+          "comparisonStatus": "not_available",
+          "note": "공단 등록정보 API 설명·2025년 CSV·12월 5일 재게시의 오류 1건 및 표본 범위 대조. 고유 법인 전체 누계는 비교 보류."
+        },
+        {
+          "id": "nov-mid-s-reserves",
+          "period": "2026-11",
+          "published": "2026-12-03",
+          "source": {
+            "name": "한국은행 · 11월 말 외환보유액",
+            "url": "https://www.bok.or.kr/portal/bbs/B0000502/view.do?menuNo=201263&nttId=11067393",
+            "published": "2026-12-03"
+          },
+          "previouslyIncluded": false,
+          "result": "외환보유액 보조지표 추가"
+        },
+        {
+          "id": "nov-mid-s-auto",
+          "period": "2026-11",
+          "published": "2026-12-03",
+          "source": {
+            "name": "한국수입자동차협회 · 수입 승용차 신규 등록",
+            "url": "https://www.kaida.co.kr/ko/kaida/bbsView.do?articleSeq=59759&boardSeq=15"
+          },
+          "previouslyIncluded": false,
+          "result": "자동차 내수 판매와 수입 승용 등록 보조지표 추가"
+        }
+      ],
+      "excluded": [
+        {
+          "category": "battery",
+          "eventDate": "2026-10-30",
+          "published": "2026-11-02",
+          "source": {
+            "name": "국무조정실 · 규제합리화위원회 자료",
+            "url": "https://www.opm.go.kr/opm/news/press-release.do?articleNo=164029&attachNo=157586&mode=download#page=1"
+          },
+          "result": "10월 의결이므로 신규 11월 정책 제외"
+        },
+        {
+          "category": "robotics",
+          "eventDate": "2026-12-03",
+          "published": "2026-12-03",
+          "source": {
+            "name": "산업통상부 · 로봇 데이터팩토리 개소",
+            "url": "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/cb11c78910955de3c6508ea12a697921#page=1"
+          },
+          "result": "12월 사건이므로 11월 뉴스 제외"
+        },
+        {
+          "category": "battery",
+          "eventDate": "2026-12-04",
+          "published": "2026-11-26",
+          "source": {
+            "name": "전력거래소 · 공개 위원회 자료 목록",
+            "url": "https://new.kpx.or.kr/board.es?bid=0095&mid=a10102090000&nPage=1"
+          },
+          "result": "공개 목록에서 별도 최종 낙찰 공고를 찾지 못해 11월 우선협상 발표와 12월 일정 유지"
+        }
+      ]
     }
   ],
   "overviewHighlights": [
@@ -4773,6 +7131,10 @@
     {
       "label": "AI·로봇 종목 약세와 기술 투자 병존",
       "text": "Indxx 월말 −6.64% · ROBO NTR −8.27% · 국내 AI 데이터센터 1단계 착공"
+    },
+    {
+      "label": "양극재 수출 전월비 −23.3%",
+      "text": "11월 양극재 4.1억 달러 · 전월비 수출 중량 −22.1%"
     }
   ],
   "sectorBriefs": {
@@ -4802,11 +7164,11 @@
       ],
       "leadNews": "nov-n-homeprices",
       "watchEvent": "12월 한국부동산원 월간 주택가격",
-      "policyNote": "3차 공급 브리핑 및 다음 해 공공주택 입주자 모집계획"
+      "policyNote": "3·4차 주택공급 브리핑. LH 매입확약·준공 후 미분양 매입 확대 계획"
     },
     "mobility": {
       "judgment": "중고차 영향으로 자동차 수출 감소, 중국 전동화 비중 확대",
-      "evidence": "11월 수출 62.3억 달러 · 중국 NEV 소매 비중 잠정 70.2%",
+      "evidence": "11월 수출 62.3억 달러 · 중국 NEV 소매 잠정 70.2%, 같은 잠정 기준 +2.4%p",
       "watch": "신차·중고차 수출 분리, 완성차 IR와 산업통상부 월보 대조",
       "leadMetrics": [
         "provided-m-6-15",
@@ -4819,7 +7181,7 @@
     },
     "defense": {
       "judgment": "공동위 및 위성 개발 진행, 매출·수주는 분기 기준",
-      "evidence": "위성 시험규격 제정 · 방산 4사 합산 잔고 3분기 약 95.35조 원",
+      "evidence": "3분기 방산 4사 합산 잔고 약 95.35조 원 · 2027년 우주항공청 확정 예산 1조 6,251억 원",
       "watch": "협의·계약·공시·납품 단계를 구분하고 연결 범위 일치 여부 점검",
       "leadMetrics": [
         "provided-m-6-22",
@@ -4842,12 +7204,12 @@
       ],
       "leadNews": "nov-n-gpt",
       "watchEvent": "NeurIPS·AI 데이터센터 특별법 토론",
-      "policyNote": "AI 데이터센터 특별법 하위법령 입법예고"
+      "policyNote": "데이터센터 하위법령·AI 개인정보 처리 특례 입법예고 및 공공 AI 설계 기준 배포"
     },
     "robotics": {
       "judgment": "물류 자동화 출시와 휴머노이드 현장 훈련 확대",
       "evidence": "ROBO 순수익지수 2,892.73pt · Volvo 제조 현장 AEON 훈련",
-      "watch": "기술 시연·현장 훈련·유상 운영 구분, 가동시간·재작업비 점검",
+      "watch": "Volvo·Hexagon 현장 훈련 및 LG전자·진흥원 품질 협약의 검증 항목과 유상 도입 추적",
       "leadMetrics": [
         "provided-m-7-24"
       ],
@@ -4856,8 +7218,8 @@
       "policyNote": "로봇 조작 학습 데이터셋 KS 제정안 예고"
     },
     "battery": {
-      "judgment": "전지 수출 확대와 리튬 현물 약세 병존",
-      "evidence": "11월 전지 수출 8.25억 달러 · CCMN 리튬 85,750위안/톤",
+      "judgment": "전지 수출 증가 속 양극재 수출 물량 감소",
+      "evidence": "11월 전지 수출 8.25억 달러 · 양극재 4.1억 달러, 전월비 −23.3%",
       "watch": "ESS 우선협상과 확정 계약·매출 인식, 리튬 가격 전가 지연 추적",
       "leadMetrics": [
         "provided-m-8-30",
@@ -4883,20 +7245,29 @@
       "policyNote": "국내 첫 CBAM 검증기관 인정·국제 탄소시장연합 가입"
     }
   },
-  "phase": "initial",
+  "phase": "enriched",
   "firstPublishedAt": "2026-12-05",
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-07",
   "revisions": [
     {
       "date": "2026-12-05",
       "phase": "initial",
       "note": "12월 5일 11월 첫 발행. 8개 섹터의 발표와 36개 지표 점검. ROBO NTR·Indxx PR 두 월말 직접 대조, 월별·분기·연간 및 대체 계열 구분."
+    },
+    {
+      "date": "2026-12-07",
+      "phase": "enriched",
+      "note": "12월 7일 중간 보강. 양극재 수출 11월 집계 반영, CPCA 양월 잠정 비교, 우주항공청 2027년 확정 예산, 탄산리튬 직전 거래일 원문 및 11월 이슈·정책 추가. 5일판 보존 이력과 36개 지표 대조 경로 누적."
     }
   ],
   "eventWindow": {
     "from": "2026-11-01",
     "to": "2026-11-30",
-    "statisticsAsOf": "2026-12-05",
+    "statisticsAsOf": "2026-12-07",
     "timezone": "Asia/Seoul"
-  }
+  },
+  "dataNotes": [
+    "11월 발생 뉴스·정책과 12월 7일까지 공개된 실적·지표의 범위 구분",
+    "양극재·중국 NEV·우주항공청 예산 수정 및 지표별 대조 경로를 개정 이력에 수록"
+  ]
 }
