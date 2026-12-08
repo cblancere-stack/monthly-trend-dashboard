@@ -16,6 +16,14 @@ function sourceLink(source,label){const a=node('a',label||source?.name||'원문 
 function number(value,digits){return value.toLocaleString('ko-KR',{minimumFractionDigits:digits??0,maximumFractionDigits:digits??0});}
 function periodLabel(period){if(!period)return '기준 미확인';if(/^\d{4}$/.test(period))return period+'년';if(/^\d{4}-Q[1-4]$/.test(period))return `${period.slice(0,4)}년 ${period.at(-1)}분기`;return /^\d{4}-\d{2}$/.test(period)?`${period.slice(0,4)}년 ${Number(period.slice(5))}월`:period.replaceAll('-','.');}
 function formatValue(m,value){if(value===null||value===undefined)return '연결 대기';let v=number(value,m.digits);if(m.unit==='%')return `${m.signed&&value>0?'+':''}${v}%`;if(m.unit==='USD/task')return `$${v}`;return v;}
+function componentShareText(metric,includeAmount=false){
+ const share=metric?.componentShare;
+ if(!share)return '';
+ const percent=number(share.part/share.total*100,1)+'%';
+ if(!includeAmount)return `${share.label} 비중 ${percent}`;
+ const amount=share.part.toLocaleString('ko-KR',{maximumFractionDigits:6})+share.unit;
+ return `${share.label} ${amount} · 전체의 ${percent}`;
+}
 function deltaInfo(m){
  if(m.current===null)return {text:'기준일과 원자료 연결 필요',direction:'neutral'};
  if(m.previous===null||m.previous===undefined||!m.comparable){
@@ -44,9 +52,11 @@ function renderMonthlyBrief(home){
  el('month-brief').hidden=!home;
  el('headline').textContent=report.headline;
  const highlights=report.overviewHighlights||[];
- el('month-highlights').replaceChildren(...highlights.map(({label,text})=>{
+ el('month-highlights').replaceChildren(...highlights.map(({label,text,metricId})=>{
   const item=node('li');
-  item.append(node('strong',label),node('span',text));
+  const metric=report.metrics.find(m=>m.id===metricId);
+  const details=metric?[text,metric.deltaText,componentShareText(metric)].filter(Boolean).join(' · '):text;
+  item.append(node('strong',metric?`${metric.title} ${metric.valueText}`:label),node('span',details));
   return item;
  }));
  el('month-highlights').hidden=!highlights.length;
@@ -93,7 +103,9 @@ function appendSources(container,primary,sources=[],label='관련 원문'){
 }
 
 function renderSectorHome(){const provided=report.kind==='summary';const groups=provided?report.sectorSummaries:overviewGroups.map(g=>{const ms=report.metrics.filter(m=>g.categories.includes(m.category)&&m.current!==null);const news=report.news.filter(n=>g.categories.includes(n.category));return {...g,message:news[0]?.headline||'수록 자료와 공식 출처 확인',stats:ms.slice(0,6).map(m=>[`${m.title} · ${periodLabel(m.period)}`,formatValue(m,m.current)+(m.unit==='%'||m.unit==='USD/task'?'':' '+m.unit)]),issues:news.map(n=>n.headline),opportunity:ms[0]?.impact||'해당 월 공식 발표 확인',risk:'자료별 실적 기준월·범위·발표 단계가 다르므로 원문을 함께 확인하세요.'};});
- el('sector-home-grid').replaceChildren();for(const g of groups){const card=node('article',undefined,'sector-summary-card');if(g.categories.length>1)card.classList.add('wide-summary');const top=node('div',undefined,'summary-card-heading');top.append(node('h2',g.title));card.append(top,node('p',g.message,'sector-takeaway'));const stats=node('div',undefined,'sector-summary-stats');for(const [label,value,basis] of g.stats){const box=node('div');box.append(node('span',label),node('strong',value));if(basis)box.append(node('small',basis));stats.append(box);}card.append(stats);for(const [label,text] of [['기회',g.opportunity],['리스크',g.risk]]){const p=node('p',undefined,`overview-implication ${label==='기회'?'tone-positive':'tone-negative'}`);p.append(node('b',label),document.createTextNode(text));card.append(p);}
+ el('sector-home-grid').replaceChildren();for(const g of groups){const card=node('article',undefined,'sector-summary-card');if(g.categories.length>1)card.classList.add('wide-summary');const top=node('div',undefined,'summary-card-heading');top.append(node('h2',g.title));card.append(top,node('p',g.message,'sector-takeaway'));const stats=node('div',undefined,'sector-summary-stats');
+ const rows=g.metricIds?g.metricIds.map(id=>report.metrics.find(m=>m.id===id)).filter(Boolean).map(m=>[m.title,m.valueText,metricPeriod(m)]):g.stats;
+ for(const [label,value,basis] of rows){const box=node('div');box.append(node('span',label),node('strong',value));if(basis)box.append(node('small',basis));stats.append(box);}card.append(stats);for(const [label,text] of [['기회',g.opportunity],['리스크',g.risk]]){const p=node('p',undefined,`overview-implication ${label==='기회'?'tone-positive':'tone-negative'}`);p.append(node('b',label),document.createTextNode(text));card.append(p);}
  if(g.issues.length){const details=node('details',undefined,'summary-issues');const list=node('ul');g.issues.forEach(t=>list.append(node('li',t)));details.append(node('summary','이달의 핵심 이슈'),list);card.append(details);}
  const nav=node('div',undefined,'summary-detail-links');for(const cat of g.categories){const b=node('button',`${labels()[cat]} 상세 보기`);b.addEventListener('click',()=>selectCategory(cat));nav.append(b);}card.append(nav);
  el('sector-home-grid').append(card);}
@@ -145,13 +157,14 @@ function summaryMetric(m){
   details.append(node('summary','산출 기준'),node('p',m.displayNote));
   card.append(details);
  }
- for(const [label,text] of [['의미',m.meaning],['파급',m.impact]])if(text){
+ const meaning=[m.meaning,componentShareText(m,true)].filter(Boolean).join(' · ');
+ for(const [label,text] of [['의미',meaning],['파급',m.impact]])if(text){
   const block=node('p',undefined,'meaning');
   block.append(node('b',label),document.createTextNode(text));
   card.append(block);
  }
  const links=node('div',undefined,'metric-links');
- appendSources(links,m.source,m.sources,'대조·참고 자료');
+ appendSources(links,m.source,[m.componentShare?.source,...(m.sources||[])],'대조·참고 자료');
  if(links.childElementCount)card.append(links);
  return card;
 }
@@ -193,11 +206,33 @@ function renderCalendar(){
  for(const item of items){
   const row=node('tr'),event=node('td');
   event.append(safeURL(item.source?.url)?sourceLink(item.source,item.event+' ↗'):node('span',item.event));
-  row.append(node('td',item.date),event,node('td',item.watch));
+  const watch=node('td');
+  if(item.stage)watch.append(node('strong',item.stage),document.createTextNode(' · '));
+  watch.append(document.createTextNode(item.watch));
+  row.append(node('td',item.date),event,watch);
   body.append(row);
  }
  table.append(thead,body);
  container.append(table);
+}
+
+function renderSupplement(s){
+ const card=node('article',undefined,'news-card');
+ const metrics=(s.metricIds||[]).map(id=>report.metrics.find(m=>m.id===id)).filter(Boolean);
+ const list=node('ul');
+ for(const m of metrics){
+  const detail=[metricPeriod(m),m.history?.change||m.deltaText,componentShareText(m,true)].filter(Boolean);
+  const item=node('li');
+  item.append(node('strong',`${m.title} ${m.valueText}`),document.createTextNode(' · '+detail.join(' · ')));
+  list.append(item);
+ }
+ for(const text of s.points)list.append(node('li',text));
+ card.append(node('h3',s.title),list);
+ const links=node('div',undefined,'news-bottom');
+ const evidence=metrics.flatMap(m=>[m.source,m.componentShare?.source]).filter(Boolean);
+ appendSources(links,evidence[0],[...evidence.slice(1),...(s.sources||[])],'분석 근거');
+ if(links.childElementCount)card.append(links);
+ return card;
 }
 
 function renderSummary(){const metrics=report.metrics.filter(m=>m.category===category),news=report.news.filter(n=>n.category===category),policies=report.policies.filter(n=>n.category===category),supplements=report.supplements.filter(s=>s.categories.includes(category));
@@ -218,7 +253,7 @@ function renderSummary(){const metrics=report.metrics.filter(m=>m.category===cat
  const policyNote=report.sectorBriefs?.[category]?.policyNote;
  if(!policies.length&&policyNote)el('policy-grid').append(node('p',policyNote,'policy-note'));
  el('provided-policy').hidden=!policies.length&&!policyNote;
- el('supplement-section').hidden=!supplements.length;el('supplement-list').replaceChildren();for(const s of supplements){const card=node('article',undefined,'news-card');card.append(node('h3',s.title));const list=node('ul');for(const text of s.points)list.append(node('li',text));card.append(list);const links=node('div',undefined,'news-bottom');appendSources(links,null,s.sources,'분석 근거');if(links.childElementCount)card.append(links);el('supplement-list').append(card);}
+ el('supplement-section').hidden=!supplements.length;el('supplement-list').replaceChildren(...supplements.map(renderSupplement));
  const sourcePanel=el('source-table');sourcePanel.replaceChildren();const references=(report.references||[]).filter(s=>s.categories.includes(category));
  if(references.length){const header=node('div',undefined,'source-row header');['자료 제목 / 원문','기관·매체','발표일','자료 유형'].forEach(t=>header.append(node('span',t)));sourcePanel.append(header);for(const source of references){const row=node('div',undefined,'source-row bibliography-row');row.append(sourceLink(source,source.title||source.name),node('span',source.name),node('span',source.published?source.published.replaceAll('-','.'):source.kind==='통계 시계열'?'시계열 자료':'원문 기준일 참조'),node('span',source.kind||'참고자료'));sourcePanel.append(row);}}
  else {for(const item of [...metrics,...news,...policies]){if(!item.source)continue;const row=node('div',undefined,'source-row');row.append(sourceLink(item.source,item.source.title||item.title||item.headline),node('span',item.source.name),node('span',item.source.published||item.published||''),node('span',item.source.kind||'발표자료'));sourcePanel.append(row);}if(!sourcePanel.childElementCount)sourcePanel.append(node('p','이 분야의 개별 원문 연결을 보완하고 있습니다.','source-empty'));}

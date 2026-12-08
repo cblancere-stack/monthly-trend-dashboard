@@ -20,9 +20,9 @@
         "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view",
         "published": "2026-12-01"
       },
-      "deltaText": "전년비 +100.2% · 10월 대비 +5.52%",
+      "deltaText": "전년비 +100.2% · 10월 대비 +5.40%",
       "basis": "전국 통관 수출 잠정 · 미 달러",
-      "meaning": "11월 반도체 수출 629.77억 달러 · 전체 수출의 51.8%",
+      "meaning": "통관 수출 신기록과 반도체 수출 집중",
       "impact": "반도체 투자와 비IT 수출 회복을 분리해 매출 민감도를 점검",
       "frequency": "monthly",
       "sources": [
@@ -45,6 +45,11 @@
           "name": "관세청 · 11월 수출입 잠정치",
           "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156791648",
           "published": "2026-12-01"
+        },
+        {
+          "name": "관세청 · 12월 1일 통관 잠정 원표",
+          "url": "https://www.customs.go.kr/kcs/na/ntt/selectNttInfo.do?bbsId=1362&mi=2891&nttSn=10185204&nttSnUrl=b03a9d261f991a110951aee142529601",
+          "published": "2026-12-01"
         }
       ],
       "coverageStatus": "current",
@@ -53,10 +58,23 @@
       "tone": "positive",
       "history": {
         "previousLabel": "10월",
-        "previousValue": "1,152.8억 달러",
+        "previousValue": "1,154.10억 달러",
         "currentLabel": "11월",
-        "change": "전년비 +100.2% · 10월 대비 +5.52%"
-      }
+        "change": "전년비 +100.2% · 10월 대비 +5.40%"
+      },
+      "componentShare": {
+        "label": "11월 반도체 수출",
+        "period": "2026-11",
+        "part": 629.77,
+        "total": 1216.4,
+        "unit": "억 달러",
+        "source": {
+          "name": "산업통상부 · 수출입 품목별 첨부표",
+          "url": "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/1c518cc2b46be58447d92230951193ec/778bdbf5db9ced7c8fd52756c00bf0cd#page=11",
+          "published": "2026-12-01"
+        }
+      },
+      "displayNote": "전월비는 관세청 12월 1일 같은 표의 10월 수정값 115,410백만 달러와 11월 121,639백만 달러로 산출. 10월의 최초 잠정 발표는 1,152.8억 달러"
     },
     {
       "id": "provided-m-4-2",
@@ -316,7 +334,7 @@
       "published": "2026-11-25",
       "source": {
         "name": "미 경제분석국 · 10월 PCE",
-        "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026"
+        "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-October-2026"
       },
       "deltaText": "9월 대비 종합·근원 각각 +0.2%p",
       "basis": "미 경제분석국 10월 PCE 전년동월비 · 이번 달 발표 없음(11월분 12월 23일 예정)",
@@ -326,7 +344,7 @@
       "sources": [
         {
           "name": "미 경제분석국 · 10월 PCE",
-          "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026"
+          "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-October-2026"
         },
         {
           "name": "미 경제분석국",
@@ -614,7 +632,7 @@
       "category": "mobility",
       "title": "월간 자동차 수출액",
       "asOf": "2026-12-07",
-      "valueText": "62.3억 달러",
+      "valueText": "62.27억 달러",
       "period": "2026-11",
       "published": "2026-12-01",
       "source": {
@@ -622,7 +640,7 @@
         "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view",
         "published": "2026-12-01"
       },
-      "deltaText": "전년비 −2.8% · 10월 대비 약 −4.89%",
+      "deltaText": "전년비 −2.8% · 10월 대비 −4.80%",
       "basis": "산업통상부 통관 잠정 · 신차와 중고차 포함",
       "meaning": "11월 신차 수출 증가에도 중고차 수출 감소로 자동차 전체 수출 감소",
       "impact": "차종별 수출 변화와 국내 부품 발주 영향 점검",
@@ -649,10 +667,11 @@
       "tone": "risk",
       "history": {
         "previousLabel": "10월",
-        "previousValue": "65.5억 달러",
+        "previousValue": "65.41억 달러",
         "currentLabel": "11월",
-        "change": "전년비 −2.8% · 10월 대비 약 −4.89%"
-      }
+        "change": "전년비 −2.8% · 10월 대비 −4.80%"
+      },
+      "displayNote": "12월 1일 산업통상부 품목별 첨부표의 동일 판본. 10월 6,541백만 달러, 11월 6,227백만 달러. 10월 별도 발표 65.5억 달러는 당시 집계"
     },
     {
       "id": "provided-m-6-16",
@@ -1110,11 +1129,19 @@
           "name": "Artificial Analysis · v5 발표 원문",
           "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5/",
           "published": "2026-10-27"
+        },
+        {
+          "name": "Artificial Analysis · GPT-6.2 Sol 모델별 원표",
+          "url": "https://artificialanalysis.ai/models/gpt-6-2-sol"
+        },
+        {
+          "name": "Artificial Analysis · GPT-6.2 Astra 모델별 원표",
+          "url": "https://artificialanalysis.ai/models/gpt-6-2-astra"
         }
       ],
       "coverageStatus": "current",
       "comparisonStatus": "not_available",
-      "checkedAt": "2026-12-07",
+      "checkedAt": "2026-12-08",
       "observationLabel": "11월 17일 독립 벤치마크"
     },
     {
@@ -1149,11 +1176,19 @@
           "name": "Artificial Analysis · v5 발표 원문",
           "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5/",
           "published": "2026-10-27"
+        },
+        {
+          "name": "Artificial Analysis · GPT-6.2 Sol 모델별 원표",
+          "url": "https://artificialanalysis.ai/models/gpt-6-2-sol"
+        },
+        {
+          "name": "Artificial Analysis · GPT-6.2 Astra 모델별 원표",
+          "url": "https://artificialanalysis.ai/models/gpt-6-2-astra"
         }
       ],
       "coverageStatus": "current",
       "comparisonStatus": "not_available",
-      "checkedAt": "2026-12-07",
+      "checkedAt": "2026-12-08",
       "observationLabel": "11월 17일 과제당 비용"
     },
     {
@@ -3493,7 +3528,7 @@
         "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
       },
       "stage": "공식 일정",
-      "checkedAt": "2026-12-05"
+      "checkedAt": "2026-12-08"
     },
     {
       "date": "12. 23",
@@ -3504,11 +3539,11 @@
       "event": "미국 11월 PCE 물가",
       "watch": "서비스물가와 근원 상승률 비교",
       "source": {
-        "name": "미 경제분석국",
-        "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026"
+        "name": "미 경제분석국 · 12월 발표 일정",
+        "url": "https://www.bea.gov/news/schedule"
       },
       "stage": "공식 일정",
-      "checkedAt": "2026-12-05"
+      "checkedAt": "2026-12-08"
     },
     {
       "date": "12. 15 전후",
@@ -3532,9 +3567,9 @@
         "realestate"
       ],
       "event": "국토교통부 11월 주택통계",
-      "watch": "매매 신고·준공 후 미분양의 11월 월간 원표 확인",
+      "watch": "11월 보도자료 게시 시 거래량·준공 후 미분양 확인",
       "source": {
-        "name": "국토교통부",
+        "name": "국토교통부 · 직전 월 주택통계 참고",
         "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092655"
       },
       "stage": "보고서 추적 일정",
@@ -3576,8 +3611,8 @@
       "event": "CPCA 11월 확정 월보",
       "watch": "중국 신에너지 승용 소매 침투율 잠정치 재계산",
       "source": {
-        "name": "중국자동차유통협회",
-        "url": "https://www.cada.cn/"
+        "name": "중국자동차유통협회 CPCA · 승용차 시장 발표 목록",
+        "url": "https://www.cada.cn/Trends/list_91_1.html"
       },
       "stage": "보고서 추적 일정",
       "checkedAt": "2026-12-05"
@@ -3836,33 +3871,17 @@
         "macro"
       ],
       "message": "수출 신기록과 내수 조정 병존",
-      "stats": [
-        [
-          "수출액",
-          "1,216.4억 달러",
-          "2026-11"
-        ],
-        [
-          "산업활동",
-          "생산 −2.1% · 소매판매 −4.2% · 설비투자 −0.9%",
-          "2026-10"
-        ],
-        [
-          "한·미 기준금리",
-          "한국 3.25% · 미국 3.75~4.00%",
-          "2026-11"
-        ],
-        [
-          "코스피",
-          "5,221.17 pt",
-          "2026-11-30"
-        ]
-      ],
       "issues": [
         "누적 수출 1조 달러 돌파"
       ],
       "opportunity": "반도체 설비 투자·부품 발주",
-      "risk": "수출 집중과 차환 비용 상승"
+      "risk": "수출 집중과 차환 비용 상승",
+      "metricIds": [
+        "provided-m-4-1",
+        "provided-m-4-5",
+        "provided-m-4-6",
+        "provided-m-4-2"
+      ]
     },
     {
       "title": "부동산",
@@ -3870,33 +3889,17 @@
         "realestate"
       ],
       "message": "매매·전세 가격 상승폭 확대, 고가 단지와 차별화",
-      "stats": [
-        [
-          "주택 매매가격",
-          "+0.31%",
-          "2026-11"
-        ],
-        [
-          "주택 전세가격",
-          "+0.34%",
-          "2026-11"
-        ],
-        [
-          "주택 매매 거래량",
-          "53,721건",
-          "2026-10"
-        ],
-        [
-          "준공 후 미분양",
-          "27,545호",
-          "2026-10"
-        ]
-      ],
       "issues": [
         "전국 주택 매매·전세 가격 상승폭 확대"
       ],
       "opportunity": "공공 공급지구별 서비스·조달 수요",
-      "risk": "수도권 전세 부담과 비수도권 준공 재고"
+      "risk": "수도권 전세 부담과 비수도권 준공 재고",
+      "metricIds": [
+        "provided-m-5-11",
+        "provided-m-5-13",
+        "provided-m-5-12",
+        "provided-m-5-14"
+      ]
     },
     {
       "title": "자동차 / 항공우주·방산",
@@ -3905,34 +3908,18 @@
         "defense"
       ],
       "message": "중고차 영향으로 자동차 수출 감소, 중국 전동화 비중 확대 · 공동위 및 위성 개발 진행, 매출·수주는 분기 기준",
-      "stats": [
-        [
-          "월간 자동차 수출액",
-          "62.3억 달러",
-          "2026-11"
-        ],
-        [
-          "중국 NEV 시장 침투율",
-          "70.2% (잠정)",
-          "2026-11"
-        ],
-        [
-          "국내 방산 4사 합산 수주잔고",
-          "약 95.35조 원",
-          "2026년 3분기"
-        ],
-        [
-          "방산 4사 연결 합산 영업이익률",
-          "8.59%",
-          "2026년 3분기 · 연결 범위 대체"
-        ]
-      ],
       "issues": [
         "현대차 광저우서 MERCURY 콘셉트 공개",
         "차세대중형위성 5호 상세설계 점검"
       ],
       "opportunity": "현지형 전기차 부품 및 인증 지원 · 위성 시험·인증 및 관측 데이터 활용",
-      "risk": "전년·전월 수출 둔화와 시장별 수요 분화 · 사업 전체 수주와 방산 부문 수주의 범위 차이"
+      "risk": "전년·전월 수출 둔화와 시장별 수요 분화 · 사업 전체 수주와 방산 부문 수주의 범위 차이",
+      "metricIds": [
+        "provided-m-6-15",
+        "provided-m-6-17",
+        "provided-m-6-22",
+        "provided-m-6-23"
+      ]
     },
     {
       "title": "AI / 휴머노이드·로봇",
@@ -3941,29 +3928,17 @@
         "robotics"
       ],
       "message": "신규 모델 경쟁과 국내 데이터센터 착공 동시 진행 · 물류 자동화 출시와 휴머노이드 현장 훈련 확대",
-      "stats": [
-        [
-          "AI 성능 · AA Intelligence Index",
-          "57점 · Astra 62점",
-          "2026-11-17"
-        ],
-        [
-          "AI 비용 · Sol (max) 과제당 비용",
-          "1.01달러/과제",
-          "2026-11-17"
-        ],
-        [
-          "ROBO",
-          "2,892.73 pt",
-          "2026-11-30"
-        ]
-      ],
       "issues": [
         "OpenAI GPT-6.2 Astra·Sol 출시",
         "Volvo Cars, 겐트 공장서 AEON 훈련"
       ],
       "opportunity": "AI 워크로드별 모델 조합 및 전력·냉각 장비 · 제조 훈련 데이터·현장 통합 서비스",
-      "risk": "벤치마크 판본 변경과 전력 인프라 일정 · 도입 단계와 상업적 실적의 시차"
+      "risk": "벤치마크 판본 변경과 전력 인프라 일정 · 도입 단계와 상업적 실적의 시차",
+      "metricIds": [
+        "provided-m-7-26",
+        "provided-m-7-27",
+        "provided-m-7-24"
+      ]
     },
     {
       "title": "2차전지 / 에너지·ESG",
@@ -3971,35 +3946,19 @@
         "battery",
         "energy"
       ],
-      "message": "전지 수출 증가·양극재 출하 감소 · 국내 도매전력 상승·원유 월말 하락",
-      "stats": [
-        [
-          "이차전지 수출액",
-          "8.25억 달러",
-          "2026-11"
-        ],
-        [
-          "양극재 수출액",
-          "4.1억 달러",
-          "11월 · 하나증권 집계"
-        ],
-        [
-          "계통한계가격",
-          "134.16원/kWh",
-          "2026-11"
-        ],
-        [
-          "두바이유 가격",
-          "88.10달러/배럴",
-          "2026-11-30"
-        ]
-      ],
+      "message": "이차전지 수출 증가·양극재 수출 감소 · 국내 도매전력 상승·원유 월말 하락",
       "issues": [
         "삼성SDI, 미국 ESS용 LFP 16GWh 공급계약",
         "COP31 폐막 및 후속협상 의제 확인"
       ],
       "opportunity": "ESS 장기 공급과 관리시스템 수요 · CBAM 검증 및 배출량 데이터 관리",
-      "risk": "양극재 단가·물량과 ESS 프로젝트 일정 · 전력 조달비 상승과 유럽 검증 비용"
+      "risk": "양극재 단가·물량과 ESS 프로젝트 일정 · 전력 조달비 상승과 유럽 검증 비용",
+      "metricIds": [
+        "provided-m-8-30",
+        "provided-m-8-29",
+        "provided-m-8-33",
+        "provided-m-8-31"
+      ]
     }
   ],
   "supplements": [
@@ -4010,28 +3969,9 @@
       ],
       "title": "반도체 설비 투자·부품 발주",
       "points": [
-        "11월 수출 1,216.4억 달러 중 반도체 629.77억 달러(51.8%). 10월 전산업생산 전월비 −2.1%, 11월 한국 기준금리 3.25%",
         "수출 확대의 비IT 파급과 금리 인상 후 소비·차환비 확인. 반도체 설비 투자·부품 발주 검토"
       ],
       "sources": [
-        {
-          "name": "산업통상부 · 수출입 품목별 첨부표",
-          "url": "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/1c518cc2b46be58447d92230951193ec/778bdbf5db9ced7c8fd52756c00bf0cd#page=11",
-          "published": "2026-12-01"
-        },
-        {
-          "name": "산업통상부 · 11월 수출입 동향",
-          "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view",
-          "published": "2026-12-01"
-        },
-        {
-          "name": "국가데이터처 · 10월 산업활동 공식 재배포",
-          "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156791335"
-        },
-        {
-          "name": "한국은행",
-          "url": "https://www.bok.or.kr/portal/bbs/P0000559/view.do?menuNo=200690&nttId=11067084&programType=newsData"
-        },
         {
           "name": "KRX 정보데이터시스템",
           "url": "https://data.krx.co.kr/contents/MDC/MAIN/main/index.cmd"
@@ -4040,6 +3980,11 @@
           "name": "산업통상부",
           "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172422/view"
         }
+      ],
+      "metricIds": [
+        "provided-m-4-1",
+        "provided-m-4-5",
+        "provided-m-4-6"
       ]
     },
     {
@@ -4049,23 +3994,19 @@
       ],
       "title": "공공 공급지구별 서비스·조달 수요",
       "points": [
-        "11월 KB 매매 +0.31%·전세 +0.34% · 10월 전국 거래 53,721건. 수도권 전세 부담과 비수도권 준공 재고 점검",
+        "수도권 전세 부담과 비수도권 준공 재고 점검",
         "지역별 거래 회복과 준공 후 미분양 해소 속도 비교. 공공 공급지구별 서비스·조달 수요 검토"
       ],
       "sources": [
         {
-          "name": "연합뉴스 · KB부동산 조사 재배포",
-          "url": "https://www.yna.co.kr/view/AKR20261129029700003"
-        },
-        {
-          "name": "국토교통부 10월 주택통계",
-          "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092655",
-          "published": "2026-11-30"
-        },
-        {
           "name": "국토교통부·관계부처",
           "url": "https://molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092595"
         }
+      ],
+      "metricIds": [
+        "provided-m-5-11",
+        "provided-m-5-13",
+        "provided-m-5-12"
       ]
     },
     {
@@ -4075,23 +4016,12 @@
       ],
       "title": "현지형 전기차 부품 및 인증 지원",
       "points": [
-        "11월 자동차 수출 62.3억 달러(전년비 −2.8%). 중국 NEV 소매 비중 70.2%로 같은 10월 잠정치 대비 +2.4%p",
         "신차·중고차 수출 분리, 완성차 IR와 산업통상부 월보 대조. 현지형 전기차 부품 및 인증 지원 검토"
       ],
       "sources": [
         {
-          "name": "중국자동차유통협회 CPCA · 11월 잠정 원문",
-          "url": "https://www.cada.cn/Trends/info_91_10604.html",
-          "published": "2026-12-04"
-        },
-        {
           "name": "중국자동차유통협회 CPCA · 10월 잠정 원문",
           "url": "https://cada.cn/Trends/info_91_10593.html"
-        },
-        {
-          "name": "산업통상부 · 11월 수출입 동향",
-          "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view",
-          "published": "2026-12-01"
         },
         {
           "name": "산업통상부 · 10월 자동차 산업 동향",
@@ -4105,6 +4035,10 @@
           "name": "산업통상부 공고 2026-696",
           "url": "https://www.motir.go.kr/kor/article/ATCLc01b2801b/71417/view"
         }
+      ],
+      "metricIds": [
+        "provided-m-6-15",
+        "provided-m-6-17"
       ]
     },
     {
@@ -4114,19 +4048,9 @@
       ],
       "title": "위성 시험·인증 및 관측 데이터 활용",
       "points": [
-        "2027년 우주항공청 확정 예산·기금 1조 6,251억 원 · 3분기 방산 4사 합산 수주잔고 약 95.35조 원",
         "협의·계약·공시·납품 단계를 구분하고 연결 범위 일치 여부 점검. 위성 시험·인증 및 관측 데이터 활용 검토"
       ],
       "sources": [
-        {
-          "name": "우주항공청 · 국회 확정 예산 설명",
-          "url": "https://www.korea.kr/news/policyFocusView.do?newsId=148977118&pWise=main&pWiseMain=F2&pkgId=49500845",
-          "published": "2026-12-03"
-        },
-        {
-          "name": "헤럴드경제 · 3사 수주잔고 집계",
-          "url": "https://mbiz.heraldcorp.com/article/10925241"
-        },
         {
           "name": "한화에어로스페이스 3분기 실적 발표",
           "url": "https://m.hanwhaaerospace.com/kor/media/newsroom/view.do?seq=664"
@@ -4139,6 +4063,10 @@
           "name": "우주항공청 보도자료 목록",
           "url": "https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/list.do"
         }
+      ],
+      "metricIds": [
+        "provided-m-6-20",
+        "provided-m-6-22"
       ]
     },
     {
@@ -4148,15 +4076,10 @@
       ],
       "title": "AI 워크로드별 모델 조합 및 전력·냉각 장비",
       "points": [
-        "GPT-6.2 Sol 57점·Astra 62점 · 동해 1단계 1.2GW. 벤치마크 판본 변경과 전력 인프라 일정 점검",
+        "동해 데이터센터 1단계 1.2GW 착공 · 벤치마크 판본 변경과 전력 인프라 일정 점검",
         "업무별 동일 테스트에서 성공률·비용 검증, 인프라 실제 발주 확인. AI 워크로드별 모델 조합 및 전력·냉각 장비 검토"
       ],
       "sources": [
-        {
-          "name": "Artificial Analysis · GPT-6.2 출시 평가",
-          "url": "https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol",
-          "published": "2026-11-17"
-        },
         {
           "name": "Indxx 공식 IAIQP PR 차트",
           "url": "https://www.indxx.com/index/indxx-artificial-intelligence-big-data-index"
@@ -4169,6 +4092,9 @@
           "name": "과학기술정보통신부",
           "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148976705"
         }
+      ],
+      "metricIds": [
+        "provided-m-7-26"
       ]
     },
     {
@@ -4178,14 +4104,10 @@
       ],
       "title": "제조 훈련 데이터·현장 통합 서비스",
       "points": [
-        "ROBO 순수익지수 2,892.73pt · Volvo 제조 현장 AEON 훈련. 도입 단계와 상업적 실적의 시차 점검",
+        "Volvo 제조 현장 AEON 훈련 · 도입 단계와 상업적 실적의 시차 점검",
         "기술 시연·현장 훈련·유상 운영 구분, 가동시간·재작업비 점검. 제조 훈련 데이터·현장 통합 서비스 검토"
       ],
       "sources": [
-        {
-          "name": "VettaFi · 공식 차트",
-          "url": "https://www.vettafi.com/indexing/index/robo"
-        },
         {
           "name": "Volvo Cars",
           "url": "https://www.volvocars.com/intl/media/press-releases/CC9EB8A9723DD536/"
@@ -4194,6 +4116,9 @@
           "name": "산업통상부 국가기술표준원 · 원문 PDF",
           "url": "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/65908a46506681816647f6729d2fe455#page=1"
         }
+      ],
+      "metricIds": [
+        "provided-m-7-24"
       ]
     },
     {
@@ -4203,24 +4128,9 @@
       ],
       "title": "ESS 장기 공급과 관리시스템 수요",
       "points": [
-        "11월 이차전지 수출 8.25억 달러 · 양극재 수출 4.1억 달러(전월비 −23.3%) · 월말 리튬 현물 85,750위안/톤",
         "ESS 우선협상과 확정 계약·매출 인식, 리튬 가격 전가 지연 추적. ESS 장기 공급과 관리시스템 수요 검토"
       ],
       "sources": [
-        {
-          "name": "하나증권 · 12월 7일 2차전지 Weekly, 19쪽",
-          "url": "https://file.hanaw.com/download/research/FileServer/WEB/industry/industry/2026/12/06/Battery_Weekly_2026.12.07%280%29.pdf#page=19",
-          "published": "2026-12-07"
-        },
-        {
-          "name": "산업통상부 · 수출입 품목별 첨부표",
-          "url": "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/1c518cc2b46be58447d92230951193ec/778bdbf5db9ced7c8fd52756c00bf0cd#page=11",
-          "published": "2026-12-01"
-        },
-        {
-          "name": "CCMN · 12월 1일 현물 시세의 전일 동일값",
-          "url": "https://pb.ccmn.cn/news/ZX018/202612/42e676c8982d45378bdb9514a12774c1.html"
-        },
         {
           "name": "삼성SDI 국문 보도자료",
           "url": "https://www.samsungsdi.co.kr/sdi-now/sdi-news/5101.html"
@@ -4229,6 +4139,11 @@
           "name": "기후에너지환경부·전력거래소",
           "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156791125"
         }
+      ],
+      "metricIds": [
+        "provided-m-8-30",
+        "provided-m-8-29",
+        "provided-m-8-28"
       ]
     },
     {
@@ -4238,18 +4153,10 @@
       ],
       "title": "CBAM 검증 및 배출량 데이터 관리",
       "points": [
-        "11월 통합 SMP 134.16원/kWh · Dubai Cash 대체 88.10달러/배럴. 전력 조달비 상승과 유럽 검증 비용 점검",
+        "전력 조달비 상승과 유럽 검증 비용 점검",
         "전기·가스·배출권 계약별 시차와 스프레드 점검. CBAM 검증 및 배출량 데이터 관리 검토"
       ],
       "sources": [
-        {
-          "name": "전력거래소 · 월별 통합 SMP",
-          "url": "https://www.kpx.or.kr/smpMonthly.es?device=mbl&mid=a30303000000"
-        },
-        {
-          "name": "CommodityScope · Dubai Cash FOB 일별 시장표",
-          "url": "https://commodityscope.com/markets/dubai-cash?series=CS-CRUDE-CARBON-GRADE-DUBAI-KG-BBL"
-        },
         {
           "name": "세계은행 · 12월 Pink Sheet 첫 장",
           "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf#page=1",
@@ -4267,6 +4174,10 @@
           "name": "산업통상부·기후에너지환경부",
           "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156788828"
         }
+      ],
+      "metricIds": [
+        "provided-m-8-33",
+        "provided-m-8-31"
       ]
     },
     {
@@ -4314,20 +4225,12 @@
       ],
       "title": "전지 수출과 양극재 출하의 흐름 차이",
       "points": [
-        "산업통상부 이차전지 11월 수출 8.25억 달러, 10월 대비 +11.34%. 하나증권 11월 양극재 4.1억 달러, 전월비 −23.3%",
         "양극재의 전월비 중량 −22.1%, 단가 −1.6%. 완제품 수출과 소재 출하의 고객·품목 차이와 출하 시차 점검"
       ],
-      "sources": [
-        {
-          "name": "하나증권 · 12월 7일 2차전지 Weekly, 19쪽",
-          "url": "https://file.hanaw.com/download/research/FileServer/WEB/industry/industry/2026/12/06/Battery_Weekly_2026.12.07%280%29.pdf#page=19",
-          "published": "2026-12-07"
-        },
-        {
-          "name": "산업통상부 · 수출입 품목별 첨부표",
-          "url": "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/1c518cc2b46be58447d92230951193ec/778bdbf5db9ced7c8fd52756c00bf0cd#page=11",
-          "published": "2026-12-01"
-        }
+      "sources": [],
+      "metricIds": [
+        "provided-m-8-30",
+        "provided-m-8-29"
       ]
     },
     {
@@ -4364,15 +4267,10 @@
       ],
       "title": "우주항공청 확정 예산과 기업 실적의 기준 구분",
       "points": [
-        "12월 2일 국회 의결로 2027년 우주항공청 예산·기금 1조 6,251억 원 확정. 9월 정부안보다 240억 원 감소",
+        "12월 2일 국회 의결 · 9월 정부안보다 240억 원 감소",
         "기업 수주잔고와 영업이익률은 3분기 기준. 확정 예산의 후속 공고·발주와 기업 공시의 매출 인식 시점을 별도 추적"
       ],
       "sources": [
-        {
-          "name": "우주항공청 · 국회 확정 예산 설명",
-          "url": "https://www.korea.kr/news/policyFocusView.do?newsId=148977118&pWise=main&pWiseMain=F2&pkgId=49500845",
-          "published": "2026-12-03"
-        },
         {
           "name": "우주항공청 · 정책브리핑",
           "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156776389"
@@ -4381,6 +4279,9 @@
           "name": "헤럴드경제 · 3사 수주잔고 집계",
           "url": "https://mbiz.heraldcorp.com/article/10925241"
         }
+      ],
+      "metricIds": [
+        "provided-m-6-20"
       ]
     },
     {
@@ -4457,7 +4358,7 @@
       "notes": "세계은행 Pink Sheet, Dubai Cash·KPX 통합 SMP와 EUA CFI2Zc1, KRX KAU26 시황·배출권협회, 에너지공단 API와 재게시 범위, 기후대응위·외교부 원문 대조"
     }
   },
-  "revisionNote": "12월 8일 정정. 반도체 수출액·비중, 수도권 주택거래, 자동차 수출·내수 해석 수정. FRED 링크·LNG 표기 정리, 자동차·방산·2차전지 심화분석의 수치·원문 동기화, 광저우 모터쇼·국방우주 세미나 종료 확인 및 ESS 공고 재조회. 자료 기준일 12월 7일 유지.",
+  "revisionNote": "12월 8일 전수 점검. 대표지표 36개와 뉴스 48건·정책 18건·일정 21건의 기준·집계·화면 연결 재점검. 전체 수출 전월비를 관세청 동일 판본 기준 +5.40%로 정정. 자동차 수출은 같은 판본 원표로 10월 65.41억 달러, 11월 62.27억 달러, 전월비 −4.80%로 정정. 반도체 비중 산식과 요약·심화분석의 값·출처 연동. 섹터 일정 연결 및 미국 11월 PCE 일정 원문 수정. 통계 기준일 12월 7일 유지.",
   "releaseReviews": [
     {
       "checkedAt": "2026-12-05",
@@ -7169,12 +7070,156 @@
           "result": "공개 목록에서 별도 최종 낙찰 공고를 찾지 못해 11월 우선협상 발표와 12월 일정 유지"
         }
       ]
+    },
+    {
+      "checkedAt": "2026-12-08",
+      "window": {
+        "from": "2026-11-01",
+        "to": "2026-11-30"
+      },
+      "scope": "36개 지표의 기간·비교·표시, 각 섹터의 뉴스·정책·일정 집계 및 심화분석 연결 점검",
+      "statistics": [
+        {
+          "id": "provided-m-4-1",
+          "period": "2026-11",
+          "published": "2026-12-01",
+          "source": {
+            "name": "산업통상부 · 11월 수출입 동향",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view",
+            "published": "2026-12-01"
+          },
+          "previouslyIncluded": true,
+          "result": "반도체 비중 재산출",
+          "comparisonStatus": "same_series",
+          "note": "산업통상부 12월 1일 품목별 원표의 629.77억 달러를 11월 전체 통관 수출 1,216.4억 달러로 나눠 51.8% 산출. 10월 반도체 값은 같은 표에서 564.37억 달러. 전월비는 관세청 12월 1일 동일 자료의 115,410백만 → 121,639백만 달러로 재산출(+5.40%).",
+          "addedSources": [
+            {
+              "name": "관세청 · 12월 1일 통관 잠정 원표",
+              "url": "https://www.customs.go.kr/kcs/na/ntt/selectNttInfo.do?bbsId=1362&mi=2891&nttSn=10185204&nttSnUrl=b03a9d261f991a110951aee142529601",
+              "published": "2026-12-01"
+            }
+          ]
+        },
+        {
+          "id": "provided-m-4-8",
+          "period": "2026-10",
+          "published": "2026-11-25",
+          "source": {
+            "name": "미 경제분석국 · 10월 PCE",
+            "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-October-2026"
+          },
+          "previouslyIncluded": true,
+          "result": "PCE 수치와 공식 발표 예정일 대조",
+          "comparisonStatus": "same_series",
+          "note": "미 경제분석국 10월 본문에서 종합 +3.8%·근원 +3.3% 확인. 11월 실적의 12월 23일 공표는 별도 공식 발표 일정으로 연결."
+        },
+        {
+          "id": "provided-m-6-15",
+          "period": "2026-11",
+          "published": "2026-12-01",
+          "source": {
+            "name": "산업통상부 · 11월 수출입 동향",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view",
+            "published": "2026-12-01"
+          },
+          "previouslyIncluded": true,
+          "result": "동일 판본의 두 달 원표 값으로 정정",
+          "comparisonStatus": "same_series",
+          "note": "12월 1일 산업통상부 품목별 첨부표 6,541백만 → 6,227백만 달러. 10월 별도 당시 발표 수치와 11월 본문 반올림값으로 계산하던 전월비를 같은 판본으로 변경."
+        },
+        {
+          "id": "provided-m-6-17",
+          "period": "2026-11",
+          "published": "2026-12-03",
+          "source": {
+            "name": "중국자동차유통협회 CPCA · 11월 잠정 원문",
+            "url": "https://www.cada.cn/Trends/info_91_10604.html",
+            "published": "2026-12-04"
+          },
+          "previouslyIncluded": true,
+          "result": "잠정치·출처 대조",
+          "comparisonStatus": "same_series",
+          "note": "공식 잠정 11월 70.2%, 10월 67.8%. 10월 확정 원문 67.5%와 비교 구분."
+        },
+        {
+          "id": "provided-m-7-27",
+          "period": "2026-11-17",
+          "published": "2026-11-17",
+          "source": {
+            "name": "Artificial Analysis · GPT-6.2 출시 평가",
+            "url": "https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol",
+            "published": "2026-11-17"
+          },
+          "previouslyIncluded": true,
+          "result": "평가기관 모델별 과제 비용 대조",
+          "comparisonStatus": "not_available",
+          "note": "AA 공식 모델별 원표의 GPT-6.2 Max Sol 1.01달러와 Astra 4.00달러 확인. 가격표의 토큰당 비용과 별도."
+        },
+        {
+          "id": "provided-m-8-29",
+          "period": "2026-11",
+          "published": "2026-12-07",
+          "source": {
+            "name": "하나증권 · 12월 7일 2차전지 Weekly, 19쪽",
+            "url": "https://file.hanaw.com/download/research/FileServer/WEB/industry/industry/2026/12/06/Battery_Weekly_2026.12.07%280%29.pdf#page=19",
+            "published": "2026-12-07"
+          },
+          "previouslyIncluded": true,
+          "result": "발표 수치와 표시 자릿수 구분",
+          "comparisonStatus": "same_series",
+          "note": "하나증권 12월 7일 원표의 전월비 −23.3% 사용. 반올림된 5.4억·4.1억 달러로 비율을 다시 계산하지 않음."
+        }
+      ],
+      "calendar": [
+        {
+          "event": "미국 11월 PCE 물가",
+          "source": {
+            "name": "미 경제분석국 · 12월 발표 일정",
+            "url": "https://www.bea.gov/news/schedule"
+          },
+          "stage": "공식 일정"
+        },
+        {
+          "event": "광저우 모터쇼 마감",
+          "source": {
+            "name": "광저우 모터쇼 주최 측 · 폐막 공지",
+            "url": "https://www.autoguangzhou.org.cn/auto/zhanhuizixun/333.html",
+            "published": "2026-12-06"
+          },
+          "stage": "폐막 확인"
+        },
+        {
+          "event": "CPCA 11월 확정 월보",
+          "source": {
+            "name": "중국자동차유통협회 CPCA · 승용차 시장 발표 목록",
+            "url": "https://www.cada.cn/Trends/list_91_1.html"
+          },
+          "stage": "보고서 추적 일정"
+        },
+        {
+          "event": "국방우주 표준화 세미나",
+          "source": {
+            "name": "국방기술품질원 · 행사 보도자료",
+            "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156791727",
+            "published": "2026-12-01"
+          },
+          "stage": "개최 확인"
+        },
+        {
+          "event": "제3차 ESS 중앙계약시장 최종 결과",
+          "source": {
+            "name": "기후에너지환경부·전력거래소",
+            "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156791125"
+          },
+          "stage": "예정일 경과 · 별도 최종 공고 확인 불가"
+        }
+      ]
     }
   ],
   "overviewHighlights": [
     {
-      "label": "수출 1,216.4억 달러",
-      "text": "11월 통관 잠정 전년비 +100.2% · 반도체 비중 51.8%"
+      "metricId": "provided-m-4-1",
+      "text": "11월 통관 잠정"
     },
     {
       "label": "한은 기준금리 3.25%",
@@ -7192,7 +7237,7 @@
   "sectorBriefs": {
     "macro": {
       "judgment": "수출 신기록과 내수 조정 병존",
-      "evidence": "11월 수출 1,216.4억 달러 · 반도체 비중 51.8% · 10월 생산 −2.1% · 한국 기준금리 3.25%",
+      "evidence": "11월 통관 수출 신기록과 반도체 집중 · 10월 생산·소매판매·설비투자 동반 감소 · 11월 한국 기준금리 인상",
       "watch": "수출 확대의 비IT 파급과 금리 인상 후 소비·차환비 확인",
       "leadMetrics": [
         "provided-m-4-1",
@@ -7201,7 +7246,7 @@
         "provided-m-4-2"
       ],
       "leadNews": "nov-n-trade",
-      "watchEvent": "12월 미국 FOMC",
+      "watchEvent": "미국 FOMC",
       "policyNote": "신산업 규제 재설계 시행령 의결 및 기준금리 인상"
     },
     "realestate": {
@@ -7215,12 +7260,12 @@
         "provided-m-5-14"
       ],
       "leadNews": "nov-n-homeprices",
-      "watchEvent": "12월 한국부동산원 월간 주택가격",
+      "watchEvent": "한국부동산원 11월 전국주택가격동향",
       "policyNote": "3·4차 주택공급 브리핑. LH 매입확약·준공 후 미분양 매입 확대 계획"
     },
     "mobility": {
       "judgment": "중고차 영향으로 자동차 수출 감소, 중국 전동화 비중 확대",
-      "evidence": "11월 수출 62.3억 달러 · 중국 NEV 소매 잠정 70.2%, 같은 잠정 기준 +2.4%p",
+      "evidence": "11월 자동차 수출 62.27억 달러 · 중국 NEV 소매 잠정 70.2%, 같은 잠정 기준 +2.4%p",
       "watch": "신차·중고차 수출 분리, 완성차 IR와 산업통상부 월보 대조",
       "leadMetrics": [
         "provided-m-6-15",
@@ -7228,7 +7273,7 @@
         "provided-m-6-16"
       ],
       "leadNews": "nov-n-guangzhou",
-      "watchEvent": "광저우 모터쇼·CPCA 월보",
+      "watchEvent": "CPCA 11월 확정 월보",
       "policyNote": "미래자동차 부품 전문기업 지정 신청 공고"
     },
     "defense": {
@@ -7242,7 +7287,7 @@
         "provided-m-6-20"
       ],
       "leadNews": "nov-n-water",
-      "watchEvent": "대한민국 방위산업전",
+      "watchEvent": "대한민국 방위산업전 K-DEX",
       "policyNote": "한국형 위성 환경시험 규격 제정"
     },
     "ai": {
@@ -7255,7 +7300,7 @@
         "provided-m-7-25"
       ],
       "leadNews": "nov-n-gpt",
-      "watchEvent": "NeurIPS·AI 데이터센터 특별법 토론",
+      "watchEvent": "AI 데이터센터 하위법령 토론·의견 마감",
       "policyNote": "데이터센터 하위법령·AI 개인정보 처리 특례 입법예고 및 공공 AI 설계 기준 배포"
     },
     "robotics": {
@@ -7266,11 +7311,11 @@
         "provided-m-7-24"
       ],
       "leadNews": "nov-n-volvo",
-      "watchEvent": "IEEE-RAS Humanoids",
+      "watchEvent": "IEEE-RAS Humanoids 2026",
       "policyNote": "로봇 조작 학습 데이터셋 KS 제정안 예고"
     },
     "battery": {
-      "judgment": "전지 수출 증가 속 양극재 수출 물량 감소",
+      "judgment": "이차전지 수출 증가와 양극재 수출 감소",
       "evidence": "11월 전지 수출 8.25억 달러 · 양극재 4.1억 달러, 전월비 −23.3%",
       "watch": "ESS 우선협상과 확정 계약·매출 인식, 리튬 가격 전가 지연 추적",
       "leadMetrics": [
@@ -7279,7 +7324,7 @@
         "provided-m-8-29"
       ],
       "leadNews": "nov-n-sdi",
-      "watchEvent": "ESS 3차 결과·양극재 통계 확인",
+      "watchEvent": "제3차 ESS 중앙계약시장 최종 결과",
       "policyNote": "3차 ESS 중앙계약 14곳 우선협상 선정"
     },
     "energy": {
@@ -7293,7 +7338,7 @@
         "provided-m-8-34"
       ],
       "leadNews": "nov-n-cop",
-      "watchEvent": "EEX 경매 및 11월 배출권 대조",
+      "watchEvent": "EEX EU ETS1 경매",
       "policyNote": "국내 첫 CBAM 검증기관 인정·국제 탄소시장연합 가입"
     }
   },
@@ -7315,6 +7360,11 @@
       "date": "2026-12-08",
       "phase": "enriched",
       "note": "12월 8일 정정. 반도체 수출액·비중, 수도권 주택거래, 자동차 수출·내수 해석 수정. FRED 링크·LNG 표기 정리, 자동차·방산·2차전지 심화분석의 수치·원문 동기화, 광저우 모터쇼·국방우주 세미나 종료 확인 및 ESS 공고 재조회. 자료 기준일 12월 7일 유지."
+    },
+    {
+      "date": "2026-12-08",
+      "phase": "enriched",
+      "note": "12월 8일 전수 점검. 대표지표 36개와 뉴스 48건·정책 18건·일정 21건의 기준·집계·화면 연결 재점검. 전체 수출 전월비를 관세청 동일 판본 기준 +5.40%로 정정. 자동차 수출은 같은 판본 원표로 10월 65.41억 달러, 11월 62.27억 달러, 전월비 −4.80%로 정정. 반도체 비중 산식과 요약·심화분석의 값·출처 연동. 섹터 일정 연결 및 미국 11월 PCE 일정 원문 수정. 통계 기준일 12월 7일 유지."
     }
   ],
   "eventWindow": {

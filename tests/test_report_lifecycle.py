@@ -54,4 +54,42 @@ class LifecycleTests(unittest.TestCase):
   with self.assertRaises(ValueError):validate_summary(r,self.template)
   r=copy.deepcopy(self.report);r['metrics'][0]['sources']=[{'name':'기관','url':'https://example.com/release','published':'2026-11-06'}]
   with self.assertRaises(ValueError):validate_summary(r,self.template)
+
+ def test_current_public_summaries_pass_publication_validation(self):
+  entries=json.loads((ROOT/'data/index.json').read_text())['summaryReports']
+  months=[entry['month'] for entry in entries if entry.get('month','')>='2026-11']
+  self.assertIn('2026-11',months)
+  self.assertEqual(len(months),len(set(months)))
+  for entry in entries:
+   month=entry.get('month','')
+   if month<'2026-11':continue
+   with self.subTest(month=month):
+    self.assertEqual(entry['path'],f'data/summaries/{month}.json')
+    report=json.loads((ROOT/entry['path']).read_text())
+    self.assertEqual(report['month'],month)
+    validate_summary(report,self.template)
+
+ def test_current_edition_rejects_conflicting_sections(self):
+  current=json.loads((ROOT/'data/summaries/2026-11.json').read_text())
+  cases=[
+   ('Statistics cutoff', lambda r:r.update(cutoff='2026-12-05')),
+   ('Each tracked metric slot', lambda r:r['metrics'].append(r['metrics'][0])),
+   ('Metric sector', lambda r:r['metrics'][0].update(category='battery')),
+   ('Explain the concrete', lambda r:r['metrics'][0].update(displayNote='업데이트 확인 중')),
+   ('same-series comparison', lambda r:r['metrics'][0].update(comparisonStatus='not_available')),
+   ('Component share does not match', lambda r:r['metrics'][0]['componentShare'].update(total=1152.8)),
+   ('Component share requires the metric period', lambda r:r['metrics'][0]['componentShare'].update(period='2026-10')),
+   ('Issue event outside report month', lambda r:r['news'][0].update(eventDate='2026-12-01')),
+   ('Sector coverage', lambda r:r['sectorCoverage']['macro'].update(news=0)),
+   ('missing from its calendar', lambda r:r['sectorBriefs']['macro'].update(watchEvent='이전 월 일정')),
+   ('Overview stats must reference', lambda r:r['sectorSummaries'][0].update(stats=[['수출액','이전값']])),
+   ('Invalid metric reference', lambda r:r['supplements'][0].update(metricIds=['wrong-id'])),
+  ]
+  for failure,change in cases:
+   with self.subTest(failure=failure):
+    draft=copy.deepcopy(current)
+    change(draft)
+    with self.assertRaisesRegex(ValueError,failure):
+     validate_summary(draft,self.template)
+
 if __name__=='__main__':unittest.main()
