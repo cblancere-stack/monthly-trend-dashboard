@@ -207,8 +207,12 @@ h1{font-size:30px;letter-spacing:-1.2px}
   .section-links{display:none}
 }
 
-/* Consistent scan order for the value, observation basis and comparison. */
-.summary-metric-card .metric-period{margin:0 0 5px}
+/* Keep each observation next to its value and let longer captions wrap. */
+.metric-reading{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;margin:2px 0 5px}
+.summary-metric-card .metric-reading .provided-value,.summary-metric-card .metric-reading .metric-period{margin:0}
+.summary-metric-card .metric-reading .metric-period{font-size:12px;font-weight:700}
 .summary-metric-card .provided-delta{max-width:100%;overflow-wrap:anywhere}
-.provided-delta small{display:block;margin-top:2px;font-size:11px;font-weight:600}
+.provided-delta .metric-history{font-weight:500}
+.overview-metric-parts{display:flex;flex-wrap:wrap;gap:0 8px}
+.sector-summary-stats .overview-metric-parts span{font:inherit;color:inherit;margin:0;max-width:100%;overflow-wrap:normal}
 .brief-event{display:block;margin-top:4px;color:var(--teal);text-decoration:underline;text-underline-offset:2px;font-size:12px}
