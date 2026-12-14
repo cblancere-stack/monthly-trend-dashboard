@@ -3,15 +3,15 @@
   "origin": "independent",
   "month": "2026-11",
   "id": "summary-2026-11",
-  "asOf": "2026-12-10",
-  "cutoff": "2026-12-10",
+  "asOf": "2026-12-14",
+  "cutoff": "2026-12-14",
   "headline": "수출 월간 신기록과 내수 조정 · 기준금리 인상 속 조달비 차별화",
   "metrics": [
     {
       "id": "provided-m-4-1",
       "category": "macro",
       "title": "수출액",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "1,216.4억 달러",
       "period": "2026-11",
       "published": "2026-12-01",
@@ -80,7 +80,7 @@
       "id": "provided-m-4-2",
       "category": "macro",
       "title": "코스피",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "5,221.17 pt",
       "period": "2026-11-30",
       "published": "2026-11-30",
@@ -123,7 +123,7 @@
       "id": "provided-m-4-3",
       "category": "macro",
       "title": "원/달러 환율",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "1,324.80원",
       "period": "2026-11-30",
       "published": "2026-11-30",
@@ -165,7 +165,7 @@
       "id": "provided-m-4-4",
       "category": "macro",
       "title": "한은 경제전망",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "2026년 +3.9% · 2027년 +4.1%",
       "period": "2026/2027/2028 전망",
       "published": "2026-11-26",
@@ -205,7 +205,7 @@
       "id": "provided-m-4-5",
       "category": "macro",
       "title": "산업활동",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "생산 −2.1% · 소매판매 −4.2% · 설비투자 −0.9%",
       "period": "2026-10",
       "published": "2026-11-30",
@@ -224,7 +224,7 @@
           "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156791335"
         },
         {
-          "name": "국가데이터처 12월 보도계획",
+          "name": "국가데이터처 · 12월 보도계획",
           "url": "https://mods.go.kr/newsPln.es?mid=a10305000000&oa_mm=12"
         },
         {
@@ -234,14 +234,16 @@
       ],
       "coverageStatus": "prior",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-07",
-      "tone": "risk"
+      "checkedAt": "2026-12-14",
+      "tone": "risk",
+      "observationLabel": "10월 실적 · 11월분 12월 30일 예정",
+      "displayNote": "국가데이터처 공식 공표계획 기준 11월 산업활동은 12월 30일 발표 예정"
     },
     {
       "id": "provided-m-4-6",
       "category": "macro",
       "title": "한·미 기준금리",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "한국 3.25% · 미국 3.75~4.00%",
       "period": "2026-11",
       "published": "2026-11-26",
@@ -286,7 +288,7 @@
       "id": "provided-m-4-7",
       "category": "macro",
       "title": "美 10년물 국채금리",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "4.93%",
       "period": "2026-11-30",
       "published": "2026-11-30",
@@ -332,7 +334,7 @@
       "id": "provided-m-4-8",
       "category": "macro",
       "title": "美 PCE 물가",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "+3.8% · 근원 +3.3%",
       "period": "2026-10",
       "published": "2026-11-25",
@@ -351,26 +353,32 @@
           "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-October-2026"
         },
         {
+          "name": "미 경제분석국 · 11월 PCE 발표 일정",
+          "url": "https://www.bea.gov/news/schedule/"
+        },
+        {
           "name": "미 경제분석국",
           "url": "https://bea.gov/news/2026/personal-income-and-outlays-september-2026"
         }
       ],
       "coverageStatus": "prior",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-07",
+      "checkedAt": "2026-12-14",
       "tone": "risk",
       "history": {
         "previousLabel": "9월",
         "previousValue": "종합 +3.6% · 근원 +3.1%",
         "currentLabel": "10월",
         "change": "9월 대비 종합·근원 각각 +0.2%p"
-      }
+      },
+      "observationLabel": "10월 실적 · 11월분 12월 23일 예정",
+      "displayNote": "표시 수치는 10월 전년 동월 대비 물가 상승률. 미 경제분석국의 11월 PCE 발표 일정은 미국 현지 12월 23일"
     },
     {
       "id": "provided-m-4-9",
       "category": "macro",
       "title": "나스닥 종합지수",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "24,479.21 pt",
       "period": "2026-11-30",
       "published": "2026-11-30",
@@ -414,22 +422,26 @@
       "id": "provided-m-4-10",
       "category": "macro",
       "title": "국제유가 (WTI)",
-      "asOf": "2026-12-10",
-      "valueText": "82.77달러/배럴",
+      "asOf": "2026-12-14",
+      "valueText": "82.40달러/배럴",
       "period": "2026-11-30",
-      "published": "2026-12-02",
+      "published": "2026-12-14",
       "source": {
-        "name": "미 에너지정보청 · WTI 쿠싱 현물 일별표",
-        "url": "https://www.eia.gov/dnav/pet/hist/rwtcd.htm"
+        "name": "한국석유공사 오피넷 · 국제유가 일별 원표",
+        "url": "https://www.opinet.co.kr/gloptotSelect.do"
       },
-      "deltaText": "10월 30일 EIA 현물 107.56달러 대비 −23.05%",
-      "basis": "대체 계열 · 미국 EIA 쿠싱 WTI 현물 · 11월 30일",
-      "meaning": "미 원유 가격 기준",
-      "impact": "운송·원재료 비용에 영향",
+      "deltaText": "10월 30일 104.12달러/배럴 대비 −20.86%",
+      "basis": "한국석유공사 오피넷 · NYMEX WTI 선물 일별 종가",
+      "meaning": "미국 NYMEX WTI 선물의 현지 마지막 거래일 종가",
+      "impact": "연료비·운송비 가정의 방향 점검. 실제 조달 계약은 적용 유종과 정산일 확인",
       "frequency": "monthly",
       "sources": [
         {
-          "name": "미 에너지정보청 · WTI 쿠싱 현물 일별표",
+          "name": "한국석유공사 오피넷 · 국제유가 일별 원표",
+          "url": "https://www.opinet.co.kr/gloptotSelect.do"
+        },
+        {
+          "name": "미 에너지정보청 · 쿠싱 WTI 현물 원표",
           "url": "https://www.eia.gov/dnav/pet/hist/rwtcd.htm"
         },
         {
@@ -441,22 +453,30 @@
           "url": "https://www.reuters.com/business/energy/oil-rises-supply-concerns-houthis-attack-saudi-arabia-2026-10-30/"
         }
       ],
-      "coverageStatus": "alternate",
+      "coverageStatus": "current",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-07",
-      "displayNote": "미 EIA 쿠싱 현물 일별표에서 두 월말 동시 조회. 기존 10월 104.12달러는 선물 정산 비교값으로 별도 보존. EIA 표 발표일 12월 2일",
+      "checkedAt": "2026-12-14",
+      "displayNote": "오피넷 국제유가 → 원유 → 일간 → 10월 30일~11월 30일 조회. NYMEX WTI 선물 행 사용. 최초 게시일 별도 표기 없음",
       "history": {
-        "previousLabel": "10월 30일",
-        "previousValue": "107.56달러/배럴",
-        "currentLabel": "11월 30일",
-        "change": "−23.05%"
+        "previousLabel": "10월 말",
+        "previousValue": "104.12달러/배럴",
+        "currentLabel": "11월 말",
+        "change": "10월 말 대비 −20.86%"
+      },
+      "publicationDateStatus": "unknown",
+      "relatedComparison": {
+        "caption": "미 EIA 쿠싱 WTI 현물은 10월 말 107.56달러, 11월 말 82.77달러/배럴. 현물끼리 비교 시 −23.05%",
+        "source": {
+          "name": "미 에너지정보청 · 쿠싱 WTI 현물 원표",
+          "url": "https://www.eia.gov/dnav/pet/hist/rwtcd.htm"
+        }
       }
     },
     {
       "id": "provided-m-5-11",
       "category": "realestate",
       "title": "주택 매매가격",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "+0.31%",
       "period": "2026-11",
       "published": "2026-11-29",
@@ -500,7 +520,7 @@
       "id": "provided-m-5-12",
       "category": "realestate",
       "title": "주택 매매 거래량",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "53,721건",
       "period": "2026-10",
       "published": "2026-11-30",
@@ -521,6 +541,10 @@
           "published": "2026-11-30"
         },
         {
+          "name": "국토교통부 · 주택통계 보도자료 목록",
+          "url": "https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp"
+        },
+        {
           "name": "KDI · 국토교통부 자료 재배포",
           "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=290406",
           "published": "2026-11-30"
@@ -533,20 +557,21 @@
       ],
       "coverageStatus": "prior",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-14",
       "history": {
         "previousLabel": "9월",
         "previousValue": "48,997건",
         "currentLabel": "10월",
         "change": "9월 48,997건 대비 +9.6%"
       },
-      "displayNote": "국토교통부 10월 주택통계와 KDI 동일 배포본 대조. 11월 거래 신고와 가격 조사 기준은 별도"
+      "displayNote": "12월 14일자 국토교통부 공개 목록과 KDI 재배포 대조. 확보한 최신 전국 주택통계는 10월분. 11월 주택가격 조사는 별도 통계",
+      "observationLabel": "10월 실적 · 이전 기준 참고"
     },
     {
       "id": "provided-m-5-13",
       "category": "realestate",
       "title": "주택 전세가격",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "+0.34%",
       "period": "2026-11",
       "published": "2026-11-29",
@@ -590,7 +615,7 @@
       "id": "provided-m-5-14",
       "category": "realestate",
       "title": "준공 후 미분양",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "27,545호",
       "period": "2026-10",
       "published": "2026-11-30",
@@ -611,6 +636,10 @@
           "published": "2026-11-30"
         },
         {
+          "name": "국토교통부 · 주택통계 보도자료 목록",
+          "url": "https://www.molit.go.kr/USR/NEWS/m_71/lst.jsp"
+        },
+        {
           "name": "KDI · 국토교통부 자료 재배포",
           "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=290406",
           "published": "2026-11-30"
@@ -623,19 +652,21 @@
       ],
       "coverageStatus": "prior",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-07",
+      "checkedAt": "2026-12-14",
       "history": {
         "previousLabel": "9월 말",
         "previousValue": "27,549호",
         "currentLabel": "10월 말",
         "change": "9월 말보다 4호 감소(−0.01%)"
-      }
+      },
+      "observationLabel": "10월 실적 · 이전 기준 참고",
+      "displayNote": "12월 14일자 국토교통부 공개 목록과 KDI 재배포 대조. 확보한 최신 전국 주택통계는 10월분. 11월 주택가격 조사는 별도 통계"
     },
     {
       "id": "provided-m-6-15",
       "category": "mobility",
       "title": "월간 자동차 수출액",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "62.27억 달러",
       "period": "2026-11",
       "published": "2026-12-01",
@@ -681,11 +712,11 @@
       "id": "provided-m-6-16",
       "category": "mobility",
       "title": "국내 신차 전체 판매량",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "137,166대",
       "basis": "산업통상부 10월 국내 자동차 판매 · 이번 달 발표 없음(11월 통합 월보)",
       "meaning": "10월 승용·상용 내수 판매 증가",
-      "impact": "10월 전체 신차 판매 증가. 11월 국산 5사 집계는 범위가 좁아 내수 흐름의 보조 신호로 활용",
+      "impact": "11월 국내 수요 점검 시 전체 신차등록과 국산 5사 내수 판매의 범위를 구분",
       "deltaText": "9월 135,370대 대비 +1.33% · 전년비 +7.9%",
       "frequency": "monthly",
       "period": "2026-10",
@@ -695,6 +726,19 @@
         "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172411/view"
       },
       "sources": [
+        {
+          "name": "카이즈유데이터연구소 · 11월 신차등록 통계 공개 요약",
+          "url": "https://www.reportsite.co.kr/store/zzyrzyqvuwy"
+        },
+        {
+          "name": "에너지플랫폼뉴스 · 카이즈유 11월 집계 인용",
+          "url": "https://www.e-platform.net/news/articleView.html?idxno=107575",
+          "published": "2026-12-03"
+        },
+        {
+          "name": "카이즈유데이터연구소 · 10월 신차등록 통계",
+          "url": "https://www.happycampus.com/report-doc/39228228/"
+        },
         {
           "name": "현대자동차그룹 · 11월 실적",
           "url": "https://www.hyundaimotorgroup.com/ko/news/hyundai-motor-company-november-2026-sales",
@@ -724,20 +768,33 @@
       ],
       "coverageStatus": "prior",
       "comparisonStatus": "same_series",
-      "checkedAt": "2026-12-08",
+      "checkedAt": "2026-12-14",
       "history": {
         "previousLabel": "9월",
         "previousValue": "135,370대",
         "currentLabel": "10월",
         "change": "9월 135,370대 대비 +1.33% · 전년비 +7.9%"
       },
-      "displayNote": "12월 7일 산업통상부·KDI에서 10월 월보가 최신. 국산 5사 판매와 수입 승용 등록은 집계 방식 차이로 합산 제외"
+      "displayNote": "12월 14일 산업통상부 월보와 KDI 재배포에서 확인한 최신 전체 판매는 10월. 11월 신차등록은 국산·수입 등록 기준의 별도 계열",
+      "observationLabel": "10월 전체 판매 · 산업통상부",
+      "relatedComparison": {
+        "caption": "11월 국내 신차등록 141,720대. 전월비 +4.8%, 전년비 −1.7% (카이즈유, 12월 3일 공개 보도)",
+        "source": {
+          "name": "카이즈유데이터연구소 · 11월 신차등록 통계 공개 요약",
+          "url": "https://www.reportsite.co.kr/store/zzyrzyqvuwy"
+        },
+        "secondarySource": {
+          "name": "에너지플랫폼뉴스 · 카이즈유 11월 집계 인용",
+          "url": "https://www.e-platform.net/news/articleView.html?idxno=107575",
+          "published": "2026-12-03"
+        }
+      }
     },
     {
       "id": "provided-m-6-17",
       "category": "mobility",
       "title": "중국 NEV 시장 침투율",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "72.6%",
       "basis": "CPCA 중국 국내 승용차 소매 확정 · NEV 124.6만 대 / 전체 171.7만 대",
       "meaning": "중국 승용차 소매 판매 중 신에너지차 비중",
@@ -803,7 +860,7 @@
       "id": "provided-m-6-18",
       "category": "defense",
       "title": "글로벌 우주 경제 규모",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "4,290억 달러",
       "period": "2025",
       "published": "2026-05-13",
@@ -831,7 +888,7 @@
       "id": "provided-m-6-19",
       "category": "defense",
       "title": "상업 위성 지상 장비 시장",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "1,652억 달러",
       "period": "2025",
       "published": "2026-05-13",
@@ -859,7 +916,7 @@
       "id": "provided-m-6-20",
       "category": "defense",
       "title": "우주항공청 예산",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "1조 6,251억 원",
       "basis": "대체 지표 · 2027년 우주항공청 전체 확정 예산·기금운용계획",
       "meaning": "국회 의결을 거친 기관 전체 지출 계획",
@@ -915,7 +972,7 @@
       "id": "provided-m-6-21",
       "category": "defense",
       "title": "천궁-II UAE 실전 요격률",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "96% (업계 인용)",
       "basis": "2026년 3월 UAE 실전 사례 · 정책주간지가 방산업계 수치 인용",
       "meaning": "단일 실전 사례에 대한 업계 집계",
@@ -947,7 +1004,7 @@
       "id": "provided-m-6-22",
       "category": "defense",
       "title": "국내 방산 4사 합산 수주잔고",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "약 95.35조 원",
       "basis": "2026년 9월 말 · 한화에어로·KAI·현대로템 방산 3사 집계와 LIG D&A IR 수치 합산",
       "meaning": "3사 집계 70.8083조 원과 LIG D&A 24.54조 원 합산. KAI 등 회사별 공시 범위 차이 유의",
@@ -990,7 +1047,7 @@
       "id": "provided-m-6-23",
       "category": "defense",
       "title": "방산 4사 연결 합산 영업이익률",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "8.59%",
       "basis": "대체 지표 · 2026년 3분기 연결 잠정 실적 합산 · 비방산 사업 포함",
       "meaning": "합산 영업이익 8,461억 원 ÷ 합산 매출 9조 8,506억 원",
@@ -1040,7 +1097,7 @@
       "id": "provided-m-7-24",
       "category": "robotics",
       "title": "ROBO",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "2,892.73 pt",
       "period": "2026-11-30",
       "published": "2026-11-30",
@@ -1077,7 +1134,7 @@
       "id": "provided-m-7-25",
       "category": "ai",
       "title": "Indxx AI·빅데이터 지수",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "8,498.29 pt",
       "period": "2026-11-30",
       "published": "2026-11-30",
@@ -1114,9 +1171,9 @@
       "id": "provided-m-7-26",
       "category": "ai",
       "title": "AI 성능 · AA Intelligence Index",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "57점 · Astra 62점",
-      "basis": "GPT-6.2 Sol (Max) 57점, Astra (Max) 62점 · AA Intelligence Index v5.0.1",
+      "basis": "Artificial Analysis Intelligence Index · GPT-6.2 Sol(Max) 57점, Astra(Max) 62점",
       "meaning": "정해진 과제 묶음에서의 성능",
       "impact": "고난도 업무의 모델 선택에 활용. 자체 업무 정확도 별도 평가",
       "deltaText": "10월 GPT-6.1 Sol v5 55점 참고 · 판본 변경으로 전월 증감 보류",
@@ -1135,7 +1192,11 @@
           "published": "2026-11-17"
         },
         {
-          "name": "Artificial Analysis · Astra·Sol 벤치마크 및 비용",
+          "name": "Artificial Analysis · GPT-6.2 Sol 모드별 원표",
+          "url": "https://artificialanalysis.ai/models/gpt-6-2-sol"
+        },
+        {
+          "name": "Artificial Analysis · GPT-6.2 Astra·Sol 비교 원표",
           "url": "https://artificialanalysis.ai/models/comparisons/gpt-6-2-astra-vs-gpt-6-2-sol"
         },
         {
@@ -1144,24 +1205,21 @@
           "published": "2026-10-27"
         },
         {
-          "name": "Artificial Analysis · GPT-6.2 Sol 모델별 원표",
-          "url": "https://artificialanalysis.ai/models/gpt-6-2-sol"
-        },
-        {
           "name": "Artificial Analysis · GPT-6.2 Astra 모델별 원표",
           "url": "https://artificialanalysis.ai/models/gpt-6-2-astra"
         }
       ],
       "coverageStatus": "current",
       "comparisonStatus": "not_available",
-      "checkedAt": "2026-12-08",
-      "observationLabel": "11월 17일 독립 벤치마크"
+      "checkedAt": "2026-12-14",
+      "observationLabel": "11월 17일 공개 평가",
+      "displayNote": "11월 17일 공개한 GPT-6.2 모델 평가. 11월 말 날짜를 붙인 전체 시장 집계와 분리"
     },
     {
       "id": "provided-m-7-27",
       "category": "ai",
       "title": "AI 비용 · Sol (max) 과제당 비용",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "1.01달러/과제",
       "basis": "GPT-6.2 Sol (Max) · AA 평가 과제당 모델 추론 비용 · Astra (Max) 4.00달러",
       "meaning": "지정 평가 과제당 산출 비용",
@@ -1182,7 +1240,11 @@
           "published": "2026-11-17"
         },
         {
-          "name": "Artificial Analysis · Astra·Sol 벤치마크 및 비용",
+          "name": "Artificial Analysis · GPT-6.2 Sol 모드별 원표",
+          "url": "https://artificialanalysis.ai/models/gpt-6-2-sol"
+        },
+        {
+          "name": "Artificial Analysis · GPT-6.2 Astra·Sol 비교 원표",
           "url": "https://artificialanalysis.ai/models/comparisons/gpt-6-2-astra-vs-gpt-6-2-sol"
         },
         {
@@ -1191,24 +1253,21 @@
           "published": "2026-10-27"
         },
         {
-          "name": "Artificial Analysis · GPT-6.2 Sol 모델별 원표",
-          "url": "https://artificialanalysis.ai/models/gpt-6-2-sol"
-        },
-        {
           "name": "Artificial Analysis · GPT-6.2 Astra 모델별 원표",
           "url": "https://artificialanalysis.ai/models/gpt-6-2-astra"
         }
       ],
       "coverageStatus": "current",
       "comparisonStatus": "not_available",
-      "checkedAt": "2026-12-08",
-      "observationLabel": "11월 17일 과제당 비용"
+      "checkedAt": "2026-12-14",
+      "observationLabel": "11월 17일 공개 평가",
+      "displayNote": "11월 17일 공개한 GPT-6.2 모델 평가. 11월 말 날짜를 붙인 전체 시장 집계와 분리. 벤치마크 과제 평균 비용이며 토큰 단가와 집계 방식이 다름"
     },
     {
       "id": "provided-m-8-28",
       "category": "battery",
       "title": "탄산리튬 가격",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "85,750위안/톤",
       "basis": "CCMN 장강종합 배터리급 99.5% 탄산리튬 현물 일별 평균",
       "meaning": "배터리급 탄산리튬의 중국 현물 가격",
@@ -1255,7 +1314,7 @@
       "id": "provided-m-8-29",
       "category": "battery",
       "title": "양극재 수출액",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "4.1억 달러",
       "basis": "11월 양극재 전체 · 하나증권 무역통계 집계",
       "meaning": "양극재 수출 금액. NCM+NCA만 합산한 수치와 범위 구분",
@@ -1346,7 +1405,7 @@
       "id": "provided-m-8-30",
       "category": "battery",
       "title": "이차전지 수출액",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "8.25억 달러",
       "period": "2026-11",
       "published": "2026-12-01",
@@ -1398,20 +1457,24 @@
       "id": "provided-m-8-31",
       "category": "energy",
       "title": "두바이유 가격",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "88.10달러/배럴",
       "period": "2026-11-30",
-      "published": "2026-12-05",
+      "published": "2026-12-14",
       "source": {
-        "name": "CommodityScope · Dubai Cash FOB 일별 시장표",
-        "url": "https://commodityscope.com/markets/dubai-cash?series=CS-CRUDE-CARBON-GRADE-DUBAI-KG-BBL"
+        "name": "한국석유공사 오피넷 · 국제유가 일별 원표",
+        "url": "https://www.opinet.co.kr/gloptotSelect.do"
       },
-      "deltaText": "동일 공개표 10월 30일 118.70달러 대비 −25.78%",
-      "basis": "대체 출처 · Dubai Cash FOB 일별 평가 중간값 · 11월 마지막 거래일",
-      "meaning": "중동산 원유 가격 기준",
+      "deltaText": "10월 30일 118.70달러/배럴 대비 −25.78%",
+      "basis": "한국석유공사 오피넷 · 싱가포르 두바이유 현물 일별 평가값",
+      "meaning": "싱가포르 시장 두바이유 현물의 마지막 거래일 평가 가격",
       "impact": "정유·석화·운송 원가에 영향",
       "frequency": "monthly",
       "sources": [
+        {
+          "name": "한국석유공사 오피넷 · 국제유가 일별 원표",
+          "url": "https://www.opinet.co.kr/gloptotSelect.do"
+        },
         {
           "name": "CommodityScope · Dubai Cash FOB 일별 시장표",
           "url": "https://commodityscope.com/markets/dubai-cash?series=CS-CRUDE-CARBON-GRADE-DUBAI-KG-BBL"
@@ -1426,23 +1489,23 @@
           "url": "https://keei.re.kr/"
         }
       ],
-      "coverageStatus": "alternate",
+      "coverageStatus": "current",
       "publicationDateStatus": "unknown",
       "comparisonStatus": "same_series",
-      "displayNote": "공개표의 두 날짜를 직접 대조. 10월 값은 기존 한국석유공사 재인용과 일치. 세계은행·산업통상부의 월평균 자료는 월말값과 별도. 최초 게재일 미표기, 12월 5일 확인",
+      "displayNote": "오피넷 국제유가 일간 원표 10월 30일·11월 30일 행 확인. CommodityScope 양월 말 값과 일치. 월평균은 별도. 최초 게시일 별도 표기 없음",
       "history": {
         "previousLabel": "10월 말",
         "previousValue": "118.70달러/배럴",
         "currentLabel": "11월 말",
-        "change": "−25.78%"
+        "change": "10월 말 대비 −25.78%"
       },
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-14"
     },
     {
       "id": "provided-m-8-32",
       "category": "energy",
       "title": "LNG 가격",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "16.66달러/MMBtu",
       "basis": "대체 지표 · 세계은행 일본 LNG 수입가격 월평균 · JKM 선물과 별도",
       "meaning": "일본 LNG 수입의 월간 조달가격",
@@ -1496,7 +1559,7 @@
       "id": "provided-m-8-33",
       "category": "energy",
       "title": "계통한계가격",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "134.16원/kWh",
       "period": "2026-11",
       "published": "2026-12-05",
@@ -1536,7 +1599,7 @@
       "id": "provided-m-8-34",
       "category": "energy",
       "title": "국내 배출권 가격",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "29,400원/tCO₂",
       "basis": "KRX 2026 이행연도 할당배출권 KAU26 · 11월 말 종가",
       "meaning": "시장에서 거래되는 26년 이행연도용 국내 배출권 종가",
@@ -1544,10 +1607,10 @@
       "deltaText": "10월 말 30,250원 대비 −2.81%",
       "frequency": "monthly",
       "period": "2026-11-30",
-      "published": "2026-12-01",
+      "published": "2026-11-30",
       "source": {
-        "name": "데일리e뉴스 · KAU26 4거래일 동일 종가 시황",
-        "url": "https://dailyenews.co.kr/news/articleView.html?idxno=54890"
+        "name": "한국거래소 배출권시장 일자별 시세",
+        "url": "https://ets.krx.co.kr/contents/ETS/03/03010000/ETS03010000.jsp"
       },
       "sources": [
         {
@@ -1570,20 +1633,20 @@
       "publicationDateStatus": "market_close",
       "coverageStatus": "current",
       "comparisonStatus": "same_series",
-      "displayNote": "12월 1일 시황이 직전 4거래일 동일 종가를 명시. 협회 11월 27일 재게시와 대조. KRX 주식 KIND 동명 시세와 구분",
+      "displayNote": "한국거래소 시세조회 → KAU26 → 10월 30일~11월 30일 → 일자별 종가 확인. 기존 12월 1일 시황은 대조 자료",
       "history": {
         "previousLabel": "10월 말",
         "previousValue": "30,250원/tCO₂",
         "currentLabel": "11월 말",
         "change": "−2.81%"
       },
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-14"
     },
     {
       "id": "provided-m-8-35",
       "category": "energy",
       "title": "EU 배출권 가격",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "84.06유로/tCO₂",
       "basis": "Investing.com EEX EUA 2026년 12월물 선물 · 11월 말 종가",
       "meaning": "EU 배출권 12월물의 거래가격",
@@ -1649,7 +1712,7 @@
       "id": "provided-m-8-36",
       "category": "energy",
       "title": "국내 RE100 기업 수",
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-14",
       "valueText": "1,747개사",
       "basis": "2026년 8월 말 민간 집계 참고값 · 원문 게시일 미표기",
       "meaning": "국내 K-RE100 참여기업 수의 민간 집계 참고값",
@@ -1679,9 +1742,9 @@
       ],
       "coverageStatus": "prior",
       "comparisonStatus": "not_available",
-      "checkedAt": "2026-12-07",
+      "checkedAt": "2026-12-14",
       "observationLabel": "8월 말 참고 · 민간 집계",
-      "displayNote": "12월 5일 OpenEnergy 재게시의 공단 API 원자료는 643건이며 1건 조회 오류를 명시. 11월 말 전체 고유기업의 범위·중복 제거와 양월 동일 기준을 확인할 수 없어 8월 말 민간 집계를 참고값으로 유지",
+      "displayNote": "8월 말 민간 집계 참고. 12월 5일 OpenEnergy가 공개 API 기준 643개 레코드와 1건 오류를 표시했으나, 11월 말 전체 등록 고유기업 누계와 범위가 달라 대체하지 않음",
       "checkedSources": [
         {
           "name": "한국에너지공단 K-RE100 등록정보 API",
@@ -4585,9 +4648,23 @@
       "title": "국내 신차 시장의 내수 판매·등록 구분",
       "points": [
         "11월 국산 완성차 5사 내수 판매 110,529대(전년비 −4.7%), 현대차 국내 56,813대",
-        "11월 수입 승용차 신규 등록 33,025대, 10월 등록 31,117대 대비 +6.1%. 차종과 거래 기준이 다른 두 수치의 합계는 제외"
+        "11월 수입 승용차 신규 등록 33,025대, 10월 등록 31,117대 대비 +6.1%. 차종과 거래 기준이 다른 두 수치의 합계는 제외",
+        "전체 신차등록은 국산·수입을 포함하는 별도 집계. 11월 등록과 판매 차이는 대표지표에서 확인"
       ],
       "sources": [
+        {
+          "name": "카이즈유데이터연구소 · 11월 신차등록 통계 공개 요약",
+          "url": "https://www.reportsite.co.kr/store/zzyrzyqvuwy"
+        },
+        {
+          "name": "에너지플랫폼뉴스 · 카이즈유 11월 집계 인용",
+          "url": "https://www.e-platform.net/news/articleView.html?idxno=107575",
+          "published": "2026-12-03"
+        },
+        {
+          "name": "카이즈유데이터연구소 · 10월 신차등록 통계",
+          "url": "https://www.happycampus.com/report-doc/39228228/"
+        },
         {
           "name": "현대자동차그룹 · 11월 실적",
           "url": "https://www.hyundaimotorgroup.com/ko/news/hyundai-motor-company-november-2026-sales",
@@ -4602,6 +4679,9 @@
           "name": "한국수입자동차협회 · 수입 승용차 신규 등록",
           "url": "https://www.kaida.co.kr/ko/kaida/bbsView.do?articleSeq=59759&boardSeq=15"
         }
+      ],
+      "metricIds": [
+        "provided-m-6-16"
       ]
     },
     {
@@ -4669,7 +4749,7 @@
       "news": 7,
       "policy": 1,
       "calendar": 3,
-      "notes": "산업통상부 자동차산업 동향과 KDI, 현대·기아 뉴스룸, 국산 판매 집계·KAIDA 등록표, CPCA 양월 잠정·10월 확정 원문 비교 · 12월 8일 CPCA 11월 확정 월보와 딜러 재고조사 추가"
+      "notes": "산업통상부 자동차산업 동향과 KDI, 현대·기아 뉴스룸, 국산 판매 집계·KAIDA 등록표, CPCA 양월 잠정·10월 확정 원문 비교 · 12월 8일 CPCA 11월 확정 월보와 딜러 재고조사 추가 · 카이즈유 전체 신차등록 공개 집계와 12월 3일 보도 대조"
     },
     "defense": {
       "news": 8,
@@ -4699,10 +4779,10 @@
       "news": 5,
       "policy": 3,
       "calendar": 2,
-      "notes": "세계은행 Pink Sheet, Dubai Cash·KPX 통합 SMP와 EUA CFI2Zc1, KRX KAU26 시황·배출권협회, 에너지공단 API와 재게시 범위, 기후대응위·외교부 원문 대조 · IEA 원문·정부 소개, 계절관리제 의결 원문 및 KDI 재배포 추가"
+      "notes": "세계은행 Pink Sheet, Dubai Cash·KPX 통합 SMP와 EUA CFI2Zc1, KRX KAU26 시황·배출권협회, 에너지공단 API와 재게시 범위, 기후대응위·외교부 원문 대조 · IEA 원문·정부 소개, 계절관리제 의결 원문 및 KDI 재배포 추가 · 한국석유공사 오피넷·KRX 일별 원표에서 양월 말 직접 대조"
     }
   },
-  "revisionNote": "CPCA 11월 확정 월보 반영과 비교 판본 정리. 11월 공고·기업 발표 보강. ESS 낙찰 의결·한은 국민소득·미 FOMC 일정 갱신. 36개 지표와 요약·심화 출처 대조",
+  "revisionNote": "11월 30일 관측 기간 재점검. 석유공사 오피넷 WTI 선물·두바이유 원표와 거래소 KAU26 일별 원표 반영. 11월 전체 신차등록 보조지표 추가 및 이전월 참고 지표의 공표 상태 명시. AI는 11월 공개 평가, 12월 모델 출시와 구분",
   "releaseReviews": [
     {
       "checkedAt": "2026-12-05",
@@ -9191,6 +9271,510 @@
           "result": "3분기 잠정 통계로 분류. 11월 월간 실적과 분리하여 발표 일정 갱신"
         }
       ]
+    },
+    {
+      "checkedAt": "2026-12-14",
+      "window": {
+        "from": "2026-11-01",
+        "to": "2026-11-30"
+      },
+      "scope": "대표지표 36개 실적·관측 기준월과 발표일 검토. 이전 기준월·대체·분기 지표 및 공식 시세 원표 집중 재조회",
+      "statistics": [
+        {
+          "id": "provided-m-4-1",
+          "source": {
+            "name": "산업통상부 · 11월 수출입 동향",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view",
+            "published": "2026-12-01"
+          },
+          "period": "2026-11",
+          "published": "2026-12-01",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "기존 값 유지",
+          "note": "지표의 기간·발표일·비교 기준을 확인하고 기존 회차의 원자료 근거 유지"
+        },
+        {
+          "id": "provided-m-4-2",
+          "source": {
+            "name": "KRX 정보데이터시스템",
+            "url": "https://data.krx.co.kr/contents/MDC/MAIN/main/index.cmd"
+          },
+          "period": "2026-11-30",
+          "published": "2026-11-30",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "기존 값 유지",
+          "note": "지표의 기간·발표일·비교 기준을 확인하고 기존 회차의 원자료 근거 유지"
+        },
+        {
+          "id": "provided-m-4-3",
+          "source": {
+            "name": "연합뉴스 · 서울 외환시장 11월 말 주간 마감",
+            "url": "https://www.yna.co.kr/view/AKR20261130136900002"
+          },
+          "period": "2026-11-30",
+          "published": "2026-11-30",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "기존 값 유지",
+          "note": "지표의 기간·발표일·비교 기준을 확인하고 기존 회차의 원자료 근거 유지"
+        },
+        {
+          "id": "provided-m-4-4",
+          "source": {
+            "name": "한국은행 · 11월 경제전망",
+            "url": "https://www.bok.or.kr/portal/bbs/B0000502/view.do?menuNo=200690&nttId=11067101",
+            "published": "2026-11-26"
+          },
+          "period": "2026/2027/2028 전망",
+          "published": "2026-11-26",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "기존 값 유지",
+          "note": "지표의 기간·발표일·비교 기준을 확인하고 기존 회차의 원자료 근거 유지"
+        },
+        {
+          "id": "provided-m-4-5",
+          "source": {
+            "name": "국가데이터처 · 10월 산업활동 공식 재배포",
+            "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156791335"
+          },
+          "period": "2026-10",
+          "published": "2026-11-30",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "공표 일정 재확인",
+          "note": "국가데이터처 11월분 12월 30일 공표 일정에 따라 10월 실적 유지"
+        },
+        {
+          "id": "provided-m-4-6",
+          "source": {
+            "name": "한국은행 · 11월 통화정책방향",
+            "url": "https://www.bok.or.kr/portal/bbs/P0000559/view.do?menuNo=200690&nttId=11067084&programType=newsData",
+            "published": "2026-11-26"
+          },
+          "period": "2026-11",
+          "published": "2026-11-26",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "기존 값 유지",
+          "note": "지표의 기간·발표일·비교 기준을 확인하고 기존 회차의 원자료 근거 유지"
+        },
+        {
+          "id": "provided-m-4-7",
+          "source": {
+            "name": "미 재무부 · 11월 일별 국채 수익률",
+            "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202611&type=daily_treasury_yield_curve"
+          },
+          "period": "2026-11-30",
+          "published": "2026-11-30",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "기간·계열 재검토",
+          "note": "미 재무부 일별 고정만기 수익률 기준. 장중 기사 금리와 구분"
+        },
+        {
+          "id": "provided-m-4-8",
+          "source": {
+            "name": "미 경제분석국 · 10월 PCE",
+            "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-October-2026"
+          },
+          "period": "2026-10",
+          "published": "2026-11-25",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "공표 일정·10월 값 대조",
+          "note": "미 BEA 10월 전년비 종합 3.8%, 근원 3.3%. 11월분 12월 23일 공표 예정"
+        },
+        {
+          "id": "provided-m-4-9",
+          "source": {
+            "name": "Nasdaq · FRED 공식 시계열",
+            "url": "https://fred.stlouisfed.org/graph/?g=21baZ"
+          },
+          "period": "2026-11-30",
+          "published": "2026-11-30",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "월말 관측값 대조",
+          "note": "FRED NASDAQCOM 11월 30일 24,479.21포인트 확인"
+        },
+        {
+          "id": "provided-m-4-10",
+          "source": {
+            "name": "한국석유공사 오피넷 · 국제유가 일별 원표",
+            "url": "https://www.opinet.co.kr/gloptotSelect.do"
+          },
+          "period": "2026-11-30",
+          "published": "2026-12-14",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "공식 원계열 복원",
+          "note": "오피넷 원유 일간 → 10월 30일과 11월 30일 WTI(NYMEX 선물) 104.12 → 82.40. EIA 현물은 별도 계열로 보존"
+        },
+        {
+          "id": "provided-m-5-11",
+          "source": {
+            "name": "연합뉴스 · KB 11월 전국주택가격동향 전재",
+            "url": "https://www.yna.co.kr/view/AKR20261129029700003",
+            "published": "2026-11-29"
+          },
+          "period": "2026-11",
+          "published": "2026-11-29",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "기존 값 유지",
+          "note": "지표의 기간·발표일·비교 기준을 확인하고 기존 회차의 원자료 근거 유지"
+        },
+        {
+          "id": "provided-m-5-12",
+          "source": {
+            "name": "국토교통부 10월 주택통계",
+            "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092655",
+            "published": "2026-11-30"
+          },
+          "period": "2026-10",
+          "published": "2026-11-30",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "발표 목록 재조회",
+          "note": "국토교통부·KDI에서 확인한 최신 월간 주택통계는 10월. 11월 가격조사와 구분"
+        },
+        {
+          "id": "provided-m-5-13",
+          "source": {
+            "name": "연합뉴스 · KB 11월 전국주택가격동향 전재",
+            "url": "https://www.yna.co.kr/view/AKR20261129029700003",
+            "published": "2026-11-29"
+          },
+          "period": "2026-11",
+          "published": "2026-11-29",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "기존 값 유지",
+          "note": "지표의 기간·발표일·비교 기준을 확인하고 기존 회차의 원자료 근거 유지"
+        },
+        {
+          "id": "provided-m-5-14",
+          "source": {
+            "name": "국토교통부 10월 주택통계",
+            "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092655",
+            "published": "2026-11-30"
+          },
+          "period": "2026-10",
+          "published": "2026-11-30",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "발표 목록 재조회",
+          "note": "국토교통부·KDI에서 확인한 전국 준공 후 미분양 최신 월간 통계는 10월 말"
+        },
+        {
+          "id": "provided-m-6-15",
+          "source": {
+            "name": "산업통상부 · 11월 수출입 동향",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view",
+            "published": "2026-12-01"
+          },
+          "period": "2026-11",
+          "published": "2026-12-01",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "기존 값 유지",
+          "note": "지표의 기간·발표일·비교 기준을 확인하고 기존 회차의 원자료 근거 유지"
+        },
+        {
+          "id": "provided-m-6-16",
+          "source": {
+            "name": "산업통상부 · 10월 자동차 산업 동향",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172411/view"
+          },
+          "period": "2026-10",
+          "published": "2026-11-16",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "11월 별도 계열 보완",
+          "note": "자동차산업 월보와 11월 카이즈유 등록 통계 대조. 10월 등록 135,293대 대비 +4.750%는 공표 +4.8%와 일치. 판매량과 등록대수는 직접 연결하지 않음"
+        },
+        {
+          "id": "provided-m-6-17",
+          "source": {
+            "name": "중국자동차유통협회 CPCA · 11월 확정 월보",
+            "url": "https://www.cada.cn/Trends/info_91_10605.html",
+            "published": "2026-12-08"
+          },
+          "period": "2026-11",
+          "published": "2026-12-08",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "기존 값 유지",
+          "note": "지표의 기간·발표일·비교 기준을 확인하고 기존 회차의 원자료 근거 유지"
+        },
+        {
+          "id": "provided-m-6-18",
+          "source": {
+            "name": "미국위성산업협회",
+            "url": "https://sia.org/affordability-productivity-drive-historic-satellite-industry-growth-satellite-industry-association-releases-29th-annual-state-of-the-satellite-industry-report/"
+          },
+          "period": "2025",
+          "published": "2026-05-13",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "기존 값 유지",
+          "note": "지표의 기간·발표일·비교 기준을 확인하고 기존 회차의 원자료 근거 유지"
+        },
+        {
+          "id": "provided-m-6-19",
+          "source": {
+            "name": "미국위성산업협회",
+            "url": "https://sia.org/affordability-productivity-drive-historic-satellite-industry-growth-satellite-industry-association-releases-29th-annual-state-of-the-satellite-industry-report/"
+          },
+          "period": "2025",
+          "published": "2026-05-13",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "기존 값 유지",
+          "note": "지표의 기간·발표일·비교 기준을 확인하고 기존 회차의 원자료 근거 유지"
+        },
+        {
+          "id": "provided-m-6-20",
+          "source": {
+            "name": "우주항공청 · 국회 확정 예산 설명",
+            "url": "https://www.korea.kr/news/policyFocusView.do?newsId=148977118&pWise=main&pWiseMain=F2&pkgId=49500845",
+            "published": "2026-12-03"
+          },
+          "period": "2027",
+          "published": "2026-12-03",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "기존 값 유지",
+          "note": "지표의 기간·발표일·비교 기준을 확인하고 기존 회차의 원자료 근거 유지"
+        },
+        {
+          "id": "provided-m-6-21",
+          "source": {
+            "name": "대한민국 정책주간지 K-공감",
+            "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148961207"
+          },
+          "period": "2026-03",
+          "published": "2026-03-24",
+          "comparisonStatus": "not_applicable",
+          "previouslyIncluded": true,
+          "result": "기존 값 유지",
+          "note": "지표의 기간·발표일·비교 기준을 확인하고 기존 회차의 원자료 근거 유지"
+        },
+        {
+          "id": "provided-m-6-22",
+          "source": {
+            "name": "헤럴드경제 · 3사 수주잔고 집계",
+            "url": "https://mbiz.heraldcorp.com/article/10925241"
+          },
+          "period": "2026-Q3",
+          "published": "2026-11-06",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "기존 값 유지",
+          "note": "지표의 기간·발표일·비교 기준을 확인하고 기존 회차의 원자료 근거 유지"
+        },
+        {
+          "id": "provided-m-6-23",
+          "source": {
+            "name": "한화에어로스페이스 3분기 실적 발표",
+            "url": "https://m.hanwhaaerospace.com/kor/media/newsroom/view.do?seq=664"
+          },
+          "period": "2026-Q3",
+          "published": "2026-11-06",
+          "comparisonStatus": "not_available",
+          "previouslyIncluded": true,
+          "result": "기존 값 유지",
+          "note": "지표의 기간·발표일·비교 기준을 확인하고 기존 회차의 원자료 근거 유지"
+        },
+        {
+          "id": "provided-m-7-24",
+          "source": {
+            "name": "VettaFi · 공식 차트",
+            "url": "https://www.vettafi.com/indexing/index/robo"
+          },
+          "period": "2026-11-30",
+          "published": "2026-11-30",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "이전 원자료 기록 유지",
+          "note": "12월 7일 기록의 VettaFi Net Total Return 10·11월 말 툴팁 값 유지"
+        },
+        {
+          "id": "provided-m-7-25",
+          "source": {
+            "name": "Indxx 공식 IAIQP PR 차트",
+            "url": "https://www.indxx.com/index/indxx-artificial-intelligence-big-data-index"
+          },
+          "period": "2026-11-30",
+          "published": "2026-11-30",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "이전 원자료 기록 유지",
+          "note": "12월 7일 기록의 Indxx PR(IAIQP) 10·11월 말 툴팁 값 유지"
+        },
+        {
+          "id": "provided-m-7-26",
+          "source": {
+            "name": "Artificial Analysis · GPT-6.2 출시 평가",
+            "url": "https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol",
+            "published": "2026-11-17"
+          },
+          "period": "2026-11-17",
+          "published": "2026-11-17",
+          "comparisonStatus": "not_available",
+          "previouslyIncluded": true,
+          "result": "평가 범위 명시",
+          "note": "11월 17일 공개 평가. GPT-6.3 Astra는 12월 11일 공개로 관측 범위 밖"
+        },
+        {
+          "id": "provided-m-7-27",
+          "source": {
+            "name": "Artificial Analysis · GPT-6.2 출시 평가",
+            "url": "https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol",
+            "published": "2026-11-17"
+          },
+          "period": "2026-11-17",
+          "published": "2026-11-17",
+          "comparisonStatus": "not_available",
+          "previouslyIncluded": true,
+          "result": "평가 비용 확인",
+          "note": "평가기관 GPT-6.2 Sol(Max) 원표에서 1.01달러/과제 확인"
+        },
+        {
+          "id": "provided-m-8-28",
+          "source": {
+            "name": "CCMN · 12월 1일 현물 시세의 전일 동일값",
+            "url": "https://pb.ccmn.cn/news/ZX018/202612/42e676c8982d45378bdb9514a12774c1.html"
+          },
+          "period": "2026-11-30",
+          "published": "2026-12-01",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "기존 값 유지",
+          "note": "지표의 기간·발표일·비교 기준을 확인하고 기존 회차의 원자료 근거 유지"
+        },
+        {
+          "id": "provided-m-8-29",
+          "source": {
+            "name": "하나증권 · 12월 7일 2차전지 Weekly, 19쪽",
+            "url": "https://file.hanaw.com/download/research/FileServer/WEB/industry/industry/2026/12/06/Battery_Weekly_2026.12.07%280%29.pdf#page=19",
+            "published": "2026-12-07"
+          },
+          "period": "2026-11",
+          "published": "2026-12-07",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "기존 값 유지",
+          "note": "지표의 기간·발표일·비교 기준을 확인하고 기존 회차의 원자료 근거 유지"
+        },
+        {
+          "id": "provided-m-8-30",
+          "source": {
+            "name": "산업통상부 · 수출입 품목별 첨부표",
+            "url": "https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/1c518cc2b46be58447d92230951193ec/778bdbf5db9ced7c8fd52756c00bf0cd#page=11",
+            "published": "2026-12-01"
+          },
+          "period": "2026-11",
+          "published": "2026-12-01",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "기존 값 유지",
+          "note": "지표의 기간·발표일·비교 기준을 확인하고 기존 회차의 원자료 근거 유지"
+        },
+        {
+          "id": "provided-m-8-31",
+          "source": {
+            "name": "한국석유공사 오피넷 · 국제유가 일별 원표",
+            "url": "https://www.opinet.co.kr/gloptotSelect.do"
+          },
+          "period": "2026-11-30",
+          "published": "2026-12-14",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "한국석유공사 원표 전환",
+          "note": "오피넷 원유 일간 → 10월 30일과 11월 30일 Dubai 현물 118.70 → 88.10. CommodityScope와 동일"
+        },
+        {
+          "id": "provided-m-8-32",
+          "source": {
+            "name": "세계은행 · 12월 Pink Sheet 첫 장",
+            "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf#page=1",
+            "published": "2026-12-02"
+          },
+          "period": "2026-11",
+          "published": "2026-12-02",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "계열 범위 재검토",
+          "note": "일본 LNG 수입가격 월평균은 북동아시아 JKM 현물 및 선물과 별도. JKM 원자료와 동일 계약월 비교가 가능한 경우에만 원계열로 교체"
+        },
+        {
+          "id": "provided-m-8-33",
+          "source": {
+            "name": "전력거래소 · 월별 통합 SMP",
+            "url": "https://www.kpx.or.kr/smpMonthly.es?device=mbl&mid=a30303000000"
+          },
+          "period": "2026-11",
+          "published": "2026-12-05",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "전력거래소 원표 대조",
+          "note": "월별 통합 SMP 10월 110.02원/kWh, 11월 134.16원/kWh"
+        },
+        {
+          "id": "provided-m-8-34",
+          "source": {
+            "name": "한국거래소 배출권시장 일자별 시세",
+            "url": "https://ets.krx.co.kr/contents/ETS/03/03010000/ETS03010000.jsp"
+          },
+          "period": "2026-11-30",
+          "published": "2026-11-30",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "거래소 원표로 대조",
+          "note": "KRX 배출권 시세조회 → KAU26 → 10월 30일~11월 30일 일자별 표. 30,250 → 29,400원"
+        },
+        {
+          "id": "provided-m-8-35",
+          "source": {
+            "name": "Investing.com AU · EUA 12월물 일별표",
+            "url": "https://au.investing.com/commodities/european-union-allowance-eua-year-futures-historical-data"
+          },
+          "period": "2026-11-30",
+          "published": "2026-11-30",
+          "comparisonStatus": "same_series",
+          "previouslyIncluded": true,
+          "result": "기존 값 유지",
+          "note": "지표의 기간·발표일·비교 기준을 확인하고 기존 회차의 원자료 근거 유지"
+        },
+        {
+          "id": "provided-m-8-36",
+          "source": {
+            "name": "ESTCOMPANY · 8월 말 K-RE100 시장 현황",
+            "url": "https://ls-est.com/re100presentation/"
+          },
+          "period": "2026-08-31",
+          "published": "2026-11-09",
+          "comparisonStatus": "not_available",
+          "previouslyIncluded": true,
+          "result": "공개 범위 차이 확인",
+          "note": "공단 공공데이터와 OpenEnergy 재배포 범위 대조. 등록 레코드 643건을 11월 말 전체 고유기업 합계로 간주할 수 없어 8월 민간 집계 유지"
+        }
+      ],
+      "excluded": [
+        {
+          "name": "GPT-6.3 Astra",
+          "reason": "12월 11일 출시·발표로 11월 평가 범위 밖",
+          "source": {
+            "name": "OpenAI · 모델 릴리스 기록",
+            "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+            "published": "2026-12-11"
+          }
+        }
+      ]
     }
   ],
   "overviewHighlights": [
@@ -9306,7 +9890,7 @@
     },
     "energy": {
       "judgment": "국내 도매전력 상승·원유 월말 하락",
-      "evidence": "11월 통합 SMP 134.16원/kWh · Dubai Cash 대체 88.10달러/배럴",
+      "evidence": "전력 도매가격 상승. 두바이유는 한국석유공사 월말 현물표 기준 하락",
       "watch": "전기·가스·배출권 계약별 시차와 스프레드 점검",
       "leadMetrics": [
         "provided-m-8-33",
@@ -9321,7 +9905,7 @@
   },
   "phase": "enriched",
   "firstPublishedAt": "2026-12-05",
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-14",
   "revisions": [
     {
       "date": "2026-12-05",
@@ -9352,16 +9936,21 @@
       "date": "2026-12-10",
       "phase": "enriched",
       "note": "CPCA 11월 확정 월보 반영과 비교 판본 정리. 11월 공고·기업 발표 보강. ESS 낙찰 의결·한은 국민소득·미 FOMC 일정 갱신. 36개 지표와 요약·심화 출처 대조"
+    },
+    {
+      "date": "2026-12-14",
+      "phase": "enriched",
+      "note": "11월 30일 관측 기간 재점검. 석유공사 오피넷 WTI 선물·두바이유 원표와 거래소 KAU26 일별 원표 반영. 11월 전체 신차등록 보조지표 추가 및 이전월 참고 지표의 공표 상태 명시. AI는 11월 공개 평가, 12월 모델 출시와 구분"
     }
   ],
   "eventWindow": {
     "from": "2026-11-01",
     "to": "2026-11-30",
-    "statisticsAsOf": "2026-12-10",
+    "statisticsAsOf": "2026-12-14",
     "timezone": "Asia/Seoul"
   },
   "dataNotes": [
-    "11월 발생 뉴스·정책과 12월 10일까지 공개된 실적·지표의 범위 구분",
+    "사건·실적 기준 11월 말까지. 11월 실적의 후속 공표 및 원자료 확인 기준 12월 14일",
     "양극재·중국 NEV·우주항공청 예산의 수정 근거와 재조회 경로는 개정 이력에 수록"
   ]
 }
