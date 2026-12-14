@@ -1172,24 +1172,43 @@
       "category": "ai",
       "title": "AI 성능 · AA Intelligence Index",
       "asOf": "2026-12-14",
-      "valueText": "57점 · Astra 62점",
-      "basis": "Artificial Analysis Intelligence Index · GPT-6.2 Sol(Max) 57점, Astra(Max) 62점",
-      "meaning": "정해진 과제 묶음에서의 성능",
-      "impact": "고난도 업무의 모델 선택에 활용. 자체 업무 정확도 별도 평가",
-      "deltaText": "10월 GPT-6.1 Sol v5 55점 참고 · 판본 변경으로 전월 증감 보류",
+      "valueText": "65점 · Claude Fable 5.2",
+      "basis": "동일 AA v5.0.2 · GPT-6.2 Astra 62점 · Gemini 4 Neon 62점 · Claude Opus 5.5 59점 · GPT-6.2 Sol 57점",
+      "meaning": "지식 작업·코딩·과학·일반 역량을 종합한 AA 평가 점수",
+      "impact": "업무별 성공률·응답시간·비용은 별도 실사용 테스트에서 비교",
+      "deltaText": "각 모델의 공개 최고 추론 설정 비교 · 평가 판본 및 모델 구성 차이로 10월 대비 산정 보류",
       "frequency": "snapshot",
-      "period": "2026-11-17",
-      "published": "2026-11-17",
+      "period": "2026-11",
+      "published": "2026-11-24",
       "source": {
-        "name": "Artificial Analysis · GPT-6.2 출시 평가",
-        "url": "https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol",
-        "published": "2026-11-17"
+        "name": "Artificial Analysis · 지능 평가 원표",
+        "url": "https://artificialanalysis.ai/leaderboards/models"
       },
       "sources": [
+        {
+          "name": "Artificial Analysis · 지능 평가 원표",
+          "url": "https://artificialanalysis.ai/leaderboards/models"
+        },
+        {
+          "name": "Artificial Analysis · Intelligence Index 평가 방법",
+          "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        },
+        {
+          "name": "LLMs Ranked · 11월 24일 AA v5.0.2 개정 대조",
+          "url": "https://llmsranked.com/news/artificial-analysis-index-v5-0-2/"
+        },
+        {
+          "name": "Artificial Analysis · Claude Fable 5.2 / Opus 5.5 비교",
+          "url": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-claude-fable-5-2"
+        },
         {
           "name": "Artificial Analysis · GPT-6.2 출시 평가",
           "url": "https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol",
           "published": "2026-11-17"
+        },
+        {
+          "name": "Artificial Analysis · Gemini 4 Neon 설정별 성능",
+          "url": "https://artificialanalysis.ai/models/gemini-4-neon/"
         },
         {
           "name": "Artificial Analysis · GPT-6.2 Sol 모드별 원표",
@@ -1212,8 +1231,62 @@
       "coverageStatus": "current",
       "comparisonStatus": "not_available",
       "checkedAt": "2026-12-14",
-      "observationLabel": "11월 17일 공개 평가",
-      "displayNote": "11월 17일 공개한 GPT-6.2 모델 평가. 11월 말 날짜를 붙인 전체 시장 집계와 분리"
+      "observationLabel": "11월 30일까지 공개된 평가 · AA v5.0.2",
+      "displayNote": "11월 24일 개정판 기준. Claude Fable·Opus는 Max(Default Fallback), GPT Astra·Sol은 Max, Gemini Neon은 Xhigh 설정. 정수 공개점수 사용. 12월 이후 출시 모델은 제외",
+      "benchmarkVersion": "5.0.2",
+      "benchmarkModels": [
+        {
+          "provider": "Anthropic",
+          "model": "Claude Fable 5.2",
+          "effort": "Max, Default Fallback",
+          "score": 65,
+          "source": {
+            "name": "Artificial Analysis · Claude Fable 5.2 / Opus 5.5 비교",
+            "url": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-claude-fable-5-2"
+          }
+        },
+        {
+          "provider": "OpenAI",
+          "model": "GPT-6.2 Astra",
+          "effort": "Max",
+          "score": 62,
+          "source": {
+            "name": "Artificial Analysis · GPT-6.2 Astra 출시 평가",
+            "url": "https://artificialanalysis.ai/articles/openai-has-the-2-model-in-the-intelligence-index-with-the-release-of-gpt-6-2-astra-and-gpt-6-2-sol",
+            "published": "2026-11-17"
+          }
+        },
+        {
+          "provider": "Google",
+          "model": "Gemini 4 Neon",
+          "effort": "Xhigh",
+          "score": 62,
+          "source": {
+            "name": "Artificial Analysis · Gemini 4 Neon 설정별 성능",
+            "url": "https://artificialanalysis.ai/models/gemini-4-neon/"
+          }
+        },
+        {
+          "provider": "Anthropic",
+          "model": "Claude Opus 5.5",
+          "effort": "Max, Default Fallback",
+          "score": 59,
+          "source": {
+            "name": "Artificial Analysis · Claude Fable 5.2 / Opus 5.5 비교",
+            "url": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-claude-fable-5-2"
+          }
+        },
+        {
+          "provider": "OpenAI",
+          "model": "GPT-6.2 Sol",
+          "effort": "Max",
+          "score": 57,
+          "source": {
+            "name": "Artificial Analysis · GPT-6.2 Sol 설정별 성능",
+            "url": "https://artificialanalysis.ai/models/gpt-6-2-sol"
+          }
+        }
+      ]
     },
     {
       "id": "provided-m-7-27",
@@ -4300,7 +4373,7 @@
       ],
       "message": "신규 모델 경쟁과 국내 데이터센터 착공 동시 진행 · 물류 자동화 출시와 휴머노이드 현장 훈련 확대",
       "issues": [
-        "OpenAI GPT-6.2 Astra·Sol 출시",
+        "Claude·GPT·Gemini 주요 모델의 동일 판본 성능 비교",
         "Volvo Cars, 겐트 공장서 AEON 훈련"
       ],
       "opportunity": "AI 워크로드별 모델 조합 및 전력·냉각 장비 · 제조 훈련 데이터·현장 통합 서비스",
@@ -4761,7 +4834,7 @@
       "news": 6,
       "policy": 3,
       "calendar": 3,
-      "notes": "Artificial Analysis 출시 평가·모델별 비용표, Indxx IAIQP 차트, Google·OpenAI·Anthropic 뉴스룸, 행안부·개인정보위·과기정통부 발표 대조"
+      "notes": "Artificial Analysis 출시 평가·모델별 비용표, Indxx IAIQP 차트, Google·OpenAI·Anthropic 뉴스룸, 행안부·개인정보위·과기정통부 발표 대조 · AA v5.0.2의 Claude Fable·Opus, GPT Astra·Sol, Gemini Neon 원표 대조"
     },
     "robotics": {
       "news": 7,
@@ -4782,7 +4855,7 @@
       "notes": "세계은행 Pink Sheet, Dubai Cash·KPX 통합 SMP와 EUA CFI2Zc1, KRX KAU26 시황·배출권협회, 에너지공단 API와 재게시 범위, 기후대응위·외교부 원문 대조 · IEA 원문·정부 소개, 계절관리제 의결 원문 및 KDI 재배포 추가 · 한국석유공사 오피넷·KRX 일별 원표에서 양월 말 직접 대조"
     }
   },
-  "revisionNote": "11월 30일 관측 기간 재점검. 석유공사 오피넷 WTI 선물·두바이유 원표와 거래소 KAU26 일별 원표 반영. 11월 전체 신차등록 보조지표 추가 및 이전월 참고 지표의 공표 상태 명시. AI는 11월 공개 평가, 12월 모델 출시와 구분",
+  "revisionNote": "11월 AI 성능 대표지표를 AA Intelligence Index v5.0.2로 대조. Claude Opus·Fable, Gemini Neon, GPT Astra·Sol 5개 모델과 평가 설정 반영",
   "releaseReviews": [
     {
       "checkedAt": "2026-12-05",
@@ -9775,6 +9848,47 @@
           }
         }
       ]
+    },
+    {
+      "checkedAt": "2026-12-14",
+      "window": {
+        "from": "2026-11-01",
+        "to": "2026-11-30"
+      },
+      "scope": "11월 30일까지 공개된 주요 AI 모델의 성능 점수와 11월 24일 평가판 변경 대조",
+      "statistics": [
+        {
+          "id": "provided-m-7-26",
+          "period": "2026-11",
+          "published": "2026-11-24",
+          "source": {
+            "name": "Artificial Analysis · 지능 평가 원표",
+            "url": "https://artificialanalysis.ai/leaderboards/models"
+          },
+          "previouslyIncluded": true,
+          "result": "동일 판본 비교를 3개 개발사 5개 모델로 확대",
+          "comparisonStatus": "not_available",
+          "note": "11월 공개판 v5.0.2 기준. 11월 초기 Neon 61점과 개정 뒤 62점 구분. 공식 공개 정수 점수와 모델별 최고 설정 반영",
+          "addedSources": [
+            {
+              "name": "Artificial Analysis · Intelligence Index 평가 방법",
+              "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+            },
+            {
+              "name": "LLMs Ranked · 11월 24일 AA v5.0.2 개정 대조",
+              "url": "https://llmsranked.com/news/artificial-analysis-index-v5-0-2/"
+            },
+            {
+              "name": "Artificial Analysis · Claude Fable 5.2 / Opus 5.5 비교",
+              "url": "https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-claude-fable-5-2"
+            },
+            {
+              "name": "Artificial Analysis · Gemini 4 Neon 설정별 성능",
+              "url": "https://artificialanalysis.ai/models/gemini-4-neon/"
+            }
+          ]
+        }
+      ]
     }
   ],
   "overviewHighlights": [
@@ -9853,7 +9967,7 @@
     },
     "ai": {
       "judgment": "신규 모델 경쟁과 국내 데이터센터 착공 동시 진행",
-      "evidence": "GPT-6.2 Sol 57점·Astra 62점 · 동해 1단계 1.2GW",
+      "evidence": "Claude Fable·Opus, Gemini Neon, GPT Astra·Sol 동일 평가판 비교 · 동해 데이터센터 1단계 착공",
       "watch": "업무별 동일 테스트에서 성공률·비용 검증, 인프라 실제 발주 확인",
       "leadMetrics": [
         "provided-m-7-26",
@@ -9941,6 +10055,11 @@
       "date": "2026-12-14",
       "phase": "enriched",
       "note": "11월 30일 관측 기간 재점검. 석유공사 오피넷 WTI 선물·두바이유 원표와 거래소 KAU26 일별 원표 반영. 11월 전체 신차등록 보조지표 추가 및 이전월 참고 지표의 공표 상태 명시. AI는 11월 공개 평가, 12월 모델 출시와 구분"
+    },
+    {
+      "date": "2026-12-14",
+      "phase": "enriched",
+      "note": "11월 AI 성능 대표지표를 AA Intelligence Index v5.0.2로 대조. Claude Opus·Fable, Gemini Neon, GPT Astra·Sol 5개 모델과 평가 설정 반영"
     }
   ],
   "eventWindow": {
