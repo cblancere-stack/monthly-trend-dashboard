@@ -12,30 +12,22 @@ const editions = [
   ["2026-10", "../../../data/summaries/2026-10.json"],
 ];
 const featureMetrics = ["provided-m-4-2","provided-m-6-15","provided-m-6-17","provided-m-8-33"];
-const localMetrics = {
-  US:["provided-m-4-6","provided-m-4-7","nov-n-sdi"],
-  CN:["provided-m-6-17","provided-m-8-28","nov-10-china-inventory"],
-  KR:["provided-m-4-6","provided-m-6-15","provided-m-5-13"],
-};
 
 function regionData(locations, report) {
-  const records = [...report.news,...report.policies];
+  const records = new Map([
+    ...report.news.map(item=>[item.id,{...item,type:"news"}]),
+    ...report.policies.map(item=>[item.id,{...item,type:"policy"}]),
+  ]);
   const regions = {};
   for (const [key,region] of Object.entries(locations)) {
     const events = region.events.flatMap(location=>{
-      const record = records.find(item=>item.id===location.id);
-      return record ? [{...record,...location,date:record.eventDate,fact:record.content??record.facts?.join(" ")}] : [];
+      const record = records.get(location.id);
+      return record ? [{...record,...location,date:record.eventDate??record.published??"",fact:record.content??record.facts?.join(" ")}] : [];
     }).sort((a,b)=>b.date.localeCompare(a.date));
-    const cards = localMetrics[key].flatMap(id=>{
-      const metric = report.metrics.find(item=>item.id===id);
-      if (metric) return [{metric}];
-      const event = events.find(item=>item.id===id);
-      if (!event) return [];
-      const value = event.headline.match(/\d+(?:\.\d+)?\s*GWh/i)?.[0]
-        ?? event.fact?.match(/\d+(?:\.\d+)?%/)?.[0];
-      return value ? [{event,value}] : [];
-    });
-    regions[key] = {...region,events,cards};
+    regions[key] = {
+      ...region,events,eventIds:new Set(events.map(event=>event.id)),
+      metricIds:new Set(region.metricIds),supplementIds:new Set(region.supplementIds),calendarEvents:new Set(region.calendarEvents),
+    };
   }
   return regions;
 }
@@ -44,7 +36,7 @@ async function initialize() {
   const [report,geometry,locations] = await Promise.all([
     readJson("../../../data/summaries/2026-11.json"),
     readJson("geography.json?v=1"),
-    readJson("locations.json?v=1"),
+    readJson("locations.json?v=2"),
   ]);
   if (report.month!=="2026-11" || !Array.isArray(report.metrics)) throw new Error("11월호 데이터 형식");
   const archives = Promise.allSettled(editions.map(async ([month,path])=>{
@@ -65,11 +57,12 @@ function start(report, data, archives) {
   const canvas = $('map');
   const ctx = canvas.getContext('2d');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const keys = ['US', 'CN', 'KR'];
+  const keys = Object.keys(data.regions);
+  const quickRegions = ["KR","US","CN","EU"];
   const views = {map:'지역 지도', metrics:'지표·비교', issues:'뉴스·정책', outlook:'시사점·일정', sources:'출처'};
   const sectors = {macro:'경제·사회·규제·정치',realestate:'부동산',mobility:'자동차',defense:'항공우주·방산',ai:'AI',robotics:'휴머노이드·로봇',battery:'2차전지',energy:'에너지·ESG'};
-  const countryCodes = {US:'USA', CN:'CHN', KR:'KOR'};
-  const globeCenters = {US:[-99,38.7], CN:[104.5,35.1], KR:[127.7,36.2]};
+  const kindNames = {all:"모두",news:"뉴스·현안",policy:"정책·제도"};
+  const highlightedCountries = new Set(quickRegions.flatMap(id=>data.regions[id].countries));
   let width, height, density;
   let region = null;
   let mapRegion = null;
@@ -85,6 +78,9 @@ function start(report, data, archives) {
   let drag = null;
   let needsPaint = true;
   let view = 'map';
+  let sector = "";
+  let reportRegion = "";
+  let issueKind = "all";
   let last = performance.now();
   const radians = Math.PI / 180;
   const world = data.world;
@@ -105,7 +101,7 @@ function start(report, data, archives) {
     return e;
   }
   function sourceLink(source) {
-    const link = element('a', 'source', source.name + ' 원문');
+    const link = element('a', 'source', source.name ? source.name + ' 원문' : "원문");
     link.href = source.url;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
@@ -115,16 +111,18 @@ function start(report, data, archives) {
     const prior = region;
     const samePlace = prior === key;
     region = key;
+    reportRegion = key ?? "";
     view = 'map';
     currentEvent = id;
     selectedMetric = null;
-    if (region) {
+    const country = data.regions[key];
+    const event = country?.events.find(item => item.id === id);
+    if (event && sector && event.category!==sector) sector=event.category;
+    if (country?.bounds) {
       mapRegion = region;
-      const country = data.regions[region];
-      const event = country.events.find(item => item.id === id);
-      const target = event?.point ?? globeCenters[region];
+      const target = event?.point ?? country.bounds;
       const scale = event?.point ? (region === 'KR' ? 2 : 2.15) : 1;
-      beginFlight(target[0], target[1], scale, 1, samePlace ? 450 : duration);
+      if (!samePlace || event?.point || !event) beginFlight(target[0], target[1], scale, 1, samePlace ? 450 : duration);
     } else {
       beginFlight(-158, 29, 1, 0, duration);
     }
@@ -137,19 +135,45 @@ function start(report, data, archives) {
   function updateScreen() {
     for (const [key,b] of buttonByRegion) b.setAttribute('aria-pressed', String(key === region));
     const motion = $('motion');
-    motion.hidden = region !== null;
+    motion.hidden = Boolean(data.regions[region]?.bounds);
     motion.textContent = auto ? '회전 일시정지' : '회전 시작';
-    $('map-label').textContent = region ? data.regions[region].name + ' 지역 지도' : '세계 지도';
-    $('map-help').textContent = region ? '도시 핀을 선택하면 해당 이슈로 확대' : '지구본을 드래그하거나 국가를 선택하세요';
-    drawKpis();
-    drawPanel();
-    drawGuide();
+    const selectedRegion = data.regions[region];
+    $('map-label').textContent = selectedRegion?.bounds ? selectedRegion.name + ' 지역 지도' : '세계 지도';
+    $('map-help').textContent = selectedRegion?.events.some(event=>event.point)
+      ? '도시 핀을 선택해 발표 위치 확인'
+      : '지역별 주요 뉴스·정책은 오른쪽에서 확인';
     updateView();
+  }
+  function bySector(records,id) {
+    return records.filter(row=>row.category===id || row.categories?.includes(id));
+  }
+  function visibleSectors() {
+    return sector ? [[sector,sectors[sector]]] : Object.entries(sectors);
+  }
+  function changeSector(id) {
+    sector = id;
+    selectedMetric = null;
+    currentEvent = null;
+    needsPaint = true;
+    updateView();
+  }
+  function scopeFor(id) {
+    const location = data.regions[id];
+    if (!location) return {metrics:report.metrics,news:report.news,policies:report.policies,analysis:report.supplements,schedule:report.calendar};
+    return {
+      metrics:report.metrics.filter(item=>location.metricIds.has(item.id)),
+      news:report.news.filter(item=>location.eventIds.has(item.id)),
+      policies:report.policies.filter(item=>location.eventIds.has(item.id)),
+      analysis:report.supplements.filter(item=>location.supplementIds.has(item.id)),
+      schedule:report.calendar.filter(item=>location.calendarEvents.has(item.event)),
+    };
   }
   function drawGuide() {
     const query = $('place-search').value.toLocaleLowerCase().trim();
     const matches = text => text.toLocaleLowerCase().includes(query);
     const container = $('guide-list');
+    const offset = container.scrollTop;
+    const shownRegion = view==="map" ? region : reportRegion;
     container.replaceChildren();
     for (const key of keys) {
       const country = data.regions[key];
@@ -157,8 +181,16 @@ function start(report, data, archives) {
       const cities = country.events.filter(issue=>issue.point && (countryMatches || matches(issue.city+' '+issue.headline)));
       if (!countryMatches && !cities.length) continue;
       const group = element('div','guide-group');
-      const countryButton = button('',country.name,()=>select(key));
-      countryButton.setAttribute('aria-pressed',String(region===key && !currentEvent));
+      const countryButton = button('',country.name,()=>{
+        if (view==="map") {
+          select(key);
+        } else {
+          reportRegion=key;
+          selectedMetric=null;
+          updateView();
+        }
+      });
+      countryButton.setAttribute('aria-pressed',String(shownRegion===key));
       group.append(countryButton);
       for (const issue of cities) {
         const city = button('city',issue.city,()=>select(key,issue.id));
@@ -169,6 +201,7 @@ function start(report, data, archives) {
       container.append(group);
     }
     if (!container.childElementCount) container.append(element('p','','검색 결과가 없습니다.'));
+    container.scrollTop = offset;
   }
   function recordSources(record) {
     return [record.source,...(record.sources??[])].filter(s=>s?.url && /^https?:\/\//i.test(s.url));
@@ -262,15 +295,16 @@ function start(report, data, archives) {
   function showMetric(metric) {
     view = 'metrics';
     selectedMetric = metric.id;
-    $('view-sector').value = metric.category;
+    sector = metric.category;
+    if (reportRegion && !data.regions[reportRegion].metricIds.has(metric.id)) reportRegion="";
     updateView();
     $('view-body').querySelector("details[open] summary")?.focus();
   }
   function showSector(sector) {
     view = "metrics";
+    reportRegion = "";
     selectedMetric = null;
-    $('view-sector').value = sector;
-    updateView();
+    changeSector(sector);
     $('view-heading').focus();
   }
   function addGroup(container, title, rows) {
@@ -278,6 +312,17 @@ function start(report, data, archives) {
     const group = element('section','view-group');
     group.append(element('h3','',title),...rows);
     container.append(group);
+  }
+  function addSectorBreakdown(container, name, groups) {
+    const block = element("section","sector-breakdown");
+    block.append(element("h3","sector-title",name));
+    for (const [label,type,rows] of groups) {
+      if (!rows.length) continue;
+      const sub = element("section","sector-subsection");
+      sub.append(element("h4","section-type "+type,label),...rows);
+      block.append(sub);
+    }
+    if (block.childElementCount>1) container.append(block);
   }
   function modelTable(detail, models) {
     const table = element('table','models');
@@ -298,24 +343,21 @@ function start(report, data, archives) {
   }
   function renderReport() {
     const content = $('view-body');
-    const sector = $('view-sector').value;
-    const inSector = row => !sector || row.category===sector || row.categories?.includes(sector);
-    const metrics = report.metrics.filter(inSector);
-    const news = report.news.filter(inSector);
-    const policies = report.policies.filter(inSector);
-    const analysis = report.supplements.filter(inSector);
-    const schedule = report.calendar.filter(inSector);
+    const {metrics,news,policies,analysis,schedule} = scopeFor(reportRegion);
+    const active = visibleSectors();
+    const place = data.regions[reportRegion]?.name ?? "전체 지역";
+    $('view-scope').textContent = [place,sector?sectors[sector]:"전체 산업분야","2026년 11월호"].join(" · ");
     content.replaceChildren();
     if (view==='metrics') {
-      const brief = report.sectorBriefs?.[sector];
+      const brief = !reportRegion && report.sectorBriefs?.[sector];
       if (brief) {
         const lead = element("div","sector-judgment");
         lead.append(element("h3","",brief.judgment));
         appendPairs(lead,[["근거",brief.evidence],["추적",brief.watch]]);
         content.append(lead);
       }
-      for (const [id,name] of Object.entries(sectors)) {
-        const group = metrics.filter(x=>x.category===id);
+      for (const [id,name] of active) {
+        const group = bySector(metrics,id);
         const leadOrder = report.sectorBriefs?.[id]?.leadMetrics ?? [];
         const prioritized = [...leadOrder.flatMap(key=>group.filter(item=>item.id===key)),...group.filter(item=>!leadOrder.includes(item.id))];
         const rows = prioritized.map(m=>{
@@ -330,14 +372,21 @@ function start(report, data, archives) {
       }
     }
     if (view==='issues') {
-      const row = item=>createRow(item.headline,[['small',[item.eventDate?.slice(5).replace('-','.'),sectors[item.category],item.stage].filter(Boolean).join(' · ')]],item,[
-        ['내용',item.content??item.facts?.join(' ')],['해석',item.analysis],['추적',item.track],['발표일',item.published]
-      ]);
-      addGroup(content,'주요 뉴스·현안',news.map(row));
-      addGroup(content,'정부 정책',policies.map(row));
+      function row(item) {
+        const locations = keys.filter(key=>data.regions[key].eventIds.has(item.id)).map(key=>data.regions[key].name);
+        return createRow(item.headline,[['small',[item.eventDate?.slice(5).replace('-','.'),item.stage].filter(Boolean).join(' · ')]],item,[
+          ['관련 지역',locations.join(' · ')],['내용',item.content??item.facts?.join(' ')],['해석',item.analysis],['추적',item.track],['발표일',item.published]
+        ]);
+      }
+      for (const [id,name] of active) {
+        addSectorBreakdown(content,name,[
+          ["뉴스·현안","news",issueKind==="policy"?[]:bySector(news,id).map(row)],
+          ["정책·제도","policy",issueKind==="news"?[]:bySector(policies,id).map(row)],
+        ]);
+      }
     }
     if (view==='outlook') {
-      const analyses = analysis.map(item=>createRow(
+      const analysisRow = item=>createRow(
         item.title,[['small',item.categories?.map(x=>sectors[x]).filter(Boolean).join(' · ')]],item,[],
         detail=>{
           for (const point of item.points??[]) detail.append(element('p','',point));
@@ -349,16 +398,24 @@ function start(report, data, archives) {
             detail.append(b);
           }
         }
-      ));
-      addGroup(content,'심화 분석·사업기회',analyses);
-      addGroup(content,'다음 달 주요 일정',schedule.map(item=>createRow(item.event,[['small',[item.date,item.stage].filter(Boolean).join(' · ')]],item,
-        [['분야',item.sector],['확인 사항',item.watch],['확인일',item.checkedAt]])));
+      );
+      const scheduleRow = item=>createRow(item.event,[['small',[item.date,item.stage].filter(Boolean).join(' · ')]],item,
+        [['확인 사항',item.watch],['확인일',item.checkedAt]]);
+      for (const [id,name] of active) {
+        addSectorBreakdown(content,name,[
+          ["심화 분석·사업기회","analysis",bySector(analysis,id).map(analysisRow)],
+          ["다음 달 주요 일정","calendar",bySector(schedule,id).map(scheduleRow)],
+        ]);
+      }
     }
     if (view==='sources') {
-      content.append(element('p','source-intro','11월호 지표·이슈·정책·일정 원문입니다. 섹터를 선택하면 해당 분야만 볼 수 있습니다.'));
-      appendSources(content,[...metrics,...news,...policies,...analysis,...schedule]);
+      for (const [id,name] of active) {
+        const group = element("div","sector-sources");
+        appendSources(group,bySector([...metrics,...news,...policies,...analysis,...schedule],id));
+        if (group.childElementCount) addGroup(content,name,[group]);
+      }
     }
-    if (!content.childElementCount) content.append(element('p','source-intro','이 섹터에 해당하는 항목이 없습니다.'));
+    if (!content.childElementCount) content.append(element('p','source-intro','선택한 지역과 산업분야에 해당하는 항목이 없습니다.'));
   }
   function updateView() {
     const isMap = view==='map';
@@ -367,31 +424,41 @@ function start(report, data, archives) {
     $('sector-overview').hidden = !isMap || !$('sector-cards').childElementCount;
     $('report-view').hidden = isMap;
     for (const b of $('top-menu').children) b.setAttribute('aria-pressed',String(b.dataset.view===view));
+    for (const b of $('sector-nav').children) b.setAttribute('aria-pressed',String(b.dataset.sector===sector));
+    $('issue-filters').hidden = view!=="issues";
+    for (const b of $('issue-filters').children) b.setAttribute('aria-pressed',String(b.dataset.kind===issueKind));
+    drawKpis();
+    drawGuide();
+    if (isMap) drawPanel();
     if (!isMap) {
       $('view-heading').textContent = views[view];
+      $('view-region').value = reportRegion;
       renderReport();
     }
   }
   function drawKpis() {
-    const regionKey = region;
-    const items = regionKey ? data.regions[regionKey].cards : featureMetrics.flatMap(id=>{
-      const metric = report.metrics.find(item=>item.id===id);
-      return metric ? [{metric}] : [];
-    });
-    const buttons = items.map(({metric,event,value}) => {
-      const countryRate = metric?.id==="provided-m-4-6" && regionKey;
+    const regionKey = view==="map" ? region : reportRegion;
+    const location = data.regions[regionKey];
+    const available = scopeFor(regionKey).metrics;
+    const ids = sector ? (report.sectorBriefs?.[sector]?.leadMetrics??[]) : (location?.featureIds??featureMetrics);
+    const scoped = sector ? bySector(available,sector) : available;
+    const items = ids.flatMap(id=>scoped.filter(item=>item.id===id));
+    if (sector || location) items.push(...scoped.filter(item=>!ids.includes(item.id)));
+    const buttons = items.slice(0,4).map(metric => {
+      const countryRate = metric.id==="provided-m-4-6" && regionKey;
       const usRate = countryRate && regionKey==="US" ? metric.valueText.match(/미국\s+([^·]+)/)?.[1]?.trim() : null;
       const krRate = countryRate && regionKey==="KR" ? metric.valueText.match(/한국\s+([^·]+)/)?.[1]?.trim() : null;
-      const name = usRate ? "미 연준 정책금리" : krRate ? "한국은행 기준금리" : metric?.title ?? event.headline;
-      const current = usRate ?? krRate ?? metric?.valueText ?? value;
-      const context = countryRate ? "11월 말 정책금리" : metric ? [metric.period,metric.deltaText].filter(Boolean).join(" · ") : `${event.date} · ${event.stage}`;
-      const el = button("kpi","",()=>metric ? showMetric(metric) : select(regionKey,event.id));
-      el.setAttribute("aria-label", `${name} ${current} · ${metric ? "월별 변화 보기" : "이슈 상세 보기"}`);
+      const name = usRate ? "미 연준 정책금리" : krRate ? "한국은행 기준금리" : metric.title;
+      const current = usRate ?? krRate ?? metric.valueText;
+      const context = countryRate ? "11월 말 정책금리" : [metric.period,metric.deltaText].filter(Boolean).join(" · ");
+      const el = button("kpi","",()=>showMetric(metric));
+      el.setAttribute("aria-label", `${name} ${current} · 월별 변화 보기`);
       el.append(element("span","kpi-label",name),element("strong","kpi-value",current),element("small","",context));
       return el;
     });
     const kpis = $('kpis');
-    kpis.dataset.local = String(region !== null);
+    kpis.dataset.columns = String(buttons.length);
+    kpis.hidden = !buttons.length;
     kpis.replaceChildren(...buttons);
   }
   function drawPanel() {
@@ -399,16 +466,20 @@ function start(report, data, archives) {
     const title = $('panel-title');
     const summary = $('panel-summary');
     const kicker = $('panel-kicker');
-    const list = element('div','panel-list');
     content.replaceChildren();
     if (!region) {
       kicker.textContent = '지역 탐색';
       title.textContent = '11월 주요 시장';
-      summary.textContent = '국가를 고르면 지도·핵심 지표·지역 이슈가 함께 전환됩니다.';
-      const descriptions = {US:'LA 오토쇼 · ESS 공급계약', CN:'신에너지차 소매 · 광저우 모터쇼', KR:'기준금리 · 동해 데이터센터'};
-      for (const key of keys) {
+      summary.textContent = sector ? sectors[sector]+' 관련 지역 이슈와 정책' : '지역을 선택하면 산업분야별 뉴스·정책이 열립니다.';
+      const pertinent = sector ? keys.filter(key=>{
+        const match=scopeFor(key);
+        return bySector([...match.news,...match.policies,...match.metrics],sector).length;
+      }) : quickRegions;
+      const list = element('div','panel-list');
+      for (const key of pertinent) {
         const b = button('region-card','',()=>select(key));
-        b.append(element('b','',data.regions[key].name), element('small','',descriptions[key]));
+        const place = data.regions[key];
+        b.append(element('b','',place.name),element('small','',place.lead));
         list.append(b);
       }
       content.append(list);
@@ -417,63 +488,110 @@ function start(report, data, archives) {
     const country = data.regions[region];
     kicker.textContent = country.lead;
     title.textContent = country.name + ' 산업 동향';
-    summary.textContent = '2026년 11월 · 도시 핀과 이슈가 연결됩니다.';
-    content.append(element('h3','','주요 이슈'));
-    for (const e of country.events) {
-      const b = button('event','',()=>select(region,e.id));
-      b.setAttribute('aria-pressed', String(currentEvent === e.id));
-      b.append(element('small','',[e.date.slice(5).replace('-','.'),sectors[e.category],e.stage].filter(Boolean).join(' · ')),element('b','',e.headline));
-      list.append(b);
+    summary.textContent = sector ? sectors[sector] : '2026년 11월 · 산업별 뉴스와 정책';
+    const countryKey = region;
+    for (const [id,name] of visibleSectors()) {
+      const events = bySector(country.events,id);
+      if (!events.length) continue;
+      const group = element("details","map-sector");
+      const hasSelection = events.some(event=>event.id===currentEvent);
+      group.open = Boolean(sector) || hasSelection;
+      const heading = element("summary");
+      const kinds = [...new Set(events.map(event=>event.type))].sort();
+      heading.append(element("strong","",name),element("small","",kinds.map(kind=>kindNames[kind]).join(" / ")));
+      group.append(heading);
+      for (const type of ["news","policy"]) {
+        const rows = events.filter(e=>e.type===type);
+        if (!rows.length) continue;
+        const list = element("div","panel-list");
+        list.append(element("h4","section-type "+type,kindNames[type]));
+        for (const event of rows) {
+          const b = button("event","",()=>select(countryKey,event.id));
+          b.setAttribute("aria-pressed",String(currentEvent===event.id));
+          b.append(element("small","",[event.date.slice(5).replace("-","."),event.stage].filter(Boolean).join(" · ")),element("b","",event.headline));
+          list.append(b);
+          if (currentEvent===event.id) list.append(eventDetail(event));
+        }
+        group.append(list);
+      }
+      content.append(group);
     }
-    content.append(list);
-    const selected = country.events.find(e=>e.id===currentEvent);
-    if (!selected) return;
-    const details = element('div','issue-detail');
-    if (selected.city) details.append(element('div','eyebrow',selected.city));
-    details.append(element('h3','',selected.headline));
-    for (const [label,value] of [['내용',selected.fact],['파급',selected.analysis],['추적',selected.track]]) {
-      if (!value) continue;
-      const line = element('p');
-      line.append(element('strong','',label+' '),document.createTextNode(value));
-      details.append(line);
-    }
-    details.append(sourceLink(selected.source));
-    content.append(details);
+    if (!content.childElementCount) content.append(element("p","source-intro","이 범위의 11월 뉴스·정책 수록 없음"));
+    const open = button("panel-jump","이 지역의 뉴스·정책 전체 보기",()=>{
+      view = "issues";
+      reportRegion = countryKey;
+      issueKind = "all";
+      updateView();
+      $('view-heading').focus();
+    });
+    content.append(open);
+  }
+  function eventDetail(event) {
+    const detail = element("div","issue-detail");
+    if (event.city) detail.append(element("p","eyebrow",event.city));
+    appendPairs(detail,[["내용",event.fact],["파급",event.analysis],["추적",event.track]]);
+    appendSources(detail,[event]);
+    return detail;
   }
   $('load-status').hidden = true;
   $('asof').textContent = (report.asOf??report.cutoff).replaceAll('-','.');
   $('month-judgment').textContent = report.headline;
   $('monthly-headline').hidden = !report.headline;
   $('view-heading').tabIndex = -1;
-  for (const group of report.sectorSummaries??[]) {
+  for (const [id,name] of Object.entries(sectors)) {
+    const brief = report.sectorBriefs?.[id];
+    if (!brief) continue;
     const card = element("article","sector-card");
-    card.append(element("h3","",group.title),element("p","",group.message));
-    for (const id of group.categories??[]) {
-      if (sectors[id]) card.append(button("jump-metric",sectors[id],()=>showSector(id)));
-    }
+    card.append(element("h3","",name),element("p","",brief.judgment));
+    const link = button("jump-metric","지표 보기",()=>showSector(id));
+    link.setAttribute("aria-label",name+" 지표 보기");
+    card.append(link);
     $('sector-cards').append(card);
   }
   for (const [id,label] of Object.entries(views)) {
-    const b = button('',label,()=>{view=id;updateView();});
+    const b = button('',label,()=>{
+      if (id==="map" && region!==(reportRegion||null)) {
+        select(reportRegion||null);
+      } else {
+        view=id;
+        updateView();
+      }
+    });
     b.dataset.view = id;
     $('top-menu').append(b);
   }
-  for (const [id,label] of [['','전체 분야'],...Object.entries(sectors)]) {
+  for (const [id,label] of [["","전체 분야"],...Object.entries(sectors)]) {
+    const b = button("",label,()=>changeSector(id));
+    b.dataset.sector = id;
+    $('sector-nav').append(b);
+  }
+  $('sector-nav').hidden=false;
+  for (const [id,label] of Object.entries(kindNames)) {
+    const b = button("",label,()=>{issueKind=id;updateView();});
+    b.dataset.kind=id;
+    $('issue-filters').append(b);
+  }
+  for (const [id,label] of [["","전체 지역"],...keys.map(key=>[key,data.regions[key].name])]) {
     const option = element('option','',label);
     option.value = id;
-    $('view-sector').append(option);
+    $('view-region').append(option);
   }
-  $('view-sector').addEventListener('change',()=>{selectedMetric=null;renderReport();});
-  $('place-search').addEventListener('input',drawGuide);
-  for (const key of [null,...keys]) {
+  $('view-region').addEventListener('change',event=>{reportRegion=event.target.value;selectedMetric=null;updateView();});
+  $('place-search').addEventListener('input',()=>{
+    $('guide-list').scrollTop=0;
+    drawGuide();
+  });
+  for (const key of [null,...quickRegions]) {
     const b = button('',key ? data.regions[key].name : '세계',()=>select(key));
     buttonByRegion.set(key,b);
     $('regions').append(b);
   }
   for (const key of keys) {
-    const b = button('pin',data.regions[key].name,()=>select(key));
-    flags.set(key,b);
-    $('pins').append(b);
+    if (quickRegions.includes(key)) {
+      const b = button('pin',data.regions[key].name,()=>select(key));
+      flags.set(key,b);
+      $('pins').append(b);
+    }
     for (const issue of data.regions[key].events.filter(x=>x.point)) {
       const pin = button('pin',issue.city,()=>select(key,issue.id));
       pin.setAttribute('aria-label', issue.city+' · '+issue.headline);
@@ -501,7 +619,8 @@ function start(report, data, archives) {
   });
   canvas.addEventListener('pointermove', event => {
     if (!drag) return;
-    const speed = region ? (data.regions[region].bounds[2] / width) / camera.scale : .36;
+    const bounds = data.regions[region]?.bounds;
+    const speed = bounds ? (bounds[2] / width) / camera.scale : .36;
     camera.lon -= (event.clientX - drag.x) * speed;
     camera.lat = Math.max(-72,Math.min(72,camera.lat+(event.clientY-drag.y)*speed));
     needsPaint = true;
@@ -522,9 +641,9 @@ function start(report, data, archives) {
       if (progress===1) {
         flight=null;
         camera.lon=wrap(camera.lon);
-        if (!region) mapRegion = null;
+        if (!data.regions[region]?.bounds) mapRegion = null;
       }
-    } else if (!region && !drag && auto) {
+    } else if (!data.regions[region]?.bounds && !drag && auto) {
       camera.lon = wrap(camera.lon + .008 * dt);
       needsPaint = true;
     }
@@ -581,7 +700,7 @@ function start(report, data, archives) {
           }
           if(drawing)ctx.closePath();
         }
-        ctx.fillStyle=Object.values(countryCodes).includes(code)?'#80c2d5':'#aac5cf';
+        ctx.fillStyle=highlightedCountries.has(code)?'#80c2d5':'#aac5cf';
         ctx.strokeStyle='#285269';ctx.lineWidth=.55;ctx.fill('evenodd');ctx.stroke();
       }
       ctx.restore();
@@ -599,7 +718,7 @@ function start(report, data, archives) {
             for (const [i,p] of points.entries()) i===0?ctx.moveTo(...p):ctx.lineTo(...p);
             ctx.closePath();
           }
-          ctx.fillStyle=isState?'#457b93':code===countryCodes[mapRegion]?'#4e8aa2':'#2a5870';
+          ctx.fillStyle=isState?'#457b93':data.regions[mapRegion]?.countries.includes(code)?'#4e8aa2':'#2a5870';
           ctx.lineWidth=isState?.9:1.15;ctx.strokeStyle='#163b55';ctx.fill('evenodd');ctx.stroke();
         }
       }
@@ -608,13 +727,13 @@ function start(report, data, archives) {
       ctx.restore();
     }
     for (const [key,pin] of flags) {
-      const [x,y,z]=project(...globeCenters[key]);
-      pin.hidden = region!==null || blend>.25 || z<.19;
+      const [x,y,z]=project(...data.regions[key].bounds);
+      pin.hidden = Boolean(data.regions[region]?.bounds) || blend>.25 || z<.19;
       position(pin,x,y);
     }
     for (const [id,{pin,key,issue}] of eventsPins) {
       const [x,y]=flat(...issue.point);
-      pin.hidden=region!==key || blend<.74 || x<16 || y<46 || x>width-68 || y>height-46;
+      pin.hidden=region!==key || (sector && issue.category!==sector) || blend<.74 || x<16 || y<46 || x>width-68 || y>height-46;
       pin.setAttribute('aria-pressed',String(currentEvent===id));
       position(pin,x,y);
     }
