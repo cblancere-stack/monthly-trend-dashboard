@@ -1,4 +1,5 @@
 import { monthlySeries, observationMonth, recordedValues } from "./trends.js?v=2";
+import { buildRegionLookup, centerOnAnchor, globeProjection, limitLatitude, wrapLongitude } from "./globe.js?v=1";
 
 async function readJson(path) {
   const response = await fetch(path, {cache:"no-cache"});
@@ -12,7 +13,10 @@ const editions = [
   ["2026-10", "../../../data/summaries/2026-10.json"],
 ];
 const priorityRegions = ["CN","US","IN"];
-const worldView = {lon:158,lat:39,scale:1,blend:0};
+const worldView = {lon:158,lat:39,scale:1};
+const regionZoom = 1.75;
+const worldZoom = 1.38;
+const maxZoom = 32;
 const featureMetrics = ["provided-m-6-17","focus-us-vehicles","focus-in-pv","provided-m-4-2"];
 
 function regionData(locations, report) {
@@ -35,11 +39,12 @@ function regionData(locations, report) {
 }
 
 async function initialize() {
-  const [canonical,geometry,locations,regional] = await Promise.all([
+  const [canonical,geometry,locations,regional,labels] = await Promise.all([
     readJson("../../../data/summaries/2026-11.json"),
     readJson("geography.json?v=1"),
     readJson("locations.json?v=3"),
     readJson("regional-focus.json?v=1"),
+    readJson("map-labels.json?v=1"),
   ]);
   if (canonical.month!=="2026-11" || regional.month!==canonical.month || regional.asOf>canonical.asOf) {
     throw new Error("11월호 기준일 불일치");
@@ -53,7 +58,7 @@ async function initialize() {
     if (!Array.isArray(archive.metrics)) throw new Error(`${month} 지표 형식`);
     return {...archive,month};
   }));
-  start(report,{...geometry,regions:regionData(locations,report)},archives);
+  start(report,{...geometry,regions:regionData(locations,report),labels},archives);
 }
 
 initialize().catch(error=>{
@@ -74,7 +79,6 @@ function start(report, data, archives) {
   const highlightedCountries = new Set(quickRegions.flatMap(id=>data.regions[id].countries));
   let width, height, density;
   let region = null;
-  let mapRegion = null;
   let currentEvent = null;
   let selectedMetric = null;
   let previousReports = [];
@@ -82,7 +86,6 @@ function start(report, data, archives) {
   let missingArchives = [];
   let auto = !reduce;
   let camera = {...worldView};
-  let duration = 760;
   let flight = null;
   let drag = null;
   let needsPaint = true;
@@ -91,8 +94,8 @@ function start(report, data, archives) {
   let reportRegion = "";
   let issueKind = "all";
   let last = performance.now();
-  const radians = Math.PI / 180;
   const world = data.world;
+  const regionAt = buildRegionLookup(world,data.regions);
   const flags = new Map();
   const eventsPins = new Map();
   const buttonByRegion = new Map();
@@ -117,24 +120,29 @@ function start(report, data, archives) {
     return link;
   }
   function selectMapRegion(key, id = null) {
-    const prior = region;
-    const samePlace = prior === key;
-    region = key;
-    reportRegion = key ?? "";
     view = 'map';
-    currentEvent = id;
-    selectedMetric = null;
     const country = data.regions[key];
     const event = country?.events.find(item => item.id === id);
+    const previousScale = flight?.to.scale ?? camera.scale;
     if (event && sector && event.category!==sector) sector=event.category;
     if (country?.bounds) {
-      mapRegion = region;
-      const target = event?.point ?? country.bounds;
-      const scale = event?.point ? (region === 'KR' ? 2 : 2.15) : 1;
-      if (!samePlace || event?.point || !event) beginFlight(target[0], target[1], scale, 1, samePlace ? 450 : duration);
+      const [lon,lat,span] = country.bounds;
+      const regionScale = Math.max(2.25,190 / span);
+      const [targetLon,targetLat] = event?.point ?? [lon,lat];
+      const scale = event ? Math.min(maxZoom,Math.max(previousScale,regionScale * 2.15))
+        : previousScale >= regionZoom ? previousScale : regionScale;
+      beginFlight({lon:targetLon,lat:targetLat,scale},previousScale >= regionZoom ? 420 : 700);
     } else {
-      beginFlight(worldView.lon,worldView.lat,worldView.scale,worldView.blend,duration);
+      beginFlight(worldView,650);
     }
+    focusMapRegion(key,id);
+  }
+  function focusMapRegion(key, id = null) {
+    region = key;
+    reportRegion = key ?? "";
+    currentEvent = id;
+    selectedMetric = null;
+    needsPaint = true;
     updateScreen();
   }
   function selectRegion(key) {
@@ -146,9 +154,9 @@ function start(report, data, archives) {
     selectedMetric = null;
     updateView();
   }
-  function beginFlight(lon, lat, scale, blend, ms) {
-    const turn = ((lon - camera.lon + 540) % 360) - 180;
-    flight = {start:performance.now(), time:reduce ? 1 : ms, from:{...camera}, to:{lon:camera.lon + turn, lat, scale, blend}};
+  function beginFlight(target, ms) {
+    const turn = wrapLongitude(target.lon - camera.lon);
+    flight = {start:performance.now(),time:reduce ? 1 : ms,from:{...camera},to:{...target,lon:camera.lon + turn}};
   }
   function updateScreen() {
     for (const [key,b] of buttonByRegion) b.setAttribute('aria-pressed', String(key === region));
@@ -158,8 +166,8 @@ function start(report, data, archives) {
     const selectedRegion = data.regions[region];
     $('map-label').textContent = selectedRegion?.bounds ? selectedRegion.name + ' 지역 지도' : '세계 지도';
     $('map-help').textContent = selectedRegion?.bounds
-      ? '휠로 확대·축소 · 끝까지 축소하면 세계 보기'
-      : '휠로 확대·축소 · 드래그로 지도 이동';
+      ? '드래그로 지역 이동 · 축소하면 세계 보기'
+      : '지역 위에서 휠을 올려 상세 보기';
     updateView();
   }
   function bySector(records,id) {
@@ -645,33 +653,43 @@ function start(report, data, archives) {
   for (const key of keys) {
     if (quickRegions.includes(key)) {
       const b = button(priorityRegions.includes(key)?'pin market-pin':'pin',data.regions[key].name,()=>selectMapRegion(key));
+      b.dataset.region = key;
       flags.set(key,b);
       $('pins').append(b);
     }
     for (const issue of data.regions[key].events.filter(x=>x.point)) {
       const pin = button('pin',issue.city,()=>selectMapRegion(key,issue.id));
+      pin.dataset.region = key;
       pin.setAttribute('aria-label', issue.city+' · '+issue.headline);
       eventsPins.set(issue.id,{pin,key,issue});
       $('pins').append(pin);
     }
   }
   $('motion').addEventListener('click',() => {auto = !auto;updateScreen();});
-  function zoomMap(factor, animate = true) {
-    const target = flight?.to ?? camera;
-    const minimumScale = .7;
-    const requested = target.scale * factor;
-    if (!animate && target.blend === 1 && requested <= minimumScale) {
-      selectMapRegion(null);
+  function updateMapFocus(scale, candidate) {
+    if (scale <= worldZoom) {
+      if (data.regions[region]?.bounds) focusMapRegion(null);
       return;
     }
-    const scale = Math.min(target.blend ? 4 : 2.1,Math.max(minimumScale,requested));
+    if (scale >= regionZoom && candidate && candidate !== region) focusMapRegion(candidate);
+  }
+  function zoomMap(factor, pointer, preferredRegion) {
+    const target = pointer ? camera : flight?.to ?? camera;
+    const scale = Math.min(maxZoom,Math.max(.72,target.scale * factor));
     if (scale === target.scale) return;
-    if (animate) {
-      beginFlight(target.lon,target.lat,scale,target.blend,230);
-    } else {
-      target.scale = scale;
-      needsPaint = true;
+    if (!pointer) {
+      beginFlight({...target,scale},230);
+      updateMapFocus(scale,regionAt([target.lon,target.lat]));
+      return;
     }
+    const projection = globeProjection(camera,width,height);
+    const anchor = projection.unproject(...pointer);
+    const next = {...camera,scale};
+    camera = anchor ? centerOnAnchor(next,width,height,anchor,...pointer) : next;
+    flight = null;
+    needsPaint = true;
+    const candidate = preferredRegion ?? (anchor && regionAt(anchor)) ?? regionAt([camera.lon,camera.lat]);
+    updateMapFocus(scale,candidate);
   }
   $('zoom-in').addEventListener('click',()=>zoomMap(1.28));
   $('zoom-out').addEventListener('click',()=>zoomMap(1 / 1.28));
@@ -686,7 +704,9 @@ function start(report, data, archives) {
     const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
       : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? canvas.clientHeight : 1;
     const delta = Math.max(-160,Math.min(160,event.deltaY * unit));
-    zoomMap(Math.exp(-delta * .002),false);
+    const bounds = canvas.getBoundingClientRect();
+    const pointer = [event.clientX - bounds.left,event.clientY - bounds.top];
+    zoomMap(Math.exp(-delta * .002),pointer,event.target.closest('.pin')?.dataset.region);
   },{passive:false});
   const resize = new ResizeObserver(() => {
     width = canvas.clientWidth;
@@ -698,7 +718,12 @@ function start(report, data, archives) {
   });
   resize.observe(canvas);
   canvas.addEventListener('pointerdown', event => {
-    drag = {x:event.clientX, y:event.clientY};
+    if (event.button !== 0 || !event.isPrimary) return;
+    const bounds = canvas.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    const anchor = globeProjection(camera,width,height).unproject(x,y);
+    drag = {x,y,anchor,bounds,pointerId:event.pointerId};
     auto = false;
     flight = null;
     canvas.setPointerCapture(event.pointerId);
@@ -706,133 +731,192 @@ function start(report, data, archives) {
     $('motion').textContent = '회전 시작';
   });
   canvas.addEventListener('pointermove', event => {
-    if (!drag) return;
-    const bounds = data.regions[region]?.bounds;
-    const speed = bounds ? (bounds[2] / width) / camera.scale : .36;
-    camera.lon -= (event.clientX - drag.x) * speed;
-    camera.lat = Math.max(-72,Math.min(72,camera.lat+(event.clientY-drag.y)*speed));
+    if (drag?.pointerId !== event.pointerId) return;
+    const x = event.clientX - drag.bounds.left;
+    const y = event.clientY - drag.bounds.top;
+    const next = drag.anchor && centerOnAnchor(camera,width,height,drag.anchor,x,y);
+    if (next && next !== camera) {
+      camera = next;
+    } else {
+      const degreesPerPixel = 180 / (Math.PI * globeProjection(camera,width,height).radius);
+      camera.lon = wrapLongitude(camera.lon - (x - drag.x) * degreesPerPixel);
+      camera.lat = limitLatitude(camera.lat + (y - drag.y) * degreesPerPixel);
+      drag.anchor = globeProjection(camera,width,height).unproject(x,y);
+    }
+    drag.x = x;
+    drag.y = y;
     needsPaint = true;
-    drag = {x:event.clientX,y:event.clientY};
+    updateMapFocus(camera.scale,regionAt([camera.lon,camera.lat]));
   });
   for (const type of ['pointerup','pointercancel','lostpointercapture']) {
-    canvas.addEventListener(type, () => {drag = null;canvas.classList.remove('dragging');});
+    canvas.addEventListener(type, event => {
+      if (drag?.pointerId !== event.pointerId) return;
+      drag = null;
+      canvas.classList.remove('dragging');
+    });
   }
-  function wrap(value) { return ((value + 540) % 360 + 360) % 360 - 180; }
   function nextFrame(now) {
     const dt = Math.min(now-last,48);
     last = now;
     if (flight) {
       const progress = Math.min(1,(now-flight.start)/flight.time);
       const eased = progress < .5 ? 4 * progress ** 3 : 1 - (-2*progress+2) ** 3/2;
-      for (const key of ['lon','lat','scale','blend']) camera[key]=flight.from[key]+(flight.to[key]-flight.from[key])*eased;
+      for (const key of ['lon','lat']) camera[key]=flight.from[key]+(flight.to[key]-flight.from[key])*eased;
+      camera.scale = flight.from.scale * (flight.to.scale / flight.from.scale) ** eased;
       needsPaint = true;
       if (progress===1) {
         flight=null;
-        camera.lon=wrap(camera.lon);
-        if (!data.regions[region]?.bounds) mapRegion = null;
+        camera.lon=wrapLongitude(camera.lon);
       }
-    } else if (!data.regions[region]?.bounds && !drag && auto) {
-      camera.lon = wrap(camera.lon + .0015 * dt);
+    } else if (camera.scale <= worldZoom && !drag && auto && view === 'map') {
+      camera.lon = wrapLongitude(camera.lon + .0015 * dt);
       needsPaint = true;
     }
     if (needsPaint && width && height) {paint();needsPaint=false;}
     requestAnimationFrame(nextFrame);
   }
   function paint() {
-    const blend = camera.blend;
-    const sinLat = Math.sin(camera.lat*radians);
-    const cosLat = Math.cos(camera.lat*radians);
-    const middleX = width*.5;
-    const middleY = height*.51;
-    const radius = Math.min(width*.432,height*.415) * (1+blend*.18) * (1+(camera.scale-1)*(1-blend));
-    const flatScale = width / (mapRegion ? data.regions[mapRegion].bounds[2] : 116) * camera.scale;
-    const flatLonScale = Math.max(.65,cosLat);
-    function project(lon,lat) {
-      const lo=wrap(lon-camera.lon)*radians, la=lat*radians;
-      const cos=Math.cos(la), sin=Math.sin(la);
-      return [middleX+radius*cos*Math.sin(lo),middleY+radius*(cos*sinLat*Math.cos(lo)-sin*cosLat),cos*cosLat*Math.cos(lo)+sin*sinLat];
-    }
-    function flat(lon,lat) {return [middleX+wrap(lon-camera.lon)*flatScale*flatLonScale,middleY+(camera.lat-lat)*flatScale];}
+    const {x:middleX,y:middleY,radius,project} = globeProjection(camera,width,height);
     ctx.setTransform(density,0,0,density,0,0);
     ctx.clearRect(0,0,width,height);
-    if (blend < 1) {
-      const sphere = ctx.createRadialGradient(middleX-radius*.35,middleY-radius*.42,radius*.13,middleX,middleY,radius);
-      sphere.addColorStop(0,'#e5eff3');sphere.addColorStop(.75,'#d2dfe6');sphere.addColorStop(1,'#b9cbd7');
-      ctx.save();
-      ctx.globalAlpha=1-blend;
-      ctx.beginPath();ctx.arc(middleX,middleY,radius,0,Math.PI*2);
-      ctx.shadowColor='#7fa6bf5c';ctx.shadowBlur=25;ctx.fillStyle=sphere;ctx.fill();
-      ctx.shadowBlur=0;ctx.strokeStyle='#a9becb';ctx.lineWidth=.75;ctx.stroke();ctx.clip();
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(middleX,middleY,radius,0,Math.PI * 2);
+    const ocean = ctx.createRadialGradient(middleX-radius*.35,middleY-radius*.42,radius*.13,middleX,middleY,radius);
+    ocean.addColorStop(0,'#e5eff3');
+    ocean.addColorStop(.75,'#d2dfe6');
+    ocean.addColorStop(1,'#b9cbd7');
+    ctx.shadowColor='#7fa6bf5c';
+    ctx.shadowBlur=25;
+    ctx.fillStyle=ocean;
+    ctx.fill();
+    ctx.shadowBlur=0;
+    ctx.strokeStyle='#a9becb';
+    ctx.lineWidth=.75;
+    ctx.stroke();
+    ctx.clip();
+
+    if (camera.scale < regionZoom) {
       for (let lat=-60;lat<=60;lat+=20) {
         ctx.beginPath();
         let drawing=false;
         for (let lon=-180;lon<=180;lon+=3) {
-          const [x,y,z]=project(lon,lat);
-          if(z<0){drawing=false;continue;}
-          if(drawing)ctx.lineTo(x,y);else ctx.moveTo(x,y);
+          const [x,y,depth]=project(lon,lat);
+          if (depth<0) {
+            drawing=false;
+            continue;
+          }
+          if (drawing) ctx.lineTo(x,y);
+          else ctx.moveTo(x,y);
           drawing=true;
         }
-        ctx.strokeStyle='#96b0bf38';ctx.lineWidth=.55;ctx.stroke();
+        ctx.strokeStyle='#96b0bf38';
+        ctx.lineWidth=.55;
+        ctx.stroke();
       }
-      function globeLand(features, states) {
-        for (const [code,polygons] of features) {
-          ctx.beginPath();
-          for (const polygon of polygons) for (const ring of polygon) {
-            const points=ring.map(([lon,lat])=>project(lon,lat));
-            const hidden=points.findIndex(p=>p[2]<0);
-            let drawing=false;
-            for(let i=0;i<=points.length;i++){
-              const p=points[((hidden<0?0:hidden)+i)%points.length];
-              if(p[2]<0){if(drawing)ctx.closePath();drawing=false;continue;}
-              if(drawing)ctx.lineTo(p[0],p[1]);else ctx.moveTo(p[0],p[1]);
-              drawing=true;
-            }
-            if(drawing)ctx.closePath();
-          }
-          const emphasized = highlightedCountries.has(code);
-          ctx.fillStyle=states?'#dbe5ee':emphasized?'#b9cce0':'#f3f2ec';
-          ctx.strokeStyle=states?'#8fa6bc':emphasized?'#6f8fb0':'#b1bcb6';
-          ctx.lineWidth=.65;
-          ctx.fill('evenodd');
-          ctx.stroke();
-        }
-      }
-      globeLand(world,false);
-      globeLand(data.states,true);
-      ctx.restore();
     }
-    if (blend > 0) {
-      ctx.save();ctx.globalAlpha=blend;
-      ctx.fillStyle='#d2dfe6';ctx.fillRect(0,0,width,height);
-      function paths(features,isState) {
-        for (const [code,polygons] of features) {
-          ctx.beginPath();
-          for (const polygon of polygons) for (const ring of polygon) {
-            const points=ring.map(([lon,lat])=>flat(lon,lat));
-            const xs=points.map(p=>p[0]), ys=points.map(p=>p[1]);
-            if(Math.min(...xs)>width || Math.max(...xs)<0 || Math.min(...ys)>height || Math.max(...ys)<0 || Math.max(...xs)-Math.min(...xs)>180*flatScale*flatLonScale)continue;
-            for (const [i,p] of points.entries()) i===0?ctx.moveTo(...p):ctx.lineTo(...p);
-            ctx.closePath();
+
+    const selected = data.regions[region]?.countries ?? [];
+    function drawLand(features, states) {
+      for (const [code,polygons] of features) {
+        ctx.beginPath();
+        for (const polygon of polygons) for (const ring of polygon) {
+          const points=ring.map(([lon,lat])=>project(lon,lat));
+          const hidden=points.findIndex(point=>point[2]<0);
+          let drawing=false;
+          for (let i=0;i<=points.length;i++) {
+            const [x,y,depth]=points[((hidden<0?0:hidden)+i)%points.length];
+            if (depth<0) {
+              if (drawing) ctx.closePath();
+              drawing=false;
+              continue;
+            }
+            if (drawing) ctx.lineTo(x,y);
+            else ctx.moveTo(x,y);
+            drawing=true;
           }
-          const selected = data.regions[mapRegion]?.countries.includes(code);
-          ctx.fillStyle=isState?'#dbe5ee':selected?'#b9cce0':'#f3f2ec';
-          ctx.lineWidth=isState?.85:1.03;ctx.strokeStyle=isState?'#8fa6bc':selected?'#6f8fb0':'#aebbb6';ctx.fill('evenodd');ctx.stroke();
+          if (drawing) ctx.closePath();
         }
+        const highlighted = highlightedCountries.has(code);
+        ctx.fillStyle=states?'#dbe5ee':selected.includes(code)?'#c4d7e7':highlighted?'#b9cce0':'#f3f2ec';
+        ctx.strokeStyle=states?'#8fa6bc':highlighted?'#6f8fb0':'#aab8b2';
+        ctx.lineWidth=camera.scale>=regionZoom?.85:.65;
+        ctx.fill('evenodd');
+        ctx.stroke();
       }
-      paths(world,false);
-      if (mapRegion==='US') paths(data.states,true);
-      ctx.restore();
+    }
+    drawLand(world,false);
+    drawLand(data.states,true);
+
+    const occupied = [];
+    function placePin(pin, x, y, visible) {
+      pin.hidden = !visible;
+      position(pin,x,y);
+      if (!visible) return;
+      occupied.push([x-10,y-13,x+pin.offsetWidth,y+13]);
     }
     for (const [key,pin] of flags) {
-      const [x,y,z]=project(...data.regions[key].bounds);
-      pin.hidden = Boolean(data.regions[region]?.bounds) || blend>.25 || z<.19 || !pinFits(x,y);
-      position(pin,x,y);
+      const [x,y,depth]=project(...data.regions[key].bounds);
+      placePin(pin,x,y,camera.scale<2.25 && depth>=.19 && pinFits(x,y));
     }
-    for (const [id,{pin,key,issue}] of eventsPins) {
-      const [x,y]=flat(...issue.point);
-      pin.hidden=region!==key || (sector && issue.category!==sector) || blend<.74 || !pinFits(x,y);
+    for (const [id,{pin,issue}] of eventsPins) {
+      const [x,y,depth]=project(...issue.point);
+      const visible = camera.scale>=regionZoom && (!sector || issue.category===sector) && depth>=.19 && pinFits(x,y);
       pin.setAttribute('aria-pressed',String(currentEvent===id));
-      position(pin,x,y);
+      placePin(pin,x,y,visible);
+    }
+
+    if (camera.scale >= regionZoom) drawMapLabels(project,occupied);
+    ctx.restore();
+  }
+
+  function drawMapLabels(project, occupied) {
+    const {countries,states,cities} = data.labels;
+    const sources = [
+      ["city", camera.scale>=4.4 ? cities : []],
+      ["state", camera.scale>=2.05 ? states : []],
+      ["country", camera.scale>=2.25 && camera.scale<4.4 ? countries : []],
+    ];
+    const fonts = {
+      city:[600,12,'#192d40'],
+      state:[690,12,'#425d76'],
+      country:[720,14,'#294961'],
+    };
+    const fontFamily = '"Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif';
+    for (const [type, labels] of sources) {
+      const [weight,size,color] = fonts[type];
+      const city = type === "city";
+      ctx.font = `${weight} ${size}px ${fontFamily}`;
+      ctx.textAlign = city ? 'left' : 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 3;
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#ffffffe8';
+      ctx.fillStyle = color;
+
+      for (const label of labels) {
+        const name = label[0];
+        const [lon,lat,rank] = city ? label.slice(1) : label.slice(2);
+        if (city && rank>1 && camera.scale<7.5) continue;
+        if (type==="country" && rank>4 && camera.scale<5) continue;
+        const [x,y,depth] = project(lon,lat);
+        if (depth<.18 || x<12 || x>width-12 || y<62 || y>height-48) continue;
+        const textWidth = ctx.measureText(name).width;
+        const textX = city ? x+6 : x;
+        const left = city ? x-4 : x-textWidth*.5-4;
+        const box = [left,y-size*.65,textX+(city?textWidth:textWidth*.5)+4,y+size*.65];
+        if (left<8 || box[2]>width-8 || occupied.some(other=>
+          box[0]<other[2] && box[2]>other[0] && box[1]<other[3] && box[3]>other[1]
+        )) continue;
+        occupied.push(box);
+        if (city) {
+          ctx.beginPath();
+          ctx.arc(x,y,2.35,0,Math.PI*2);
+          ctx.fill();
+        }
+        ctx.strokeText(name,textX,y);
+        ctx.fillText(name,textX,y);
+      }
     }
   }
   function pinFits(x,y) { return x>=14 && y>=56 && x<=width-75 && y<=height-48; }
