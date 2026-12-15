@@ -38,7 +38,7 @@ export function monthlySeries(metric, reports) {
   const previousValue = numericValue(metric.history.previousValue);
   if (!currentValue || !previousValue || currentValue.unit !== previousValue.unit) return [];
   const series = [
-    { month:previous, display:metric.history.previousValue, source:metric.source, ...previousValue },
+    { month:previous, display:metric.history.previousValue, source:metric.history.previousSource??metric.source, ...previousValue },
     { month, display:metric.valueText, source:metric.source, ...currentValue },
   ];
   const matches = extendedSeries[metric.id];

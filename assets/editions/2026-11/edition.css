@@ -35,3 +35,14 @@ main{max-width:1630px}.workspace{grid-template-columns:minmax(205px,.72fr) minma
 .sector-overview #sector-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:1060px){.sector-overview #sector-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.guide-list{max-height:220px}}
 @media(max-width:760px){.kpis[data-columns="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis[data-columns="3"] .kpi:last-child{grid-column:1/-1}.sector-overview #sector-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.sector-nav button,.issue-filters button{font-size:.76rem;padding:.35rem .47rem}.sector-subsection{padding:.52rem .47rem}.issue-filters{padding-inline:.7rem}}
+.guide-list{display:block}
+.guide-section+.guide-section{margin-top:.8rem;border-top:1px solid var(--border);padding-top:.7rem}
+.guide-section h3{margin-bottom:.35rem;color:#4a617a;font-size:.74rem;font-weight:760}
+.guide-markets{display:grid;gap:.35rem}
+.guide-section:first-child .guide-group>button:first-child{background:#eaf2fa;color:#173c62}
+.guide-section:first-child .guide-group>button[aria-pressed=true]:first-child{background:#163b63;color:white}
+.market-figure{display:flex;align-items:baseline;justify-content:space-between;gap:.45rem;color:#355779;font-size:.78rem}
+.market-figure strong{color:#153c63;font-size:.96rem;white-space:nowrap}
+.pin.market-pin{border-color:#c2edf9}
+.pin.market-pin::before{background:#fdcc84}
+@media(max-width:1060px){.guide-markets{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}

@@ -1,4 +1,194 @@
 {
+  "CN": {
+    "name": "중국",
+    "bounds": [
+      104.5,
+      35.1,
+      85
+    ],
+    "countries": [
+      "CHN"
+    ],
+    "lead": "완성차 수요·전동화·차종별 정책",
+    "events": [
+      {
+        "id": "nov-10-china-inventory"
+      },
+      {
+        "id": "nov-n-guangzhou",
+        "point": [
+          113.26,
+          23.13
+        ],
+        "city": "광저우"
+      },
+      {
+        "id": "nov-n-lithium"
+      },
+      {
+        "id": "nov-n-chinamix"
+      },
+      {
+        "id": "focus-cn-pmi-release"
+      },
+      {
+        "id": "focus-cn-tax"
+      },
+      {
+        "id": "focus-cn-standards"
+      }
+    ],
+    "metricIds": [
+      "provided-m-6-17",
+      "provided-m-8-28",
+      "focus-cn-auto",
+      "focus-cn-pmi"
+    ],
+    "featureIds": [
+      "provided-m-6-17",
+      "focus-cn-auto",
+      "focus-cn-pmi",
+      "provided-m-8-28"
+    ],
+    "supplementIds": [
+      "nov-s-mobility",
+      "nov-s-battery",
+      "focus-cn-mobility-outlook"
+    ],
+    "calendarEvents": [
+      "광저우 모터쇼 마감",
+      "CPCA 11월 확정 월보"
+    ]
+  },
+  "US": {
+    "name": "미국",
+    "bounds": [
+      -99,
+      38.7,
+      116
+    ],
+    "countries": [
+      "USA"
+    ],
+    "lead": "완성차 수요·현지 부품 생산·ESS",
+    "events": [
+      {
+        "id": "nov-n-elantra",
+        "point": [
+          -118.27,
+          34.04
+        ],
+        "city": "로스앤젤레스"
+      },
+      {
+        "id": "nov-mid-n-lges-data-center"
+      },
+      {
+        "id": "nov-n-sdi"
+      },
+      {
+        "id": "nov-mid-n-lges-vertech"
+      },
+      {
+        "id": "nov-n-agility"
+      },
+      {
+        "id": "nov-n-agilitylead"
+      },
+      {
+        "id": "focus-us-hdi",
+        "city": "조지아주 메터",
+        "point": [
+          -82.06,
+          32.397
+        ]
+      },
+      {
+        "id": "focus-us-content"
+      }
+    ],
+    "metricIds": [
+      "provided-m-4-6",
+      "provided-m-4-7",
+      "provided-m-4-8",
+      "provided-m-4-9",
+      "provided-m-4-10",
+      "focus-us-vehicles"
+    ],
+    "featureIds": [
+      "focus-us-vehicles",
+      "provided-m-4-6",
+      "provided-m-4-7",
+      "provided-m-4-8"
+    ],
+    "supplementIds": [
+      "nov-s-battery",
+      "focus-us-mobility-outlook"
+    ],
+    "calendarEvents": [
+      "미국 FOMC",
+      "미국 11월 PCE 물가",
+      "미국 USMCA 적격 수입차 미국산 함량 증빙 제출"
+    ]
+  },
+  "IN": {
+    "name": "인도",
+    "bounds": [
+      79.5,
+      23,
+      48
+    ],
+    "countries": [
+      "IND"
+    ],
+    "lead": "승용차 수요·현지 생산·부품 정책",
+    "events": [
+      {
+        "id": "focus-in-charging"
+      },
+      {
+        "id": "focus-in-kia-plant",
+        "point": [
+          77.604,
+          14.674
+        ],
+        "city": "안나타푸르"
+      },
+      {
+        "id": "focus-in-gdp-release"
+      },
+      {
+        "id": "focus-in-pli"
+      },
+      {
+        "id": "focus-in-acc"
+      },
+      {
+        "id": "focus-in-delhi"
+      }
+    ],
+    "metricIds": [
+      "focus-in-pv",
+      "focus-in-hmil",
+      "focus-in-kia",
+      "focus-in-cpi",
+      "focus-in-gdp"
+    ],
+    "featureIds": [
+      "focus-in-pv",
+      "focus-in-hmil",
+      "focus-in-kia",
+      "focus-in-cpi"
+    ],
+    "supplementIds": [
+      "focus-in-mobility-outlook",
+      "focus-in-battery-outlook"
+    ],
+    "calendarEvents": [
+      "인도 FADA 11월 자동차 소매등록 공표",
+      "인도 통계부 11월 소비자물가 공표"
+    ]
+  },
   "KR": {
     "name": "한국",
     "bounds": [
@@ -234,109 +424,6 @@
       "국가데이터처 11월 고용동향"
     ]
   },
-  "US": {
-    "name": "미국",
-    "bounds": [
-      -99,
-      38.7,
-      116
-    ],
-    "countries": [
-      "USA"
-    ],
-    "lead": "미국 경기·산업",
-    "events": [
-      {
-        "id": "nov-n-elantra",
-        "point": [
-          -118.27,
-          34.04
-        ],
-        "city": "로스앤젤레스"
-      },
-      {
-        "id": "nov-mid-n-lges-data-center"
-      },
-      {
-        "id": "nov-n-sdi"
-      },
-      {
-        "id": "nov-mid-n-lges-vertech"
-      },
-      {
-        "id": "nov-n-agility"
-      },
-      {
-        "id": "nov-n-agilitylead"
-      }
-    ],
-    "metricIds": [
-      "provided-m-4-6",
-      "provided-m-4-7",
-      "provided-m-4-8",
-      "provided-m-4-9",
-      "provided-m-4-10"
-    ],
-    "featureIds": [
-      "provided-m-4-6",
-      "provided-m-4-7",
-      "provided-m-4-8"
-    ],
-    "supplementIds": [
-      "nov-s-battery"
-    ],
-    "calendarEvents": [
-      "미국 FOMC",
-      "미국 11월 PCE 물가"
-    ]
-  },
-  "CN": {
-    "name": "중국",
-    "bounds": [
-      104.5,
-      35.1,
-      85
-    ],
-    "countries": [
-      "CHN"
-    ],
-    "lead": "중국 자동차·배터리",
-    "events": [
-      {
-        "id": "nov-10-china-inventory"
-      },
-      {
-        "id": "nov-n-guangzhou",
-        "point": [
-          113.26,
-          23.13
-        ],
-        "city": "광저우"
-      },
-      {
-        "id": "nov-n-lithium"
-      },
-      {
-        "id": "nov-n-chinamix"
-      }
-    ],
-    "metricIds": [
-      "provided-m-6-17",
-      "provided-m-8-28"
-    ],
-    "featureIds": [
-      "provided-m-6-17",
-      "provided-m-8-28"
-    ],
-    "supplementIds": [
-      "nov-s-mobility",
-      "nov-s-battery"
-    ],
-    "calendarEvents": [
-      "광저우 모터쇼 마감",
-      "CPCA 11월 확정 월보"
-    ]
-  },
   "EU": {
     "name": "유럽",
     "bounds": [
@@ -400,116 +487,6 @@
       "배출권·K-RE100 원표 재대조"
     ]
   },
-  "BR": {
-    "name": "브라질",
-    "bounds": [
-      -53,
-      -13,
-      82
-    ],
-    "countries": [
-      "BRA"
-    ],
-    "lead": "한·브라질 산업협력",
-    "events": [
-      {
-        "id": "nov-n-brazil"
-      }
-    ],
-    "metricIds": [],
-    "featureIds": [],
-    "supplementIds": [],
-    "calendarEvents": []
-  },
-  "ID": {
-    "name": "인도네시아",
-    "bounds": [
-      117,
-      -4,
-      64
-    ],
-    "countries": [
-      "IDN"
-    ],
-    "lead": "한·인도네시아 산업협력",
-    "events": [
-      {
-        "id": "nov-n-indonesia"
-      }
-    ],
-    "metricIds": [],
-    "featureIds": [],
-    "supplementIds": [],
-    "calendarEvents": []
-  },
-  "TR": {
-    "name": "튀르키예",
-    "bounds": [
-      35,
-      39,
-      35
-    ],
-    "countries": [
-      "TUR"
-    ],
-    "lead": "COP31 개최지",
-    "events": [
-      {
-        "id": "nov-n-cop"
-      },
-      {
-        "id": "nov-p-occcm"
-      }
-    ],
-    "metricIds": [],
-    "featureIds": [],
-    "supplementIds": [],
-    "calendarEvents": []
-  },
-  "JP": {
-    "name": "일본",
-    "bounds": [
-      138,
-      36,
-      31
-    ],
-    "countries": [
-      "JPN"
-    ],
-    "lead": "일본 에너지 수입",
-    "events": [],
-    "metricIds": [
-      "provided-m-8-32"
-    ],
-    "featureIds": [
-      "provided-m-8-32"
-    ],
-    "supplementIds": [],
-    "calendarEvents": []
-  },
-  "AE": {
-    "name": "아랍에미리트",
-    "bounds": [
-      54.3,
-      24.3,
-      22
-    ],
-    "countries": [
-      "ARE"
-    ],
-    "lead": "방산·원유",
-    "events": [],
-    "metricIds": [
-      "provided-m-6-21",
-      "provided-m-8-31"
-    ],
-    "featureIds": [
-      "provided-m-6-21",
-      "provided-m-8-31"
-    ],
-    "supplementIds": [],
-    "calendarEvents": []
-  },
   "INTL": {
     "name": "국제·복수지역",
     "lead": "글로벌·국경 간 산업 이슈",
@@ -552,6 +529,12 @@
       },
       {
         "id": "nov-p-cbam"
+      },
+      {
+        "id": "nov-n-brazil"
+      },
+      {
+        "id": "nov-n-indonesia"
       }
     ],
     "metricIds": [
@@ -561,7 +544,9 @@
       "provided-m-7-25",
       "provided-m-7-26",
       "provided-m-7-27",
-      "provided-m-8-31"
+      "provided-m-8-31",
+      "provided-m-8-32",
+      "provided-m-6-21"
     ],
     "featureIds": [
       "provided-m-7-24",
