@@ -306,6 +306,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .panel { border-left: 1px solid var(--line); }
 .panel-top { padding: .94rem 1rem .78rem; border-bottom: 1px solid var(--line); }
+.panel-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .35rem; }
+.panel-back {
+  flex: none;
+  padding: .27rem .43rem;
+  border: 1px solid #c5d4df;
+  border-radius: .28rem;
+  background: white;
+  color: var(--navy);
+  font-size: .78rem;
+  font-weight: 650;
+}
+.panel-back:hover { background: var(--selected); }
 .eyebrow { margin-bottom: .22rem; color: var(--navy); font-size: .78rem; font-weight: 680; }
 .panel h2 { font-size: 1.22rem; font-weight: 740; line-height: 1.23; }
 .panel-summary { margin-top: .37rem; color: var(--muted); font-size: .9rem; line-height: 1.5; }

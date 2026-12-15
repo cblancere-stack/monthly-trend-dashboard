@@ -157,9 +157,9 @@ function start(report, data, archives) {
     motion.textContent = auto ? '회전 일시정지' : '회전 시작';
     const selectedRegion = data.regions[region];
     $('map-label').textContent = selectedRegion?.bounds ? selectedRegion.name + ' 지역 지도' : '세계 지도';
-    $('map-help').textContent = selectedRegion?.events.some(event=>event.point)
-      ? '도시 핀을 선택해 발표 위치 확인'
-      : '지역별 주요 뉴스·정책은 오른쪽에서 확인';
+    $('map-help').textContent = selectedRegion?.bounds
+      ? '휠로 확대·축소 · 끝까지 축소하면 세계 보기'
+      : '휠로 확대·축소 · 드래그로 지도 이동';
     updateView();
   }
   function bySector(records,id) {
@@ -504,6 +504,7 @@ function start(report, data, archives) {
     const title = $('panel-title');
     const summary = $('panel-summary');
     const kicker = $('panel-kicker');
+    $('panel-back').hidden = !region;
     content.replaceChildren();
     if (!region) {
       kicker.textContent = '지역 탐색';
@@ -655,14 +656,38 @@ function start(report, data, archives) {
     }
   }
   $('motion').addEventListener('click',() => {auto = !auto;updateScreen();});
-  function zoomMap(factor) {
+  function zoomMap(factor, animate = true) {
     const target = flight?.to ?? camera;
-    const scale = Math.min(target.blend ? 4 : 2.1,Math.max(.7,target.scale * factor));
-    beginFlight(target.lon,target.lat,scale,target.blend,230);
+    const minimumScale = .7;
+    const requested = target.scale * factor;
+    if (!animate && target.blend === 1 && requested <= minimumScale) {
+      selectMapRegion(null);
+      return;
+    }
+    const scale = Math.min(target.blend ? 4 : 2.1,Math.max(minimumScale,requested));
+    if (scale === target.scale) return;
+    if (animate) {
+      beginFlight(target.lon,target.lat,scale,target.blend,230);
+    } else {
+      target.scale = scale;
+      needsPaint = true;
+    }
   }
   $('zoom-in').addEventListener('click',()=>zoomMap(1.28));
   $('zoom-out').addEventListener('click',()=>zoomMap(1 / 1.28));
   $('map-reset').addEventListener('click',()=>selectMapRegion(null));
+  $('panel-back').addEventListener('click',()=>{
+    selectMapRegion(null);
+    $('panel-title').focus({preventScroll:true});
+  });
+  $('map-shell').addEventListener('wheel',event=>{
+    if (event.ctrlKey || event.metaKey || !event.deltaY) return;
+    event.preventDefault();
+    const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
+      : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? canvas.clientHeight : 1;
+    const delta = Math.max(-160,Math.min(160,event.deltaY * unit));
+    zoomMap(Math.exp(-delta * .002),false);
+  },{passive:false});
   const resize = new ResizeObserver(() => {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
