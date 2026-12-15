@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="2026년 11월 월간 산업 동향보고서 개편판. 지역 지도, 대표지표 추이, 뉴스 및 정책.">
+<title>2026년 11월 산업 동향보고서 · 개편판</title>
+<link rel="stylesheet" href="edition.css?v=1">
+<header class="head">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">M</span>월간 산업 동향보고서</div>
+  <nav class="top-menu" id="top-menu" aria-label="보고서 메뉴"></nav>
+  <a href="../../../">기존 보고서·월별 목록</a>
+</header>
+<main>
+  <div class="intro">
+    <div><h1>2026년 11월 산업 동향</h1></div>
+    <div class="asof">개편판<br>보고서 기준일 <strong id="asof"></strong></div>
+  </div>
+  <p id="load-status" class="load-status" role="status">11월호 데이터를 불러오는 중입니다.</p>
+  <div class="monthly-headline" id="monthly-headline" hidden><strong>이달의 핵심</strong><p id="month-judgment"></p></div>
+  <section class="kpis" id="kpis" aria-label="핵심 지표"></section>
+  <div class="workspace">
+    <aside class="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">지역·도시 탐색</h2>
+      <p>국가를 선택하면 지역 지표와 이슈가 열립니다. 도시를 선택하면 해당 장소의 발표와 시사점을 볼 수 있습니다.</p>
+      <label for="place-search">국가·도시 검색</label>
+      <input id="place-search" type="search" placeholder="미국, 동해, 광저우 등" autocomplete="off">
+      <div class="guide-list" id="guide-list"></div>
+    </aside>
+    <section class="map-shell" id="map-shell" aria-label="지역 탐색 지도">
+      <canvas id="map" aria-hidden="true"></canvas>
+      <div class="pins" id="pins"></div>
+      <div class="map-header">
+        <div class="region-buttons" id="regions" aria-label="지도 범위"></div>
+        <button class="motion" id="motion" type="button">회전 일시정지</button>
+      </div>
+      <div class="map-bottom">
+        <div><span class="place" id="map-label">세계 지도</span><span id="map-help">지구본을 드래그하거나 국가를 선택하세요</span></div>
+        <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener">지도 · Natural Earth</a>
+      </div>
+    </section>
+    <aside class="panel" id="map-detail" aria-label="선택한 지역 상세">
+      <div class="panel-top"><div class="eyebrow" id="panel-kicker">지역 탐색</div><h2 id="panel-title"></h2><p class="panel-summary" id="panel-summary"></p></div>
+      <div class="panel-content" id="panel-content"></div>
+    </aside>
+    <section class="report-view" id="report-view" aria-labelledby="view-heading" hidden>
+      <div class="view-top"><div><h2 id="view-heading"></h2><p class="under-title">2026년 11월호 전체</p></div>
+        <label>섹터 <select id="view-sector" aria-label="보고서 섹터"></select></label>
+      </div>
+      <div class="view-body" id="view-body"></div>
+    </section>
+  </div>
+  <section class="sector-overview" id="sector-overview" aria-labelledby="sector-overview-title" hidden>
+    <h2 id="sector-overview-title">분야별 핵심</h2><div id="sector-cards"></div>
+  </section>
+  <footer class="footer">지역 지도는 11월호 일부 이슈를 표시합니다. 상단 메뉴에서 11월호 전체 지표와 원문을 볼 수 있습니다.</footer>
+</main>
+<script type="module" src="edition.js?v=1"></script>
+</html>

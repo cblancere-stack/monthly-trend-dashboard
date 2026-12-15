@@ -1,0 +1,85 @@
+{
+  "US": {
+    "name": "미국",
+    "bounds": [
+      -99,
+      38.7,
+      116
+    ],
+    "lead": "자동차·배터리·AI",
+    "events": [
+      {
+        "id": "nov-n-elantra",
+        "point": [
+          -118.27,
+          34.04
+        ],
+        "city": "로스앤젤레스"
+      },
+      {
+        "id": "nov-n-sdi"
+      },
+      {
+        "id": "nov-n-gpt"
+      }
+    ]
+  },
+  "CN": {
+    "name": "중국",
+    "bounds": [
+      104.5,
+      35.1,
+      85
+    ],
+    "lead": "자동차·2차전지",
+    "events": [
+      {
+        "id": "nov-n-guangzhou",
+        "point": [
+          113.26,
+          23.13
+        ],
+        "city": "광저우"
+      },
+      {
+        "id": "nov-10-china-inventory"
+      },
+      {
+        "id": "nov-n-lithium"
+      }
+    ]
+  },
+  "KR": {
+    "name": "한국",
+    "bounds": [
+      127.7,
+      36.2,
+      11
+    ],
+    "lead": "경제·자동차·AI·2차전지",
+    "events": [
+      {
+        "id": "nov-n-dc",
+        "point": [
+          129.11,
+          37.52
+        ],
+        "city": "동해"
+      },
+      {
+        "id": "nov-n-sdienvironment",
+        "point": [
+          129.31,
+          35.54
+        ],
+        "city": "울산"
+      },
+      {
+        "id": "nov-p-rate"
+      },
+      {
+        "id": "nov-10-mobed"
+      }
+    ]
+  }
+}
