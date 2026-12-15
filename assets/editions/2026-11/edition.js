@@ -189,6 +189,7 @@ function start(report, data, archives) {
   function drawGuide() {
     const search = $('place-search');
     const isMap = view === "map";
+    $('guide-title').textContent = isMap ? "지역·도시 탐색" : "지역 탐색";
     $('place-search-label').textContent = isMap ? "지역·도시 검색" : "지역 검색";
     search.placeholder = isMap ? "인도, 안나타푸르 등" : "중국, 미국, 인도 등";
     const query = search.value.toLocaleLowerCase().trim();
@@ -471,7 +472,7 @@ function start(report, data, archives) {
     const scoped = sector ? bySector(available,sector) : available;
     const items = ids.flatMap(id=>scoped.filter(item=>item.id===id));
     if (sector || location) items.push(...scoped.filter(item=>!ids.includes(item.id)));
-    const buttons = items.slice(0,4).map(metric => {
+    const cells = items.slice(0,4).map(metric => {
       const countryRate = metric.id==="provided-m-4-6" && regionKey;
       const usRate = countryRate && regionKey==="US" ? metric.valueText.match(/미국\s+([^·]+)/)?.[1]?.trim() : null;
       const krRate = countryRate && regionKey==="KR" ? metric.valueText.match(/한국\s+([^·]+)/)?.[1]?.trim() : null;
@@ -481,12 +482,22 @@ function start(report, data, archives) {
       const el = button("kpi","",()=>showMetric(metric));
       el.setAttribute("aria-label", `${name} ${current} · 월별 변화 보기`);
       el.append(element("span","kpi-label",name),element("strong","kpi-value",current),element("small","",context));
-      return el;
+      const cell = element("div","kpi-cell");
+      cell.append(el);
+      const sources = recordSources(metric);
+      const source = (usRate && sources.find(item=>item.url.startsWith("https://www.federalreserve.gov/newsevents/pressreleases/"))) || sources[0];
+      if (source) {
+        const link = sourceLink(source);
+        link.classList.add("kpi-source");
+        link.title = link.textContent;
+        cell.append(link);
+      }
+      return cell;
     });
     const kpis = $('kpis');
-    kpis.dataset.columns = String(buttons.length);
-    kpis.hidden = !buttons.length;
-    kpis.replaceChildren(...buttons);
+    kpis.style.setProperty("--kpi-columns", String(cells.length));
+    kpis.hidden = !cells.length;
+    kpis.replaceChildren(...cells);
   }
   function drawPanel() {
     const content = $('panel-content');
@@ -572,7 +583,8 @@ function start(report, data, archives) {
     return detail;
   }
   $('load-status').hidden = true;
-  $('asof').textContent = (report.asOf??report.cutoff).replaceAll('-','.');
+  $('asof').dateTime = report.asOf??report.cutoff;
+  $('asof').textContent = $('asof').dateTime.replaceAll('-','.');
   $('month-judgment').textContent = report.headline;
   $('monthly-headline').hidden = !report.headline;
   $('view-heading').tabIndex = -1;
@@ -643,6 +655,14 @@ function start(report, data, archives) {
     }
   }
   $('motion').addEventListener('click',() => {auto = !auto;updateScreen();});
+  function zoomMap(factor) {
+    const target = flight?.to ?? camera;
+    const scale = Math.min(target.blend ? 4 : 2.1,Math.max(.7,target.scale * factor));
+    beginFlight(target.lon,target.lat,scale,target.blend,230);
+  }
+  $('zoom-in').addEventListener('click',()=>zoomMap(1.28));
+  $('zoom-out').addEventListener('click',()=>zoomMap(1 / 1.28));
+  $('map-reset').addEventListener('click',()=>selectMapRegion(null));
   const resize = new ResizeObserver(() => {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
@@ -698,8 +718,8 @@ function start(report, data, archives) {
     const sinLat = Math.sin(camera.lat*radians);
     const cosLat = Math.cos(camera.lat*radians);
     const middleX = width*.5;
-    const middleY = height*.54;
-    const radius = Math.min(width*.416,height*.392) * (1+blend*.31);
+    const middleY = height*.51;
+    const radius = Math.min(width*.432,height*.415) * (1+blend*.18) * (1+(camera.scale-1)*(1-blend));
     const flatScale = width / (mapRegion ? data.regions[mapRegion].bounds[2] : 116) * camera.scale;
     const flatLonScale = Math.max(.65,cosLat);
     function project(lon,lat) {
@@ -712,12 +732,12 @@ function start(report, data, archives) {
     ctx.clearRect(0,0,width,height);
     if (blend < 1) {
       const sphere = ctx.createRadialGradient(middleX-radius*.35,middleY-radius*.42,radius*.13,middleX,middleY,radius);
-      sphere.addColorStop(0,'#2f6681');sphere.addColorStop(.73,'#174260');sphere.addColorStop(1,'#0a2947');
+      sphere.addColorStop(0,'#e5eff3');sphere.addColorStop(.75,'#d2dfe6');sphere.addColorStop(1,'#b9cbd7');
       ctx.save();
       ctx.globalAlpha=1-blend;
       ctx.beginPath();ctx.arc(middleX,middleY,radius,0,Math.PI*2);
-      ctx.shadowColor='#6cc1f260';ctx.shadowBlur=30;ctx.fillStyle=sphere;ctx.fill();
-      ctx.shadowBlur=0;ctx.clip();
+      ctx.shadowColor='#7fa6bf5c';ctx.shadowBlur=25;ctx.fillStyle=sphere;ctx.fill();
+      ctx.shadowBlur=0;ctx.strokeStyle='#a9becb';ctx.lineWidth=.75;ctx.stroke();ctx.clip();
       for (let lat=-60;lat<=60;lat+=20) {
         ctx.beginPath();
         let drawing=false;
@@ -727,30 +747,38 @@ function start(report, data, archives) {
           if(drawing)ctx.lineTo(x,y);else ctx.moveTo(x,y);
           drawing=true;
         }
-        ctx.strokeStyle='#9bd1ef33';ctx.stroke();
+        ctx.strokeStyle='#96b0bf38';ctx.lineWidth=.55;ctx.stroke();
       }
-      for (const [code,polygons] of world) {
-        ctx.beginPath();
-        for (const polygon of polygons) for (const ring of polygon) {
-          const points=ring.map(([lon,lat])=>project(lon,lat));
-          const hidden=points.findIndex(p=>p[2]<0);
-          let drawing=false;
-          for(let i=0;i<=points.length;i++){
-            const p=points[((hidden<0?0:hidden)+i)%points.length];
-            if(p[2]<0){if(drawing)ctx.closePath();drawing=false;continue;}
-            if(drawing)ctx.lineTo(p[0],p[1]);else ctx.moveTo(p[0],p[1]);
-            drawing=true;
+      function globeLand(features, states) {
+        for (const [code,polygons] of features) {
+          ctx.beginPath();
+          for (const polygon of polygons) for (const ring of polygon) {
+            const points=ring.map(([lon,lat])=>project(lon,lat));
+            const hidden=points.findIndex(p=>p[2]<0);
+            let drawing=false;
+            for(let i=0;i<=points.length;i++){
+              const p=points[((hidden<0?0:hidden)+i)%points.length];
+              if(p[2]<0){if(drawing)ctx.closePath();drawing=false;continue;}
+              if(drawing)ctx.lineTo(p[0],p[1]);else ctx.moveTo(p[0],p[1]);
+              drawing=true;
+            }
+            if(drawing)ctx.closePath();
           }
-          if(drawing)ctx.closePath();
+          const emphasized = highlightedCountries.has(code);
+          ctx.fillStyle=states?'#dbe5ee':emphasized?'#b9cce0':'#f3f2ec';
+          ctx.strokeStyle=states?'#8fa6bc':emphasized?'#6f8fb0':'#b1bcb6';
+          ctx.lineWidth=.65;
+          ctx.fill('evenodd');
+          ctx.stroke();
         }
-        ctx.fillStyle=highlightedCountries.has(code)?'#80c2d5':'#aac5cf';
-        ctx.strokeStyle='#285269';ctx.lineWidth=.55;ctx.fill('evenodd');ctx.stroke();
       }
+      globeLand(world,false);
+      globeLand(data.states,true);
       ctx.restore();
     }
     if (blend > 0) {
       ctx.save();ctx.globalAlpha=blend;
-      ctx.fillStyle='#193c58';ctx.fillRect(0,0,width,height);
+      ctx.fillStyle='#d2dfe6';ctx.fillRect(0,0,width,height);
       function paths(features,isState) {
         for (const [code,polygons] of features) {
           ctx.beginPath();
@@ -761,8 +789,9 @@ function start(report, data, archives) {
             for (const [i,p] of points.entries()) i===0?ctx.moveTo(...p):ctx.lineTo(...p);
             ctx.closePath();
           }
-          ctx.fillStyle=isState?'#457b93':data.regions[mapRegion]?.countries.includes(code)?'#4e8aa2':'#2a5870';
-          ctx.lineWidth=isState?.9:1.15;ctx.strokeStyle='#163b55';ctx.fill('evenodd');ctx.stroke();
+          const selected = data.regions[mapRegion]?.countries.includes(code);
+          ctx.fillStyle=isState?'#dbe5ee':selected?'#b9cce0':'#f3f2ec';
+          ctx.lineWidth=isState?.85:1.03;ctx.strokeStyle=isState?'#8fa6bc':selected?'#6f8fb0':'#aebbb6';ctx.fill('evenodd');ctx.stroke();
         }
       }
       paths(world,false);
@@ -771,16 +800,17 @@ function start(report, data, archives) {
     }
     for (const [key,pin] of flags) {
       const [x,y,z]=project(...data.regions[key].bounds);
-      pin.hidden = Boolean(data.regions[region]?.bounds) || blend>.25 || z<.19;
+      pin.hidden = Boolean(data.regions[region]?.bounds) || blend>.25 || z<.19 || !pinFits(x,y);
       position(pin,x,y);
     }
     for (const [id,{pin,key,issue}] of eventsPins) {
       const [x,y]=flat(...issue.point);
-      pin.hidden=region!==key || (sector && issue.category!==sector) || blend<.74 || x<16 || y<46 || x>width-68 || y>height-46;
+      pin.hidden=region!==key || (sector && issue.category!==sector) || blend<.74 || !pinFits(x,y);
       pin.setAttribute('aria-pressed',String(currentEvent===id));
       position(pin,x,y);
     }
   }
+  function pinFits(x,y) { return x>=14 && y>=56 && x<=width-75 && y<=height-48; }
   function position(el,x,y){
     el.style.left=Math.round(x)+'px';
     el.style.top=Math.round(y)+'px';
