@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="2026년 11월 월간 산업 동향보고서 개편판. 지역 지도, 대표지표 추이, 뉴스 및 정책.">
 <title>2026년 11월 산업 동향보고서 · 개편판</title>
-<link rel="stylesheet" href="edition.css?v=3">
+<link rel="stylesheet" href="edition.css?v=4">
 <header class="head">
   <div class="brand"><span class="brand-mark" aria-hidden="true">M</span>월간 산업 동향보고서</div>
   <nav class="top-menu" id="top-menu" aria-label="보고서 메뉴"></nav>
@@ -22,7 +22,8 @@
   <div class="workspace">
     <aside class="guide" aria-labelledby="guide-title">
       <h2 id="guide-title">지역·도시 탐색</h2>
-      <label for="place-search">지역·도시 검색</label>
+      <button class="guide-world" id="guide-world" type="button" aria-pressed="true">세계 <small>전체 보기</small></button>
+      <label for="place-search" id="place-search-label">지역·도시 검색</label>
       <input id="place-search" type="search" placeholder="인도, 안나타푸르 등" autocomplete="off">
       <div class="guide-list" id="guide-list"></div>
     </aside>
@@ -55,5 +56,5 @@
   </section>
   <footer class="footer">도시 핀은 발표나 사건의 위치가 명시된 경우 표시합니다. 여러 지역에 관련된 이슈는 각 지역에서 볼 수 있습니다.</footer>
 </main>
-<script type="module" src="edition.js?v=3"></script>
+<script type="module" src="edition.js?v=4"></script>
 </html>
