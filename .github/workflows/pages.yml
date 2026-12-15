@@ -11,6 +11,8 @@ permissions:
 concurrency:
   group: pages
   cancel-in-progress: false
+env:
+  PAGES_ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -34,8 +36,43 @@ jobs:
           rm -f public/data/provided-report.json public/data/provided-overview.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
+        id: upload
         with:
+          name: ${{ env.PAGES_ARTIFACT_NAME }}
           path: public
+      - name: Wait for the Pages artifact to be listed
+        env:
+          PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import time
+          import urllib.error
+          import urllib.request
+
+          api = os.environ["GITHUB_API_URL"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          run_id = os.environ["GITHUB_RUN_ID"]
+          artifact_id = int(os.environ["PAGES_ARTIFACT_ID"])
+          name = os.environ["PAGES_ARTIFACT_NAME"]
+          url = f"{api}/repos/{repo}/actions/runs/{run_id}/artifacts?name={name}"
+          request = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json", "Cache-Control": "no-cache"})
+          for attempt in range(7):
+              try:
+                  with urllib.request.urlopen(request, timeout=4) as response:
+                      artifacts = json.load(response)["artifacts"]
+                  if any(artifact["id"] == artifact_id for artifact in artifacts):
+                      break
+              except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+                  pass
+              if attempt < 6:
+                  time.sleep(4)
+          else:
+              raise SystemExit("The uploaded Pages artifact did not become visible in the run.")
+          PY
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
