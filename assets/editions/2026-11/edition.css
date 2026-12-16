@@ -370,9 +370,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .site-pin:hover .factory-icon, .site-pin[aria-pressed=true] .factory-icon { box-shadow: 0 0 0 2px var(--site-color, var(--navy)); }
 .site-pin-label {
   position: absolute;
-  top: 50%;
-  left: calc(100% + 3px);
-  transform: translateY(-50%);
+  top: var(--label-top, 3px);
+  left: var(--label-left, 29px);
+  width: max-content;
   visibility: hidden;
   padding: .12rem .3rem;
   border: 1px solid #cbd6dd;
@@ -384,7 +384,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   font-weight: 680;
 }
 .site-pin-label.shown { visibility: visible; }
-.site-pin-label.on-left { right: calc(100% + 3px); left: auto; }
+.site-pin:hover .site-pin-label, .site-pin:focus-visible .site-pin-label { visibility: visible; }
 .site-pin[aria-pressed=true] .site-pin-label { border-color: var(--site-color, var(--navy)); }
 
 .panel { border-left: 1px solid var(--line); }
@@ -456,7 +456,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .site-facts { padding: .5rem .65rem; background: var(--soft); border-radius: .35rem; font-size: .9rem; line-height: 1.55; }
 .site-facts p { overflow-wrap: anywhere; }
 .site-address-link { display: inline-block; margin-top: .3rem; font-size: .84rem; }
-.site-operator { margin: .56rem .55rem 0; color: var(--muted); font-size: .81rem; }
+.site-operator { display: flex; align-items: baseline; justify-content: space-between; gap: .35rem; margin: .56rem .55rem 0; color: var(--muted); font-size: .81rem; }
+.site-operator small { font-size: inherit; font-weight: 500; }
 .site-entry { grid-template-columns: auto minmax(0, 1fr); column-gap: .45rem; }
 .site-entry .factory-icon { grid-row: span 2; align-self: center; }
 .issue-detail { margin: .22rem; padding: .12rem .5rem .35rem; border-left: 2px solid #9bb1c5; }

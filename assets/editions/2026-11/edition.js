@@ -17,6 +17,13 @@ const worldView = {lon:158,lat:39,scale:1};
 const regionZoom = 1.75;
 const worldZoom = 1.38;
 const maxZoom = 32;
+const siteLabelZoom = 2.25;
+const siteMarkerOffsets = [[0,0]];
+for (const distance of [30,60,90,120,150]) {
+  const diagonal = Math.round(distance/Math.sqrt(2));
+  siteMarkerOffsets.push([0,-distance],[distance,0],[0,distance],[-distance,0],
+    [diagonal,-diagonal],[diagonal,diagonal],[-diagonal,diagonal],[-diagonal,-diagonal]);
+}
 const featureMetrics = ["provided-m-6-17","focus-us-vehicles","focus-in-pv","provided-m-4-2"];
 
 function regionData(locations, report) {
@@ -47,7 +54,7 @@ async function initialize() {
     readJson("map-labels.json?v=1"),
     readJson("map-admin.json?v=1"),
     readJson("hkmc-sites.json?v=2"),
-    readJson("yongsan-sites.json?v=1"),
+    readJson("yongsan-sites.json?v=2"),
   ]);
   if (canonical.month!=="2026-11" || regional.month!==canonical.month || regional.asOf>canonical.asOf) {
     throw new Error("11월호 기준일 불일치");
@@ -644,7 +651,10 @@ function start(report, data, archives) {
       list.append(summary);
       if (group==='yongsan') {
         for (const operator of new Set(sites.map(site=>site.operator))) {
-          list.append(element('h4','site-operator',operator),siteList(sites.filter(site=>site.operator===operator)));
+          const locations = sites.filter(site=>site.operator===operator);
+          const operatorHeading = element('h4','site-operator');
+          operatorHeading.append(element('span','',operator),element('small','',locations.length+'곳'));
+          list.append(operatorHeading,siteList(locations));
         }
       } else {
         list.append(siteList(sites));
@@ -1089,33 +1099,80 @@ function start(report, data, archives) {
     const countryMarkerCount = occupied.length;
     const visibleSites = [];
     const overlaps = (box,other)=>box[0]<other[2] && box[2]>other[0] && box[1]<other[3] && box[3]>other[1];
+    const siteFootprint = (x,y)=>[x-14,y-14,x+14,y+14];
+    const detailedSites = camera.scale >= siteLabelZoom;
     const orderedSites = selectedSite ? [selectedSite,...data.sites.filter(site=>site!==selectedSite)] : data.sites;
     for (const site of orderedSites) {
       const {pin,label} = sitePins.get(site);
       const [x,y,depth] = project(...site.point);
       const isSelected = site===selectedSite;
-      const footprint = [x-13,y-13,x+13,y+13];
-      const overlapsRegion = camera.scale < 2.25 && occupied.some(other=>overlaps(footprint,other));
-      const visible = visibleSiteGroups.has(site.group) && depth>=.16 && x>15 && x<width-15 && y>64 && y<height-48
-        && (isSelected || (!overlapsRegion && !visibleSites.some(other=>Math.hypot(x-other.x,y-other.y)<24)));
       pin.setAttribute('aria-pressed',String(isSelected));
-      pin.hidden = !visible;
-      if (!visible) continue;
-      position(pin,x,y);
-      occupied.push(footprint);
-      visibleSites.push({label,x,y});
+      if (!visibleSiteGroups.has(site.group) || depth<.16 || x<=15 || x>=width-15 || y<=64 || y>=height-48) {
+        pin.hidden = true;
+        continue;
+      }
+      const offsets = detailedSites ? siteMarkerOffsets : [siteMarkerOffsets[0]];
+      const offset = offsets.find(([dx,dy])=>{
+        const left = x+dx;
+        const top = y+dy;
+        return left>15 && left<width-15 && top>64 && top<height-48
+          && !occupied.some(other=>overlaps(siteFootprint(left,top),other));
+      });
+      pin.hidden = !offset;
+      if (!offset) continue;
+      const [dx,dy] = offset;
+      const left = x+dx;
+      const top = y+dy;
+      if (dx || dy) {
+        ctx.beginPath();
+        ctx.moveTo(x,y);
+        ctx.lineTo(left,top);
+        ctx.lineWidth = 1.1;
+        ctx.strokeStyle = site.group==='yongsan' ? '#994e29' : '#526e89';
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x,y,2.1,0,2*Math.PI);
+        ctx.fillStyle = ctx.strokeStyle;
+        ctx.fill();
+      }
+      position(pin,left,top);
+      occupied.push(siteFootprint(left,top));
+      visibleSites.push({site,label,x:left,y:top});
     }
-    for (const {label,x,y} of visibleSites) {
-      if (camera.scale < 2.25) {
+    for (const {site,label,x,y} of visibleSites) {
+      if (!detailedSites) {
         label.classList.remove('shown');
         continue;
       }
       const labelWidth = label.offsetWidth;
-      const box = [[x+16,y-10,x+16+labelWidth,y+10],[x-16-labelWidth,y-10,x-16,y+10]];
-      const side = box.findIndex(bounds=>bounds[0]>8 && bounds[2]<width-8 && !occupied.some(other=>overlaps(bounds,other)));
-      label.classList.toggle('shown',side!==-1);
-      label.classList.toggle('on-left',side===1);
-      if (side!==-1) occupied.push(box[side]);
+      const labelHeight = label.offsetHeight;
+      const left = x-labelWidth/2;
+      const top = y-labelHeight/2;
+      const positions = [];
+      for (const gap of [16,44,72]) {
+        for (const shift of [0,18,-18,36,-36,54,-54]) {
+          positions.push([x+gap,top+shift],[x-gap-labelWidth,top+shift],
+            [left+shift,y-gap-labelHeight],[left+shift,y+gap]);
+        }
+      }
+      const box = positions.map(([px,py])=>[px,py,px+labelWidth,py+labelHeight]);
+      const fit = box.find(bounds=>bounds[0]>8 && bounds[2]<width-8 && bounds[1]>64 && bounds[3]<height-35
+        && !occupied.some(other=>overlaps(bounds,other)));
+      label.classList.toggle('shown',Boolean(fit));
+      label.style.setProperty('--label-left',((fit?.[0] ?? x+16)-x+13)+'px');
+      label.style.setProperty('--label-top',((fit?.[1] ?? top)-y+13)+'px');
+      if (!fit) continue;
+      occupied.push(fit);
+      const endX = Math.max(fit[0], Math.min(x,fit[2]));
+      const endY = Math.max(fit[1], Math.min(y,fit[3]));
+      if (Math.hypot(endX-x,endY-y)>23) {
+        ctx.beginPath();
+        ctx.moveTo(x,y);
+        ctx.lineTo(endX,endY);
+        ctx.lineWidth = .8;
+        ctx.strokeStyle = site.group==='yongsan' ? '#994e29' : '#526e89';
+        ctx.stroke();
+      }
     }
 
     const factoryAreas = occupied.slice(countryMarkerCount);
