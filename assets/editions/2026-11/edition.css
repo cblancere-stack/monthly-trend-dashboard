@@ -169,6 +169,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .guide, .panel { display: flex; flex-direction: column; min-width: 0; height: var(--map-height); background: white; }
 .guide { border-right: 1px solid var(--line); padding: .88rem .65rem .65rem; }
+.guide-toggle { display: none; }
+#guide-controls { display: contents; }
 .guide h2 { padding: 0 .2rem; font-size: .97rem; font-weight: 720; }
 .guide p { padding: .25rem; color: var(--muted); font-size: .88rem; }
 .guide-world {
@@ -656,10 +658,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .sector-nav { padding-inline: .54rem; }
   .workspace { grid-template-columns: minmax(0, 1fr); --map-height: clamp(350px, 58svh, 500px); }
   .panel { height: auto; border-left: 0; border-top: 1px solid var(--line); }
-  .panel-content { max-height: 29rem; }
+  .guide h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .guide-toggle { display: block; min-height: 44px; padding: .45rem .65rem; text-align: left; background: white; color: var(--navy); border: 1px solid var(--line); border-radius: .35rem; }
+  .guide-toggle::after { content: "+"; float: right; }
+  .guide-toggle[aria-expanded=true]::after { content: "−"; }
+  .guide-toggle[aria-expanded=false] + #guide-controls { display: none; }
+  .guide-toggle[aria-expanded=true] { margin-bottom: .55rem; }
+  .panel-content { overflow: visible; }
   .map-header { left: .5rem; top: .53rem; right: 3.35rem; }
   .map-tools { right: .5rem; top: .53rem; }
-  .map-tools button { width: 2.2rem; height: 2.2rem; }
+  .map-tools button { width: 44px; height: 44px; }
   .region-buttons button, .motion { padding: .42rem .47rem; font-size: .81rem; }
   .map-bottom { inset: auto .5rem .52rem; align-items: start; }
   .map-bottom > * { padding: .28rem .35rem; font-size: .71rem; }
@@ -674,5 +682,5 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 405px) {
   .issue-month { font-size: .72rem; padding-inline: .3rem; }
   .head-meta a { padding-inline: .33rem; font-size: .74rem; }
-  .map-bottom > div > span:not(.place) { display: none; }
+  #map-help { display: block; }
 }

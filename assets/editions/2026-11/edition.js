@@ -103,6 +103,8 @@ function start(report, data, archives) {
   let camera = {...worldView};
   let flight = null;
   let drag = null;
+  const touches = new Map();
+  let pinch = null;
   let needsPaint = true;
   let view = 'map';
   let sector = "";
@@ -203,6 +205,10 @@ function start(report, data, archives) {
   }
   function updateMapHelp() {
     const help = $('map-help');
+    if (matchMedia('(pointer: coarse)').matches) {
+      help.textContent = '두 손가락으로 확대·축소';
+      return;
+    }
     const text = region==='KR' && visibleSiteGroups.has('yongsan') && camera.scale<domesticSiteDetailZoom
       ? '확대하면 용산그룹 전체 거점 표시'
       : selectedSite || data.regions[region]?.bounds
@@ -890,6 +896,10 @@ function start(report, data, archives) {
       updateScreen();
     });
   }
+  $('guide-toggle').addEventListener('click', event => {
+    const toggle = event.currentTarget;
+    toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded') === 'false'));
+  });
   $('motion').addEventListener('click',() => {auto = !auto;updateScreen();});
   function updateMapFocus(scale, candidate) {
     if (scale <= worldZoom) {
@@ -943,13 +953,35 @@ function start(report, data, archives) {
     needsPaint = true;
   });
   resize.observe(canvas);
-  canvas.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || !event.isPrimary) return;
-    const bounds = canvas.getBoundingClientRect();
-    const x = event.clientX - bounds.left;
-    const y = event.clientY - bounds.top;
+  function beginDrag(pointerId, x, y) {
     const anchor = globeProjection(camera,width,height).unproject(x,y);
-    drag = {x,y,anchor,bounds,pointerId:event.pointerId};
+    drag = {x,y,anchor,pointerId};
+  }
+  function pinchGeometry() {
+    const [a,b] = touches.values();
+    return {
+      x: (a.x + b.x) / 2,
+      y: (a.y + b.y) / 2,
+      distance: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+    };
+  }
+  function canvasPoint(event) {
+    const bounds = canvas.getBoundingClientRect();
+    return {x:event.clientX - bounds.left,y:event.clientY - bounds.top};
+  }
+  canvas.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || (event.pointerType !== 'touch' && !event.isPrimary)) return;
+    if (touches.size >= 2) return;
+    const point = canvasPoint(event);
+    if (event.pointerType === 'touch') touches.set(event.pointerId,point);
+    if (touches.size === 2) {
+      const {x,y,distance} = pinchGeometry();
+      const anchor = globeProjection(camera,width,height).unproject(x,y);
+      pinch = {anchor,distance,scale:camera.scale};
+      drag = null;
+    } else {
+      beginDrag(event.pointerId,point.x,point.y);
+    }
     auto = false;
     flight = null;
     canvas.setPointerCapture(event.pointerId);
@@ -957,9 +989,18 @@ function start(report, data, archives) {
     $('motion').textContent = '회전 시작';
   });
   canvas.addEventListener('pointermove', event => {
+    const {x,y} = canvasPoint(event);
+    if (touches.has(event.pointerId)) touches.set(event.pointerId,{x,y});
+    if (pinch && touches.has(event.pointerId)) {
+      const center = pinchGeometry();
+      const scale = Math.min(maxZoom,Math.max(.72,pinch.scale * center.distance / pinch.distance));
+      const next = {...camera,scale};
+      camera = pinch.anchor ? centerOnAnchor(next,width,height,pinch.anchor,center.x,center.y) : next;
+      needsPaint = true;
+      updateMapFocus(scale,(pinch.anchor && regionAt(pinch.anchor)) ?? regionAt([camera.lon,camera.lat]));
+      return;
+    }
     if (drag?.pointerId !== event.pointerId) return;
-    const x = event.clientX - drag.bounds.left;
-    const y = event.clientY - drag.bounds.top;
     const next = drag.anchor && centerOnAnchor(camera,width,height,drag.anchor,x,y);
     if (next && next !== camera) {
       camera = next;
@@ -976,6 +1017,13 @@ function start(report, data, archives) {
   });
   for (const type of ['pointerup','pointercancel','lostpointercapture']) {
     canvas.addEventListener(type, event => {
+      const endedTouch = touches.delete(event.pointerId);
+      if (endedTouch && pinch) {
+        pinch = null;
+        const [[id, point]] = touches;
+        beginDrag(id,point.x,point.y);
+        return;
+      }
       if (drag?.pointerId !== event.pointerId) return;
       drag = null;
       canvas.classList.remove('dragging');
@@ -994,7 +1042,7 @@ function start(report, data, archives) {
         flight=null;
         camera.lon=wrapLongitude(camera.lon);
       }
-    } else if (camera.scale <= worldZoom && !drag && auto && view === 'map') {
+    } else if (camera.scale <= worldZoom && !drag && !pinch && auto && view === 'map') {
       camera.lon = wrapLongitude(camera.lon + .0015 * dt);
       needsPaint = true;
     }

@@ -6,7 +6,7 @@
 <title>2026년 11월 산업 동향보고서 · 개편판</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="edition.css?v=13">
+<link rel="stylesheet" href="edition.css?v=15">
 <header class="head">
   <div class="brand">
     <span class="brand-mark" aria-hidden="true"><span></span></span>
@@ -24,10 +24,13 @@
   <div class="workspace">
     <aside class="guide" aria-labelledby="guide-title">
       <h2 id="guide-title">지역·도시 탐색</h2>
+      <button class="guide-toggle" id="guide-toggle" type="button" aria-expanded="false" aria-controls="guide-controls">지역·도시 검색</button>
+      <div id="guide-controls">
       <button class="guide-world" id="guide-world" type="button" aria-pressed="true">세계 <small>전체 보기</small></button>
       <label for="place-search" id="place-search-label">지역·도시 검색</label>
       <input id="place-search" type="search" placeholder="인도, 안나타푸르 등" autocomplete="off">
       <div class="guide-list" id="guide-list"></div>
+      </div>
     </aside>
     <section class="map-shell" id="map-shell" aria-label="지역 탐색 지도">
       <canvas id="map" aria-hidden="true"></canvas>
@@ -74,5 +77,5 @@
   </section>
   <footer class="footer">도시 핀은 발표나 사건의 위치가 명시된 경우 표시합니다. 여러 지역에 관련된 이슈는 각 지역에서 볼 수 있습니다.</footer>
 </main>
-<script type="module" src="edition.js?v=14"></script>
+<script type="module" src="edition.js?v=15"></script>
 </html>
