@@ -1,0 +1,632 @@
+[
+  {
+    "id": "ys-in-chennai",
+    "operator": "㈜용산",
+    "region": "IN",
+    "country": "인도",
+    "title": "첸나이공장",
+    "label": "용산 첸나이",
+    "place": "타밀나두주 티루발루르 첸나이권",
+    "address": "3X26+677, Papparambakkam, Tamil Nadu 602025, India",
+    "type": "factory",
+    "kind": "부품 공장",
+    "point": [
+      79.960671875,
+      13.0505375
+    ],
+    "precision": "플러스 코드 7J5X3X26+677 중심",
+    "sources": [
+      {
+        "name": "용산 사업장 안내",
+        "url": "https://home.yong-san.com/ko/contact-us/"
+      },
+      {
+        "name": "첸나이 공장 플러스 코드 주소 대조",
+        "url": "https://www.bharatibiz.com/en/yongsan-automotive-india-ltd-07397-249-061"
+      },
+      {
+        "name": "플러스 코드 위치 환산 기준",
+        "url": "https://github.com/google/open-location-code/blob/main/Documentation/Specification/specification.md"
+      }
+    ],
+    "mapQuery": "7J5X3X26+677"
+  },
+  {
+    "id": "ys-in-pune",
+    "operator": "㈜용산",
+    "region": "IN",
+    "country": "인도",
+    "title": "푸네공장",
+    "label": "용산 푸네",
+    "place": "마하라슈트라주 케드 푸네권",
+    "address": "RXMW+2HQ, Kanhersar, Maharashtra 410505, India",
+    "type": "factory",
+    "kind": "부품 공장",
+    "point": [
+      73.996484375,
+      18.8325875
+    ],
+    "precision": "플러스 코드 7JCMRXMW+2HQ 중심",
+    "sources": [
+      {
+        "name": "용산 사업장 안내",
+        "url": "https://home.yong-san.com/ko/contact-us/"
+      },
+      {
+        "name": "푸네 공장 사업장 등록 주소 대조",
+        "url": "https://gst.jamku.app/gstin/27AAACY2879A1ZB"
+      },
+      {
+        "name": "플러스 코드 위치 환산 기준",
+        "url": "https://github.com/google/open-location-code/blob/main/Documentation/Specification/specification.md"
+      }
+    ],
+    "mapQuery": "7JCMRXMW+2HQ"
+  },
+  {
+    "id": "ys-us-opelika",
+    "operator": "㈜용산",
+    "region": "US",
+    "country": "미국",
+    "title": "오펠리카공장",
+    "label": "용산 오펠리카",
+    "place": "앨라배마주 리 카운티 오펠리카",
+    "address": "1100 Jeter Ave, Opelika, AL 36801, USA",
+    "type": "factory",
+    "kind": "부품 공장",
+    "point": [
+      -85.354164,
+      32.656118
+    ],
+    "precision": "주소 단위 좌표",
+    "sources": [
+      {
+        "name": "용산 사업장 안내",
+        "url": "https://home.yong-san.com/ko/contact-us/"
+      },
+      {
+        "name": "미국 인구조사국 주소 좌표",
+        "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1100+Jeter+Ave%2C+Opelika%2C+AL+36801&benchmark=Public_AR_Current&format=json"
+      }
+    ]
+  },
+  {
+    "id": "ys-us-jackson",
+    "operator": "㈜용산",
+    "region": "US",
+    "country": "미국",
+    "title": "잭슨공장",
+    "label": "용산 잭슨",
+    "place": "조지아주 버츠 카운티 잭슨",
+    "address": "601 Logistics Pkwy, Jackson, GA 30233, USA",
+    "type": "factory",
+    "kind": "부품 공장",
+    "point": [
+      -84.09714,
+      33.2745
+    ],
+    "precision": "주소 단위 좌표",
+    "sources": [
+      {
+        "name": "용산 사업장 안내",
+        "url": "https://home.yong-san.com/ko/contact-us/"
+      },
+      {
+        "name": "미국 버츠 카운티 주소 좌표",
+        "url": "https://wfs.schneidercorp.com/arcgis/rest/services/ButtsCountyGA_WFS/MapServer/1/query?where=St_Name%3D%27LOGISTICS%27+AND+Add_Number%3D601&outFields=Add_Number%2CSt_Name%2CPost_Comm%2CPost_Code&outSR=4326&f=pjson"
+      }
+    ]
+  },
+  {
+    "id": "ys-cn-beijing",
+    "operator": "㈜용산",
+    "region": "CN",
+    "country": "중국",
+    "title": "북경공장",
+    "label": "용산 북경",
+    "place": "베이징시 순이구 베이샤오잉진",
+    "address": "Beijing Zhu Long Shan Automotive Fittings Co., Ltd., Hongda Industry Area, Beixiaoying Town, Shunyi District, Beijing, China",
+    "type": "factory",
+    "kind": "부품 공장",
+    "point": [
+      116.731,
+      40.203
+    ],
+    "precision": "북경 베이샤오잉진 등록 주소 일대 · 근사 위치",
+    "sources": [
+      {
+        "name": "용산 사업장 안내",
+        "url": "https://home.yong-san.com/ko/contact-us/"
+      },
+      {
+        "name": "북경 현지 법인 등록 주소 대조",
+        "url": "https://www.waiqicha.com/ds/d_1180716000113163178.html"
+      },
+      {
+        "name": "동일 번지 지도 위치",
+        "url": "https://huodong.com/venue/detail/nuwudy"
+      }
+    ],
+    "mapQuery": "北京市顺义区北小营镇南大街3号"
+  },
+  {
+    "id": "ys-cn-yancheng",
+    "operator": "㈜용산",
+    "region": "CN",
+    "country": "중국",
+    "title": "염성공장",
+    "label": "용산 염성",
+    "place": "장쑤성 옌청 경제기술개발구",
+    "address": "Jiangsu Yongsan Automotive Fittings Co., Ltd., Hangshan Road, Yancheng City, Jiangsu, China",
+    "type": "factory",
+    "kind": "부품 공장",
+    "point": [
+      120.235,
+      33.355
+    ],
+    "precision": "황산남로 등록 주소 인근 · 근사 위치",
+    "sources": [
+      {
+        "name": "용산 사업장 안내",
+        "url": "https://home.yong-san.com/ko/contact-us/"
+      },
+      {
+        "name": "옌청 경제기술개발구 · 회사 소개",
+        "url": "https://kfq.yancheng.gov.cn/art/2019/1/10/art_20317_2747927.html"
+      },
+      {
+        "name": "옌청 현지 법인 등록 주소 대조",
+        "url": "https://www.cnverify.com/company/Jiangsu-Yongsan-Aotomotive-Fittings-Co-Ltd"
+      },
+      {
+        "name": "옌청 경제기술개발구 · 인근 필지 좌표",
+        "url": "https://kfq.yancheng.gov.cn/module/download/downfile.jsp?classid=0&filename=ab9c9d9015ea4d8abcbbb91f03c8e222.pdf#page=3"
+      }
+    ],
+    "mapQuery": "江苏省盐城市经济技术开发区黄山南路22号"
+  },
+  {
+    "id": "ys-cn-cangzhou",
+    "operator": "㈜용산",
+    "region": "CN",
+    "country": "중국",
+    "title": "창주공장",
+    "label": "용산 창주",
+    "place": "허베이성 창저우 경제개발구",
+    "address": "중국 허베이성 창저우 경제개발구 동해로 종합과학기술원 3단지 9층 903–904호",
+    "type": "factory",
+    "kind": "부품 공장",
+    "point": [
+      116.945,
+      38.283
+    ],
+    "precision": "창저우 동해로 산업단지 · 근사 위치",
+    "sources": [
+      {
+        "name": "용산 사업장 안내",
+        "url": "https://home.yong-san.com/ko/contact-us/"
+      },
+      {
+        "name": "창주 산업단지 위치 안내",
+        "url": "https://y.qianzhan.com/yuanqu/item/db977ce1017eb724.html"
+      },
+      {
+        "name": "동해로 산업단지 주소 대조",
+        "url": "https://www.banchangyi.com/parks/cangzhou-yuanqu-5120"
+      }
+    ],
+    "mapQuery": "沧州经济开发区东海路20号 靖烨科技园"
+  },
+  {
+    "id": "ys-kr-ulsan",
+    "operator": "㈜용산",
+    "region": "KR",
+    "country": "한국",
+    "title": "울산공장",
+    "label": "용산 울산",
+    "place": "울산광역시 북구 연암동",
+    "address": "울산광역시 북구 무룡로 42",
+    "type": "factory",
+    "kind": "부품 공장",
+    "point": [
+      129.365057,
+      35.580816
+    ],
+    "precision": "주소 단위 좌표",
+    "sources": [
+      {
+        "name": "용산 사업장 안내",
+        "url": "https://home.yong-san.com/ko/contact-us/"
+      },
+      {
+        "name": "무룡로 42 좌표",
+        "url": "https://jusoga.com/b/3120012200104950003001547"
+      }
+    ]
+  },
+  {
+    "id": "ys-kr-iksan",
+    "operator": "㈜용산",
+    "region": "KR",
+    "country": "한국",
+    "title": "익산공장",
+    "label": "용산 익산",
+    "place": "전북특별자치도 익산시 용제동",
+    "address": "전북특별자치도 익산시 석암로1길 63-13",
+    "type": "factory",
+    "kind": "부품 공장",
+    "point": [
+      126.999002,
+      35.955788
+    ],
+    "precision": "주소 단위 좌표",
+    "sources": [
+      {
+        "name": "용산 사업장 안내",
+        "url": "https://home.yong-san.com/ko/contact-us/"
+      },
+      {
+        "name": "석암로1길 63-13 좌표",
+        "url": "https://rlh.purpleo.kr/article/7211"
+      }
+    ]
+  },
+  {
+    "id": "ys-kr-naengcheon",
+    "operator": "㈜용산",
+    "region": "KR",
+    "country": "한국",
+    "title": "냉천공장",
+    "label": "용산 냉천",
+    "place": "경상북도 경주시 외동읍 냉천리",
+    "address": "경상북도 경주시 외동읍 내외로 439",
+    "type": "factory",
+    "kind": "부품 공장",
+    "point": [
+      129.286283,
+      35.705129
+    ],
+    "precision": "주소 단위 좌표",
+    "sources": [
+      {
+        "name": "용산 사업장 안내",
+        "url": "https://home.yong-san.com/ko/contact-us/"
+      },
+      {
+        "name": "내외로 439 좌표",
+        "url": "https://fxr.purpleo.kr/article/16415"
+      }
+    ]
+  },
+  {
+    "id": "ys-kr-oedong",
+    "operator": "㈜용산",
+    "region": "KR",
+    "country": "한국",
+    "title": "경주외동공장",
+    "label": "용산 경주외동",
+    "place": "경상북도 경주시 외동읍 구어리",
+    "address": "경상북도 경주시 외동읍 구어공단길 4",
+    "type": "factory",
+    "kind": "부품 공장",
+    "point": [
+      129.318551,
+      35.701142
+    ],
+    "precision": "주소 단위 좌표",
+    "sources": [
+      {
+        "name": "용산 사업장 안내",
+        "url": "https://home.yong-san.com/ko/contact-us/"
+      },
+      {
+        "name": "구어공단길 4 도로명주소",
+        "url": "https://juso.app/b/lbh4xidlgyi6s4d0"
+      }
+    ]
+  },
+  {
+    "id": "ys-kr-dongtan",
+    "operator": "㈜용산",
+    "region": "KR",
+    "country": "한국",
+    "title": "동탄중앙연구소",
+    "label": "용산 동탄연구소",
+    "place": "경기도 화성시 동탄구 영천동",
+    "address": "경기도 화성시 동탄구 동탄대로23길 121, 우미뉴브 빌딩 18층",
+    "type": "research",
+    "kind": "연구소",
+    "point": [
+      127.096975,
+      37.210963
+    ],
+    "precision": "주소 단위 좌표",
+    "sources": [
+      {
+        "name": "용산 사업장 안내",
+        "url": "https://home.yong-san.com/ko/contact-us/"
+      },
+      {
+        "name": "우미뉴브 도로명주소 대조",
+        "url": "https://juso.app/b/it9cnqnw8tobqs5d"
+      }
+    ]
+  },
+  {
+    "id": "ys-kr-seoul",
+    "operator": "㈜용산",
+    "region": "KR",
+    "country": "한국",
+    "title": "서울사무소",
+    "label": "용산 서울",
+    "place": "서울특별시 강남구 역삼동",
+    "address": "서울특별시 강남구 역삼동 624-18",
+    "type": "office",
+    "kind": "사무소",
+    "point": [
+      127.030379,
+      37.503936
+    ],
+    "precision": "주소 단위 좌표",
+    "sources": [
+      {
+        "name": "용산 사업장 안내",
+        "url": "https://home.yong-san.com/ko/contact-us/"
+      },
+      {
+        "name": "역삼동 624-18 좌표",
+        "url": "https://findby.co.kr/details/06127-116804166341-st-652b050a8c641f9e38848724"
+      }
+    ]
+  },
+  {
+    "id": "ys-kr-asan",
+    "operator": "㈜용산",
+    "region": "KR",
+    "country": "한국",
+    "title": "아산사무소",
+    "label": "용산 아산",
+    "place": "충청남도 아산시 배방읍",
+    "address": "충청남도 아산시 배방읍 희망로46번길 45-25, 모닝타워 4·5층",
+    "type": "office",
+    "kind": "사무소",
+    "point": [
+      127.106965,
+      36.791141
+    ],
+    "precision": "주소 단위 좌표",
+    "sources": [
+      {
+        "name": "용산 사업장 안내",
+        "url": "https://home.yong-san.com/ko/contact-us/"
+      },
+      {
+        "name": "모닝타워 좌표",
+        "url": "https://findby.co.kr/details/31470-442004559837-st-652bef244e0223ae1802f795"
+      }
+    ]
+  },
+  {
+    "id": "ys-kr-cheonan",
+    "operator": "㈜용산",
+    "region": "KR",
+    "country": "한국",
+    "title": "천안사무소",
+    "label": "용산 천안",
+    "place": "충청남도 천안시 동남구 안서동",
+    "address": "충청남도 천안시 동남구 안서동 131",
+    "type": "office",
+    "kind": "사무소",
+    "point": [
+      127.187043,
+      36.832242
+    ],
+    "precision": "주소 단위 좌표",
+    "sources": [
+      {
+        "name": "용산 사업장 안내",
+        "url": "https://home.yong-san.com/ko/contact-us/"
+      }
+    ]
+  },
+  {
+    "id": "ysp-kr-yeonsan",
+    "operator": "㈜와이에스피",
+    "region": "KR",
+    "country": "한국",
+    "title": "평동산단지점",
+    "label": "와이에스피 평동",
+    "place": "전남광주통합특별시 광산구 연산동",
+    "address": "전남광주통합특별시 광산구 평동산단10번로 19 (연산동 1309)",
+    "type": "factory",
+    "kind": "KD 사업장",
+    "point": [
+      126.75343,
+      35.106426
+    ],
+    "precision": "주소 단위 좌표",
+    "sources": [
+      {
+        "name": "와이에스피 사업장 안내",
+        "url": "https://iysp.co.kr/"
+      },
+      {
+        "name": "연산동 1309 좌표",
+        "url": "https://findby.co.kr/details/62466-123303351944-st-6a4c278967acb17848c6057e"
+      }
+    ]
+  },
+  {
+    "id": "ysp-kr-woljeon",
+    "operator": "㈜와이에스피",
+    "region": "KR",
+    "country": "한국",
+    "title": "월전동지점 공장",
+    "label": "와이에스피 월전",
+    "place": "전남광주통합특별시 광산구 월전동",
+    "address": "전남광주통합특별시 광산구 평동산단로 165",
+    "type": "factory",
+    "kind": "부품 공장",
+    "point": [
+      126.76745,
+      35.121057
+    ],
+    "precision": "주소 단위 좌표",
+    "sources": [
+      {
+        "name": "와이에스피 사업장 안내",
+        "url": "https://iysp.co.kr/"
+      },
+      {
+        "name": "월전동 사업장 등록 주소",
+        "url": "https://bizno.net/article/4058510073"
+      }
+    ]
+  },
+  {
+    "id": "ysp-kr-asan",
+    "operator": "㈜와이에스피",
+    "region": "KR",
+    "country": "한국",
+    "title": "아산 사업장",
+    "label": "와이에스피 아산",
+    "place": "충청남도 아산시 음봉면",
+    "address": "충청남도 아산시 음봉면 아산밸리로388번길 186",
+    "type": "factory",
+    "kind": "KD 사업장",
+    "point": [
+      127.06157,
+      36.899307
+    ],
+    "precision": "주소 단위 좌표",
+    "sources": [
+      {
+        "name": "와이에스피 사업장 안내",
+        "url": "https://iysp.co.kr/"
+      }
+    ]
+  },
+  {
+    "id": "ysp-kr-ulsan",
+    "operator": "㈜와이에스피",
+    "region": "KR",
+    "country": "한국",
+    "title": "울산 사업장",
+    "label": "와이에스피 울산",
+    "place": "울산광역시 북구 매곡동",
+    "address": "울산광역시 북구 매곡산업6길 24",
+    "type": "factory",
+    "kind": "사업장",
+    "point": [
+      129.368341,
+      35.639412
+    ],
+    "precision": "주소 단위 좌표",
+    "sources": [
+      {
+        "name": "와이에스피 울산 사업장 주소 대조",
+        "url": "https://rlh.purpleo.kr/article/8870"
+      }
+    ]
+  },
+  {
+    "id": "yse-kr-cheongju",
+    "operator": "㈜와이에스피전자",
+    "region": "KR",
+    "country": "한국",
+    "title": "와이에스피전자 청주공장",
+    "label": "와이에스피전자 청주",
+    "place": "충청북도 청주시 흥덕구 송정동",
+    "address": "충청북도 청주시 흥덕구 백봉로 60",
+    "type": "factory",
+    "kind": "부품 공장",
+    "point": [
+      127.44185,
+      36.648893
+    ],
+    "precision": "주소 단위 좌표",
+    "sources": [
+      {
+        "name": "와이에스피전자 청주공장 주소",
+        "url": "https://pairfacto.com/factories/f575312c-%EC%99%80%EC%9D%B4%EC%97%90%EC%8A%A4%ED%94%BC%EC%A0%84%EC%9E%90-%EC%B2%AD%EC%A3%BC%EA%B3%B5%EC%9E%A5"
+      },
+      {
+        "name": "백봉로 60 주소 좌표",
+        "url": "https://orn.purpleo.kr/article/194"
+      }
+    ]
+  },
+  {
+    "id": "anp-kr-incheon",
+    "operator": "㈜에이엔피",
+    "region": "KR",
+    "country": "한국",
+    "title": "에이엔피 인천공장",
+    "label": "에이엔피 인천",
+    "place": "인천광역시 남동구 논현동",
+    "address": "인천광역시 남동구 남동대로 248",
+    "type": "factory",
+    "kind": "부품 공장",
+    "point": [
+      126.699768,
+      37.406594
+    ],
+    "precision": "주소 단위 좌표",
+    "sources": [
+      {
+        "name": "에이엔피 인천 주소",
+        "url": "https://job.gg.go.kr/empmn/desEntDtl.do?bizrno=1308106245"
+      }
+    ]
+  },
+  {
+    "id": "anp-kr-cheongju",
+    "operator": "㈜에이엔피",
+    "region": "KR",
+    "country": "한국",
+    "title": "에이엔피 청주공장",
+    "label": "에이엔피 청주",
+    "place": "충청북도 청주시 흥덕구 봉명동",
+    "address": "충청북도 청주시 흥덕구 월명로 195",
+    "type": "factory",
+    "kind": "부품 공장",
+    "point": [
+      127.453743,
+      36.652286
+    ],
+    "precision": "주소 단위 좌표",
+    "sources": [
+      {
+        "name": "고용24 · 에이엔피 청주공장 주소",
+        "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet&wantedAuthNo=K171112612080028"
+      }
+    ]
+  },
+  {
+    "id": "nest-kr-hwaseong",
+    "operator": "㈜네스트",
+    "region": "KR",
+    "country": "한국",
+    "title": "화성정남공장",
+    "label": "네스트 화성정남",
+    "place": "경기도 화성시 효행구 정남면",
+    "address": "경기도 화성시 효행구 정남면 정남산단로 68",
+    "type": "factory",
+    "kind": "부품 공장",
+    "point": [
+      127.02598,
+      37.145239
+    ],
+    "precision": "주소 단위 좌표",
+    "sources": [
+      {
+        "name": "네스트 채용 공고 · 근무지 주소",
+        "url": "https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=54431640"
+      },
+      {
+        "name": "정남산단로 68 좌표",
+        "url": "https://findby.co.kr/details/18514-415933351762-st-69820aa5a50871f49560f11c"
+      }
+    ]
+  }
+]

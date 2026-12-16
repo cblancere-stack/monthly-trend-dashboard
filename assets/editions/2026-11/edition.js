@@ -39,7 +39,7 @@ function regionData(locations, report) {
 }
 
 async function initialize() {
-  const [canonical,geometry,locations,regional,labels,administration,sites] = await Promise.all([
+  const [canonical,geometry,locations,regional,labels,administration,hkmc,yongsan] = await Promise.all([
     readJson("../../../data/summaries/2026-11.json"),
     readJson("geography.json?v=1"),
     readJson("locations.json?v=3"),
@@ -47,6 +47,7 @@ async function initialize() {
     readJson("map-labels.json?v=1"),
     readJson("map-admin.json?v=1"),
     readJson("hkmc-sites.json?v=2"),
+    readJson("yongsan-sites.json?v=1"),
   ]);
   if (canonical.month!=="2026-11" || regional.month!==canonical.month || regional.asOf>canonical.asOf) {
     throw new Error("11월호 기준일 불일치");
@@ -60,6 +61,7 @@ async function initialize() {
     if (!Array.isArray(archive.metrics)) throw new Error(`${month} 지표 형식`);
     return {...archive,month};
   }));
+  const sites = [...yongsan.map(site=>({...site,group:"yongsan"})),...hkmc.map(site=>({...site,group:"hkmc",type:"factory"}))];
   start(report,{...geometry,regions:regionData(locations,report),labels,administration,sites},archives);
 }
 
@@ -78,12 +80,13 @@ function start(report, data, archives) {
   const views = {map:'지역 지도', metrics:'지표·비교', issues:'뉴스·정책', outlook:'시사점·일정', sources:'출처'};
   const sectors = {macro:'경제·사회·규제·정치',realestate:'부동산',mobility:'자동차',defense:'항공우주·방산',ai:'AI',robotics:'휴머노이드·로봇',battery:'2차전지',energy:'에너지·ESG'};
   const kindNames = {all:"모두",news:"뉴스·현안",policy:"정책·제도"};
+  const siteNames = {hkmc:"HKMC 완성차 공장",yongsan:"용산그룹 거점"};
+  const visibleSiteGroups = new Set(Object.keys(siteNames));
   const highlightedCountries = new Set(quickRegions.flatMap(id=>data.regions[id].countries));
   let width, height, density;
   let region = null;
   let currentEvent = null;
   let selectedSite = null;
-  let showSites = true;
   let selectedMetric = null;
   let previousReports = [];
   let historyLoading = true;
@@ -117,8 +120,11 @@ function start(report, data, archives) {
     e.addEventListener('click', action);
     return e;
   }
-  function factoryIcon() {
-    const icon = element('span','factory-icon');
+  function facilityClass(site) {
+    return site.group + '-' + site.type;
+  }
+  function facilityIcon(site) {
+    const icon = element('span','factory-icon '+facilityClass(site));
     icon.setAttribute('aria-hidden','true');
     return icon;
   }
@@ -150,7 +156,8 @@ function start(report, data, archives) {
   function selectMapSite(site) {
     view = "map";
     const [lon,lat] = site.point;
-    beginFlight({lon,lat,scale:Math.max(8,camera.scale)},475);
+    const minimumZoom = site.region==='US' && visibleSiteGroups.size===2 ? 20 : 8;
+    beginFlight({lon,lat,scale:Math.max(minimumZoom,camera.scale)},475);
     focusMapRegion(site.region ?? null,null,site);
   }
   function focusMapRegion(key, id = null, site = null) {
@@ -216,7 +223,7 @@ function start(report, data, archives) {
     const isMap = view === "map";
     $('guide-title').textContent = isMap ? "지역·도시 탐색" : "지역 탐색";
     $('place-search-label').textContent = isMap ? "지역·도시 검색" : "지역 검색";
-    search.placeholder = isMap ? "국가·도시·HKMC 공장" : "중국, 미국, 인도 등";
+    search.placeholder = isMap ? "국가·도시·사업장" : "중국, 미국, 인도 등";
     const query = search.value.toLocaleLowerCase().trim();
     const matches = text => text.toLocaleLowerCase().includes(query);
     const container = $('guide-list');
@@ -252,11 +259,14 @@ function start(report, data, archives) {
       section.append(element('h3','',heading),list);
       container.append(section);
     }
-    if (isMap && showSites && query) {
-      const sites = data.sites.filter(site=>matches([site.title,site.label,site.country,site.place,site.operator,"HKMC"].join(" ")));
-      if (sites.length) {
+    if (isMap && query) {
+      for (const group of visibleSiteGroups) {
+        const sites = data.sites.filter(site=>site.group===group && matches([
+          site.title,site.label,site.country,site.place,site.operator,site.address,siteNames[group],
+        ].join(" ")));
+        if (!sites.length) continue;
         const section = element('section','guide-section');
-        section.append(element('h3','','HKMC 완성차 공장'),siteList(sites));
+        section.append(element('h3','',siteNames[group]),siteList(sites));
         container.append(section);
       }
     }
@@ -617,21 +627,30 @@ function start(report, data, archives) {
     const list = element('div','panel-list');
     for (const site of sites) {
       const entry = button('event site-entry','',()=>selectMapSite(site));
-      entry.append(factoryIcon(),element('b','',site.title),element('small','',site.country+' · '+site.place));
+      entry.append(facilityIcon(site),element('b','',site.title),element('small','',site.country+' · '+site.place));
       entry.setAttribute('aria-pressed',String(site===selectedSite));
       list.append(entry);
     }
     return list;
   }
-  function appendSiteList(content) {
-    if (!showSites) return;
-    const sites = region ? data.sites.filter(site=>site.region===region) : data.sites;
-    if (!sites.length) return;
-    const list = element('details','map-sector site-list');
-    const summary = element('summary');
-    summary.append(element('strong','','HKMC 완성차 공장'),element('small','',region ? '해당 지역' : '세계'));
-    list.append(summary,siteList(sites));
-    content.append(list);
+  function appendSiteLists(content) {
+    for (const [group,name] of Object.entries(siteNames)) {
+      if (!visibleSiteGroups.has(group)) continue;
+      const sites = data.sites.filter(site=>site.group===group && (!region || site.region===region));
+      if (!sites.length) continue;
+      const list = element('details','map-sector site-list '+group+'-list');
+      const summary = element('summary');
+      summary.append(element('strong','',name),element('small','',sites.length+'곳'));
+      list.append(summary);
+      if (group==='yongsan') {
+        for (const operator of new Set(sites.map(site=>site.operator))) {
+          list.append(element('h4','site-operator',operator),siteList(sites.filter(site=>site.operator===operator)));
+        }
+      } else {
+        list.append(siteList(sites));
+      }
+      content.append(list);
+    }
   }
   function drawPanel() {
     const content = $('panel-content');
@@ -648,8 +667,18 @@ function start(report, data, archives) {
       title.textContent = site.title;
       summary.textContent = site.country+' · '+site.place;
       const details = element('div','site-facts');
-      appendPairs(details,[['운영',site.operator],['지도 기준','도시·산업단지 단위 위치']]);
+      appendPairs(details,[['운영',site.operator],['주소',site.address],['지도 기준',site.precision ?? '도시·산업단지 단위 위치']]);
       appendSources(details,[site]);
+      if (site.address) {
+        const map = element('a','site-address-link','주소 지도에서 보기');
+        const query = encodeURIComponent(site.mapQuery ?? site.address);
+        map.href = site.region==='KR'
+          ? 'https://map.naver.com/p/search/'+query
+          : 'https://www.google.com/maps/search/?api=1&query='+query;
+        map.target = '_blank';
+        map.rel = 'noopener noreferrer';
+        details.append(map);
+      }
       content.append(details);
       if (site.region) {
         const reports = button('panel-jump','이 지역 자동차 뉴스·정책 보기',()=>{
@@ -661,11 +690,11 @@ function start(report, data, archives) {
         });
         content.append(reports);
       }
-      appendSiteList(content);
+      appendSiteLists(content);
       return;
     }
     appendMapMetric(content);
-    appendSiteList(content);
+    appendSiteLists(content);
     if (!region) {
       kicker.textContent = '지역 탐색';
       title.textContent = sector ? '11월 지역별 동향' : '11월 중점 시장';
@@ -818,24 +847,30 @@ function start(report, data, archives) {
     }
   }
   for (const site of data.sites) {
-    const pin = button('pin site-pin','',()=>selectMapSite(site));
-    pin.setAttribute('aria-label','HKMC 완성차 공장 · '+site.title);
+    const pin = button('pin site-pin '+facilityClass(site),'',()=>selectMapSite(site));
+    pin.setAttribute('aria-label',siteNames[site.group]+' · '+site.title);
     pin.title = site.title;
     const label = element('span','site-pin-label',site.label);
     label.setAttribute('aria-hidden','true');
-    pin.append(factoryIcon(),label);
+    pin.append(facilityIcon(site),label);
     if (site.region) pin.dataset.region = site.region;
     pin.hidden = true;
     sitePins.set(site,{pin,label});
     $('pins').append(pin);
   }
-  $('toggle-sites').addEventListener('click',()=>{
-    showSites = !showSites;
-    $('toggle-sites').setAttribute('aria-pressed',String(showSites));
-    if (!showSites) selectedSite = null;
-    needsPaint = true;
-    updateScreen();
-  });
+  for (const toggle of document.querySelectorAll('[data-site-group]')) {
+    const group = toggle.dataset.siteGroup;
+    toggle.addEventListener('click',()=>{
+      if (visibleSiteGroups.delete(group)) {
+        if (selectedSite?.group===group) selectedSite = null;
+      } else {
+        visibleSiteGroups.add(group);
+      }
+      toggle.setAttribute('aria-pressed',String(visibleSiteGroups.has(group)));
+      needsPaint = true;
+      updateScreen();
+    });
+  }
   $('motion').addEventListener('click',() => {auto = !auto;updateScreen();});
   function updateMapFocus(scale, candidate) {
     if (scale <= worldZoom) {
@@ -1061,14 +1096,14 @@ function start(report, data, archives) {
       const isSelected = site===selectedSite;
       const footprint = [x-13,y-13,x+13,y+13];
       const overlapsRegion = camera.scale < 2.25 && occupied.some(other=>overlaps(footprint,other));
-      const visible = showSites && depth>=.16 && x>15 && x<width-15 && y>64 && y<height-48
-        && (isSelected || (!overlapsRegion && !visibleSites.some(other=>overlaps(footprint,other.footprint))));
+      const visible = visibleSiteGroups.has(site.group) && depth>=.16 && x>15 && x<width-15 && y>64 && y<height-48
+        && (isSelected || (!overlapsRegion && !visibleSites.some(other=>Math.hypot(x-other.x,y-other.y)<24)));
       pin.setAttribute('aria-pressed',String(isSelected));
       pin.hidden = !visible;
       if (!visible) continue;
       position(pin,x,y);
       occupied.push(footprint);
-      visibleSites.push({label,x,y,footprint});
+      visibleSites.push({label,x,y});
     }
     for (const {label,x,y} of visibleSites) {
       if (camera.scale < 2.25) {

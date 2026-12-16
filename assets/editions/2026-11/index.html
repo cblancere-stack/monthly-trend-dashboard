@@ -6,7 +6,7 @@
 <title>2026년 11월 산업 동향보고서 · 개편판</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="edition.css?v=11">
+<link rel="stylesheet" href="edition.css?v=12">
 <header class="head">
   <div class="brand">
     <span class="brand-mark" aria-hidden="true"><span></span></span>
@@ -35,7 +35,8 @@
       <div class="map-header">
         <div class="region-buttons" id="regions" aria-label="지도 범위"></div>
         <div class="map-layer-controls">
-          <button class="motion site-toggle" id="toggle-sites" type="button" aria-pressed="true"><span class="factory-icon" aria-hidden="true"></span>HKMC 공장</button>
+          <button class="motion site-toggle" id="toggle-sites" data-site-group="hkmc" type="button" aria-pressed="true"><span class="factory-icon" aria-hidden="true"></span>HKMC 공장</button>
+          <button class="motion site-toggle yongsan-toggle" data-site-group="yongsan" type="button" aria-pressed="true"><span class="factory-icon yongsan-factory" aria-hidden="true"></span>용산그룹 거점</button>
           <button class="motion" id="motion" type="button">회전 일시정지</button>
         </div>
       </div>
@@ -73,5 +74,5 @@
   </section>
   <footer class="footer">도시 핀은 발표나 사건의 위치가 명시된 경우 표시합니다. 여러 지역에 관련된 이슈는 각 지역에서 볼 수 있습니다.</footer>
 </main>
-<script type="module" src="edition.js?v=11"></script>
+<script type="module" src="edition.js?v=12"></script>
 </html>
