@@ -8,6 +8,7 @@
   --soft: #f5f6f4;
   --selected: #e5edf4;
   --orange: #ab390d;
+  --site: #075f68;
   --focus: #236ba7;
   --map-shadow: 0 1px 5px #14202b20;
 }
@@ -90,7 +91,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .kpis {
   display: grid;
-  grid-template-columns: repeat(var(--kpi-columns, 4), minmax(0, 1fr));
+  grid-template-columns: repeat(var(--kpi-columns, 4), minmax(15rem, 1fr));
+  overflow-x: auto;
   border-bottom: 1px solid var(--line);
 }
 .kpi-cell { min-width: 0; padding: .66rem 1rem .57rem; }
@@ -98,6 +100,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .kpi-cell:hover { background: var(--soft); }
 .kpi {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1.08rem 1.8rem 1.08rem;
+  align-items: baseline;
   gap: .14rem;
   width: 100%;
   padding: 0;
@@ -106,8 +111,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   text-align: left;
   color: inherit;
 }
+.kpi > * {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .kpi-label, .kpi small { color: var(--muted); font-size: .83rem; line-height: 1.3; }
 .kpi-value { font-size: clamp(1.2rem, 2vw, 1.48rem); font-weight: 720; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.kpi-value.compound { font-size: clamp(.81rem, 1.12vw, 1rem); align-self: center; }
 .kpi-source {
   display: block;
   overflow: hidden;
@@ -229,6 +241,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   pointer-events: none;
 }
 .map-header > * { pointer-events: auto; }
+.map-layer-controls { display: flex; flex-wrap: wrap; gap: .35rem; }
 .region-buttons, .motion, .map-tools, .map-bottom > * {
   background: #fff;
   border: 1px solid var(--line);
@@ -247,6 +260,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .region-buttons button { border: 0; background: transparent; }
 .region-buttons button:hover, .motion:hover, .map-tools button:hover { background: var(--selected); }
 .region-buttons button[aria-pressed=true] { background: var(--navy); color: white; }
+.site-toggle[aria-pressed=true] { color: var(--site); background: #e5f2f2; border-color: #aac7ca; }
+.site-toggle::before { content: "■"; display: inline-block; margin-right: .35rem; font-size: .75em; }
 .map-tools { position: absolute; top: .8rem; right: .8rem; display: grid; }
 .map-tools button {
   width: 2.45rem;
@@ -303,6 +318,25 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .pin.market-pin::before { box-shadow: 0 0 0 1px var(--navy), 0 0 0 3px #0b3a6630; }
 .pin:hover, .pin[aria-pressed=true] { border-color: var(--navy); background: var(--selected); }
 .pin[aria-pressed=true]::before { background: var(--orange); box-shadow: 0 0 0 1px var(--orange); }
+.site-pin {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.site-pin::before, .site-pin[aria-pressed=true]::before {
+  width: .85rem;
+  height: .85rem;
+  border-radius: .2rem;
+  background: var(--site);
+  box-shadow: 0 0 0 1px #075f6860;
+}
+.site-pin:hover, .site-pin[aria-pressed=true] { z-index: 1; background: #e5f2f2; }
 
 .panel { border-left: 1px solid var(--line); }
 .panel-top { padding: .94rem 1rem .78rem; border-bottom: 1px solid var(--line); }
@@ -370,6 +404,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .map-sector > summary strong { color: var(--navy); font-size: .9rem; }
 .map-sector > summary small { color: var(--muted); font-size: .77rem; }
 .map-sector .panel-list { padding: .46rem .46rem .5rem; }
+.site-list > summary strong { color: var(--site); }
+.site-facts { padding: .5rem .65rem; background: #eaf3f4; border-radius: .35rem; font-size: .9rem; line-height: 1.55; }
+.site-entry { border-left-color: #aac7ca; }
 .issue-detail { margin: .22rem; padding: .12rem .5rem .35rem; border-left: 2px solid #9bb1c5; }
 .issue-detail p { margin: .25rem 0; font-size: .88rem; line-height: 1.48; }
 .panel-jump, .jump-metric {
@@ -446,6 +483,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   line-height: 1.45;
 }
 .review-check strong { flex: none; color: #6e4b13; }
+.review-text { flex: 1; }
+.review-date {
+  flex: none;
+  align-self: flex-start;
+  margin-left: auto;
+  color: #6e5632;
+  font-size: .71rem;
+  white-space: nowrap;
+}
 .outlook-view { background: var(--soft); }
 .outlook-view .sector-breakdown { margin: 0 0 1.2rem; border: 0; border-radius: 0; }
 .outlook-view .sector-title {
@@ -459,19 +505,50 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .outlook-view .section-type { margin-bottom: .43rem; font-size: .83rem; }
 .outlook-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .67rem; }
 .outlook-card {
+  display: flex;
+  flex-direction: column;
+  gap: .34rem;
   min-width: 0;
   padding: .75rem .82rem;
   border: 1px solid var(--line);
   border-radius: .47rem;
   background: white;
 }
-.outlook-card h5 { margin: 0 0 .46rem; color: var(--navy); font-size: .99rem; line-height: 1.35; }
-.outlook-card > p:not(.review-check) { margin: .31rem 0; font-size: .9rem; line-height: 1.5; }
-.outlook-card .source-list { display: flex; flex-wrap: wrap; gap: .18rem .55rem; }
+.outlook-card h5 { margin: 0; color: var(--navy); font-size: .99rem; line-height: 1.35; }
+.outlook-card > p { font-size: .9rem; line-height: 1.5; }
+.outlook-card > .review-check { margin-top: auto; }
+.card-sources {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .15rem .45rem;
+}
+.card-sources > a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card-sources .source-list { grid-column: 1/-1; }
+.source-toggle {
+  padding: .08rem .22rem;
+  border: 0;
+  border-radius: .2rem;
+  background: var(--soft);
+  color: var(--navy);
+  font-size: .74rem;
+  white-space: nowrap;
+}
+.source-toggle:hover { background: var(--selected); }
 .outlook-card .source { font-size: .8rem; }
-.outlook-card .jump-metric { font-size: .77rem; }
-.calendar-card > small { display: block; margin: .15rem 0 .38rem; color: var(--muted); font-size: .76rem; }
-.calendar-card > small:last-child { margin: .42rem 0 0; }
+.outlook-card .jump-metric { align-self: flex-start; font-size: .77rem; }
+.calendar-status { color: var(--muted); font-size: .76rem; }
+.calendar-card .review-check {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .15rem .5rem;
+}
+.calendar-card .review-text { grid-area: 2 / 1 / auto / -1; }
+.calendar-card .review-date { grid-area: 1 / 2; }
 .models { width: 100%; margin: .55rem 0 .35rem; border-collapse: collapse; font-size: .86rem; }
 .models :is(td,th) { padding: .27rem .36rem; border-bottom: 1px solid var(--line); text-align: left; }
 .sector-overview { padding: .84rem 1rem .85rem; }
@@ -520,10 +597,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .brand h1 { font-size: .96rem; }
   .brand-mark { width: 1.95rem; height: 1.95rem; }
   .head-meta { flex-wrap: wrap; justify-content: end; gap: .34rem; }
-  .kpis { grid-template-columns: repeat(min(var(--kpi-columns, 4), 2), minmax(0, 1fr)); }
   .kpi-cell { padding: .52rem .68rem; min-width: 0; }
-  .kpi-cell:nth-child(odd) { border-left: 0; }
-  .kpi-cell:nth-child(n+3) { border-top: 1px solid var(--line); }
   .monthly-headline { padding-inline: .68rem; gap: .51rem; font-size: .86rem; }
   .monthly-headline p { padding-left: .51rem; }
   .sector-nav { padding-inline: .54rem; }

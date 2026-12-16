@@ -39,13 +39,14 @@ function regionData(locations, report) {
 }
 
 async function initialize() {
-  const [canonical,geometry,locations,regional,labels,administration] = await Promise.all([
+  const [canonical,geometry,locations,regional,labels,administration,sites] = await Promise.all([
     readJson("../../../data/summaries/2026-11.json"),
     readJson("geography.json?v=1"),
     readJson("locations.json?v=3"),
     readJson("regional-focus.json?v=1"),
     readJson("map-labels.json?v=1"),
     readJson("map-admin.json?v=1"),
+    readJson("hkmc-sites.json?v=1"),
   ]);
   if (canonical.month!=="2026-11" || regional.month!==canonical.month || regional.asOf>canonical.asOf) {
     throw new Error("11월호 기준일 불일치");
@@ -59,7 +60,7 @@ async function initialize() {
     if (!Array.isArray(archive.metrics)) throw new Error(`${month} 지표 형식`);
     return {...archive,month};
   }));
-  start(report,{...geometry,regions:regionData(locations,report),labels,administration},archives);
+  start(report,{...geometry,regions:regionData(locations,report),labels,administration,sites},archives);
 }
 
 initialize().catch(error=>{
@@ -81,6 +82,8 @@ function start(report, data, archives) {
   let width, height, density;
   let region = null;
   let currentEvent = null;
+  let selectedSite = null;
+  let showSites = true;
   let selectedMetric = null;
   let previousReports = [];
   let historyLoading = true;
@@ -99,6 +102,7 @@ function start(report, data, archives) {
   const regionAt = buildRegionLookup(world,data.regions);
   const flags = new Map();
   const eventsPins = new Map();
+  const sitePins = new Map();
   const buttonByRegion = new Map();
 
   function element(tag, css, label) {
@@ -138,10 +142,17 @@ function start(report, data, archives) {
     }
     focusMapRegion(key,id);
   }
-  function focusMapRegion(key, id = null) {
+  function selectMapSite(site) {
+    view = "map";
+    const [lon,lat] = site.point;
+    beginFlight({lon,lat,scale:Math.max(8,camera.scale)},475);
+    focusMapRegion(site.region ?? null,null,site);
+  }
+  function focusMapRegion(key, id = null, site = null) {
     region = key;
     reportRegion = key ?? "";
     currentEvent = id;
+    selectedSite = site;
     selectedMetric = null;
     needsPaint = true;
     updateScreen();
@@ -165,8 +176,8 @@ function start(report, data, archives) {
     motion.hidden = Boolean(data.regions[region]?.bounds);
     motion.textContent = auto ? '회전 일시정지' : '회전 시작';
     const selectedRegion = data.regions[region];
-    $('map-label').textContent = selectedRegion?.bounds ? selectedRegion.name + ' 지역 지도' : '세계 지도';
-    $('map-help').textContent = selectedRegion?.bounds
+    $('map-label').textContent = selectedSite?.country ?? (selectedRegion?.bounds ? selectedRegion.name + ' 지역 지도' : '세계 지도');
+    $('map-help').textContent = selectedSite || selectedRegion?.bounds
       ? '드래그로 지역 이동 · 축소하면 세계 보기'
       : '지역 위에서 휠을 올려 상세 보기';
     updateView();
@@ -200,7 +211,7 @@ function start(report, data, archives) {
     const isMap = view === "map";
     $('guide-title').textContent = isMap ? "지역·도시 탐색" : "지역 탐색";
     $('place-search-label').textContent = isMap ? "지역·도시 검색" : "지역 검색";
-    search.placeholder = isMap ? "인도, 안나타푸르 등" : "중국, 미국, 인도 등";
+    search.placeholder = isMap ? "국가·도시·HKMC 거점" : "중국, 미국, 인도 등";
     const query = search.value.toLocaleLowerCase().trim();
     const matches = text => text.toLocaleLowerCase().includes(query);
     const container = $('guide-list');
@@ -236,6 +247,14 @@ function start(report, data, archives) {
       section.append(element('h3','',heading),list);
       container.append(section);
     }
+    if (isMap && showSites && query) {
+      const sites = data.sites.filter(site=>matches([site.title,site.country,site.place,"HKMC"].join(" ")));
+      if (sites.length) {
+        const section = element('section','guide-section');
+        section.append(element('h3','','HKMC 거점'),siteList(sites));
+        container.append(section);
+      }
+    }
     if (!container.childElementCount) container.append(element('p','','검색 결과가 없습니다.'));
     if (focusedRegion) container.querySelector(`[data-guide-region="${focusedRegion}"]`)?.focus({preventScroll:true});
     container.scrollTop = offset;
@@ -243,12 +262,31 @@ function start(report, data, archives) {
   function recordSources(record) {
     return [record.source,...(record.sources??[])].filter(s=>s?.url && /^https?:\/\//i.test(s.url));
   }
-  function appendSources(container, records) {
+  function appendSources(container, records, compact = false) {
     const sources = new Map();
     for (const record of records) for (const s of recordSources(record)) if (!sources.has(s.url)) sources.set(s.url,s);
     if (!sources.size) return;
-    const list = element('div','source-list');
-    for (const s of sources.values()) list.append(sourceLink(s));
+    const links = [...sources.values()].map(sourceLink);
+    const list = element('div',compact ? 'card-sources' : 'source-list');
+    if (compact) {
+      const [lead,...others] = links;
+      lead.title = lead.textContent;
+      list.append(lead);
+      if (others.length) {
+        const extra = element('div','source-list');
+        extra.append(...others);
+        extra.hidden = true;
+        const toggle = button('source-toggle',`출처 +${others.length}`,()=>{
+          extra.hidden = !extra.hidden;
+          toggle.setAttribute('aria-expanded',String(!extra.hidden));
+          toggle.textContent = extra.hidden ? `출처 +${others.length}` : '출처 접기';
+        });
+        toggle.setAttribute('aria-expanded','false');
+        list.append(toggle,extra);
+      }
+    } else {
+      list.append(...links);
+    }
     container.append(list);
   }
   function appendPairs(container, pairs) {
@@ -259,10 +297,15 @@ function start(report, data, archives) {
       container.append(line);
     }
   }
-  function appendCheck(container, value, label = "점검") {
-    if (!value) return;
-    const box = element('p','review-check');
-    box.append(element('strong','',label),document.createTextNode(value));
+  function appendCheck(container, value, label = "점검", checkedAt) {
+    if (!value && !checkedAt) return;
+    const box = element('div','review-check');
+    if (value) box.append(element('strong','',label),element('span','review-text',value));
+    if (checkedAt) {
+      const date = element('time','review-date','확인일 '+checkedAt);
+      date.dateTime = checkedAt;
+      box.append(date);
+    }
     container.append(box);
   }
   function createRow(title, columns, record, pairs, configure) {
@@ -406,7 +449,7 @@ function start(report, data, archives) {
     const last = points.at(-1);
     const check = points.length>1 && /검토|확인|추적|대조|점검|비교|구분|분리/.test(last) ? points.pop() : undefined;
     for (const text of points) card.append(element('p','',text));
-    appendSources(card,[item]);
+    appendSources(card,[item],true);
     const ids = item.metricIds ?? (item.metricId ? [item.metricId] : []);
     for (const id of ids) {
       const metric = report.metrics.find(m=>m.id===id);
@@ -418,10 +461,9 @@ function start(report, data, archives) {
   }
   function calendarCard(item) {
     const card = element('article','outlook-card calendar-card');
-    card.append(element('small','', [item.date,item.stage].filter(Boolean).join(' · ')),element('h5','',item.event));
-    appendSources(card,[item]);
-    appendCheck(card,item.watch,'확인 사항');
-    if (item.checkedAt) card.append(element('small','', '확인일 '+item.checkedAt));
+    card.append(element('small','calendar-status', [item.date,item.stage].filter(Boolean).join(' · ')),element('h5','',item.event));
+    appendSources(card,[item],true);
+    appendCheck(card,item.watch,'확인 사항',item.checkedAt);
     return card;
   }
   function renderReport() {
@@ -532,7 +574,10 @@ function start(report, data, archives) {
       const {name,current,context,source} = metricDisplay(metric,regionKey);
       const el = button("kpi","",()=>showMetric(metric));
       el.setAttribute("aria-label", `${name} ${current} · 월별 변화 보기`);
-      el.append(element("span","kpi-label",name),element("strong","kpi-value",current),element("small","",context));
+      el.title = [name,current,context].filter(Boolean).join(" · ");
+      const displayValue = metric.id==="provided-m-4-5" ? current.replace("소매판매 ","소매 ").replace("설비투자 ","설비 ") : current;
+      const valueStyle = current.includes(" · ") ? "kpi-value compound" : "kpi-value";
+      el.append(element("span","kpi-label",name),element("strong",valueStyle,displayValue),element("small","",context));
       const cell = element("div","kpi-cell");
       cell.append(el);
       if (source) {
@@ -563,14 +608,59 @@ function start(report, data, archives) {
     card.append(links);
     content.append(card);
   }
+  function siteList(sites) {
+    const list = element('div','panel-list');
+    for (const site of sites) {
+      const entry = button('event site-entry','',()=>selectMapSite(site));
+      entry.append(element('b','',site.title),element('small','',site.country+' · '+site.place));
+      entry.setAttribute('aria-pressed',String(site===selectedSite));
+      list.append(entry);
+    }
+    return list;
+  }
+  function appendSiteList(content) {
+    if (!showSites) return;
+    const sites = region ? data.sites.filter(site=>site.region===region) : data.sites;
+    if (!sites.length) return;
+    const list = element('details','map-sector site-list');
+    const summary = element('summary');
+    summary.append(element('strong','','HKMC 주요 거점'),element('small','',region ? '지역 거점' : '세계 거점'));
+    list.append(summary,siteList(sites));
+    content.append(list);
+  }
   function drawPanel() {
     const content = $('panel-content');
     const title = $('panel-title');
     const summary = $('panel-summary');
     const kicker = $('panel-kicker');
-    $('panel-back').hidden = !region;
+    const back = $('panel-back');
+    back.hidden = !region && !selectedSite;
+    back.textContent = region && selectedSite ? '지역 동향으로 돌아가기' : '세계로 돌아가기';
     content.replaceChildren();
+    if (selectedSite) {
+      const site = selectedSite;
+      kicker.textContent = 'HKMC 거점 · '+site.kind;
+      title.textContent = site.title;
+      summary.textContent = site.country+' · '+site.place;
+      const details = element('div','site-facts');
+      appendPairs(details,[['운영',site.operator],['지도 기준','도시·산업단지 단위 위치']]);
+      appendSources(details,[site]);
+      content.append(details);
+      if (site.region) {
+        const reports = button('panel-jump','이 지역 자동차 뉴스·정책 보기',()=>{
+          view = 'issues';
+          reportRegion = site.region;
+          issueKind = 'all';
+          changeSector('mobility');
+          $('view-heading').focus();
+        });
+        content.append(reports);
+      }
+      appendSiteList(content);
+      return;
+    }
     appendMapMetric(content);
+    appendSiteList(content);
     if (!region) {
       kicker.textContent = '지역 탐색';
       title.textContent = sector ? '11월 지역별 동향' : '11월 중점 시장';
@@ -631,7 +721,7 @@ function start(report, data, archives) {
       }
       content.append(group);
     }
-    if (!content.querySelector('.map-sector')) content.append(element("p","source-intro","이 범위의 11월 뉴스·정책 수록 없음"));
+    if (!content.querySelector('.map-sector:not(.site-list)')) content.append(element("p","source-intro","이 범위의 11월 뉴스·정책 수록 없음"));
     const open = button("panel-jump","이 지역의 뉴스·정책 전체 보기",()=>{
       view = "issues";
       reportRegion = countryKey;
@@ -722,10 +812,26 @@ function start(report, data, archives) {
       $('pins').append(pin);
     }
   }
+  for (const site of data.sites) {
+    const pin = button('pin site-pin','',()=>selectMapSite(site));
+    pin.setAttribute('aria-label','HKMC 거점 · '+site.title);
+    pin.title = site.title;
+    if (site.region) pin.dataset.region = site.region;
+    pin.hidden = true;
+    sitePins.set(site,pin);
+    $('pins').append(pin);
+  }
+  $('toggle-sites').addEventListener('click',()=>{
+    showSites = !showSites;
+    $('toggle-sites').setAttribute('aria-pressed',String(showSites));
+    if (!showSites) selectedSite = null;
+    needsPaint = true;
+    updateScreen();
+  });
   $('motion').addEventListener('click',() => {auto = !auto;updateScreen();});
   function updateMapFocus(scale, candidate) {
     if (scale <= worldZoom) {
-      if (data.regions[region]?.bounds) focusMapRegion(null);
+      if (selectedSite || data.regions[region]?.bounds) focusMapRegion(null);
       return;
     }
     if (scale >= regionZoom && candidate && candidate !== region) focusMapRegion(candidate);
@@ -752,7 +858,8 @@ function start(report, data, archives) {
   $('zoom-out').addEventListener('click',()=>zoomMap(1 / 1.28));
   $('map-reset').addEventListener('click',()=>selectMapRegion(null));
   $('panel-back').addEventListener('click',()=>{
-    selectMapRegion(null);
+    if (selectedSite && region) focusMapRegion(region);
+    else selectMapRegion(null);
     $('panel-title').focus({preventScroll:true});
   });
   $('map-shell').addEventListener('wheel',event=>{
@@ -941,6 +1048,21 @@ function start(report, data, archives) {
       const visible = camera.scale>=regionZoom && (!sector || issue.category===sector) && depth>=.19 && pinFits(x,y);
       pin.setAttribute('aria-pressed',String(currentEvent===id));
       placePin(pin,x,y,visible);
+    }
+    const visibleSites = [];
+    const orderedSites = selectedSite ? [selectedSite,...data.sites.filter(site=>site!==selectedSite)] : data.sites;
+    for (const site of orderedSites) {
+      const pin = sitePins.get(site);
+      const [x,y,depth] = project(...site.point);
+      const isSelected = site===selectedSite;
+      const overlapsRegion = camera.scale < regionZoom && occupied.some(([left,top,right,bottom])=>
+        x+9>left && x-9<right && y+9>top && y-9<bottom
+      );
+      const visible = showSites && depth>=.16 && x>15 && x<width-15 && y>64 && y<height-48
+        && (isSelected || (!overlapsRegion && !visibleSites.some(([px,py])=>Math.abs(px-x)<15 && Math.abs(py-y)<15)));
+      pin.setAttribute('aria-pressed',String(isSelected));
+      placePin(pin,x,y,visible);
+      if (visible) visibleSites.push([x,y]);
     }
 
     if (camera.scale >= regionZoom) drawMapLabels(project,occupied,visibleAdministration);
