@@ -242,7 +242,8 @@
         "name": "무룡로 42 좌표",
         "url": "https://jusoga.com/b/3120012200104950003001547"
       }
-    ]
+    ],
+    "overviewLabel": "용산 울산"
   },
   {
     "id": "ys-kr-iksan",
@@ -454,7 +455,8 @@
         "name": "연산동 1309 좌표",
         "url": "https://findby.co.kr/details/62466-123303351944-st-6a4c278967acb17848c6057e"
       }
-    ]
+    ],
+    "overviewLabel": "와이에스피"
   },
   {
     "id": "ysp-kr-woljeon",
@@ -554,7 +556,8 @@
         "name": "백봉로 60 주소 좌표",
         "url": "https://orn.purpleo.kr/article/194"
       }
-    ]
+    ],
+    "overviewLabel": "와이에스피전자"
   },
   {
     "id": "anp-kr-incheon",
@@ -577,7 +580,8 @@
         "name": "에이엔피 인천 주소",
         "url": "https://job.gg.go.kr/empmn/desEntDtl.do?bizrno=1308106245"
       }
-    ]
+    ],
+    "overviewLabel": "에이엔피 인천"
   },
   {
     "id": "anp-kr-cheongju",

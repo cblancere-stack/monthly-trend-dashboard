@@ -18,6 +18,7 @@ const regionZoom = 1.75;
 const worldZoom = 1.38;
 const maxZoom = 32;
 const siteLabelZoom = 2.25;
+const domesticSiteDetailZoom = 21;
 const siteMarkerOffsets = [[0,0]];
 for (const distance of [30,60,90,120,150]) {
   const diagonal = Math.round(distance/Math.sqrt(2));
@@ -54,7 +55,7 @@ async function initialize() {
     readJson("map-labels.json?v=1"),
     readJson("map-admin.json?v=1"),
     readJson("hkmc-sites.json?v=2"),
-    readJson("yongsan-sites.json?v=2"),
+    readJson("yongsan-sites.json?v=3"),
   ]);
   if (canonical.month!=="2026-11" || regional.month!==canonical.month || regional.asOf>canonical.asOf) {
     throw new Error("11월호 기준일 불일치");
@@ -153,7 +154,7 @@ function start(report, data, archives) {
       const regionScale = Math.max(2.25,190 / span);
       const [targetLon,targetLat] = event?.point ?? [lon,lat];
       const scale = event ? Math.min(maxZoom,Math.max(previousScale,regionScale * 2.15))
-        : previousScale >= regionZoom ? previousScale : regionScale;
+        : key === "KR" || previousScale < regionZoom ? regionScale : previousScale;
       beginFlight({lon:targetLon,lat:targetLat,scale},previousScale >= regionZoom ? 420 : 700);
     } else {
       beginFlight(worldView,650);
@@ -163,7 +164,8 @@ function start(report, data, archives) {
   function selectMapSite(site) {
     view = "map";
     const [lon,lat] = site.point;
-    const minimumZoom = site.region==='US' && visibleSiteGroups.size===2 ? 20 : 8;
+    const minimumZoom = site.region==='KR' ? domesticSiteDetailZoom
+      : site.region==='US' && visibleSiteGroups.size===2 ? 20 : 8;
     beginFlight({lon,lat,scale:Math.max(minimumZoom,camera.scale)},475);
     focusMapRegion(site.region ?? null,null,site);
   }
@@ -196,10 +198,17 @@ function start(report, data, archives) {
     motion.textContent = auto ? '회전 일시정지' : '회전 시작';
     const selectedRegion = data.regions[region];
     $('map-label').textContent = selectedSite?.country ?? (selectedRegion?.bounds ? selectedRegion.name + ' 지역 지도' : '세계 지도');
-    $('map-help').textContent = selectedSite || selectedRegion?.bounds
-      ? '드래그로 지역 이동 · 축소하면 세계 보기'
-      : '지역 위에서 휠을 올려 상세 보기';
+    updateMapHelp();
     updateView();
+  }
+  function updateMapHelp() {
+    const help = $('map-help');
+    const text = region==='KR' && visibleSiteGroups.has('yongsan') && camera.scale<domesticSiteDetailZoom
+      ? '확대하면 용산그룹 전체 거점 표시'
+      : selectedSite || data.regions[region]?.bounds
+        ? '드래그로 지역 이동 · 축소하면 세계 보기'
+        : '지역 위에서 휠을 올려 상세 보기';
+    if (help.textContent!==text) help.textContent = text;
   }
   function bySector(records,id) {
     return records.filter(row=>row.category===id || row.categories?.includes(id));
@@ -1101,16 +1110,22 @@ function start(report, data, archives) {
     const overlaps = (box,other)=>box[0]<other[2] && box[2]>other[0] && box[1]<other[3] && box[3]>other[1];
     const siteFootprint = (x,y)=>[x-14,y-14,x+14,y+14];
     const detailedSites = camera.scale >= siteLabelZoom;
+    if (region==='KR') updateMapHelp();
+    const domesticOverview = camera.scale < domesticSiteDetailZoom;
     const orderedSites = selectedSite ? [selectedSite,...data.sites.filter(site=>site!==selectedSite)] : data.sites;
     for (const site of orderedSites) {
       const {pin,label} = sitePins.get(site);
       const [x,y,depth] = project(...site.point);
       const isSelected = site===selectedSite;
+      const overview = domesticOverview && site.region==='KR' && site.group==='yongsan' && !isSelected;
       pin.setAttribute('aria-pressed',String(isSelected));
-      if (!visibleSiteGroups.has(site.group) || depth<.16 || x<=15 || x>=width-15 || y<=64 || y>=height-48) {
+      if ((overview && !site.overviewLabel) || !visibleSiteGroups.has(site.group)
+        || depth<.16 || x<=15 || x>=width-15 || y<=64 || y>=height-48) {
         pin.hidden = true;
         continue;
       }
+      const text = overview ? site.overviewLabel : site.label;
+      if (label.textContent!==text) label.textContent = text;
       const offsets = detailedSites ? siteMarkerOffsets : [siteMarkerOffsets[0]];
       const offset = offsets.find(([dx,dy])=>{
         const left = x+dx;
