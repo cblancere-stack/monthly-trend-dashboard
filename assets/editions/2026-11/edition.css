@@ -8,7 +8,6 @@
   --soft: #f5f6f4;
   --selected: #e5edf4;
   --orange: #ab390d;
-  --site: #075f68;
   --focus: #236ba7;
   --map-shadow: 0 1px 5px #14202b20;
 }
@@ -260,8 +259,25 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .region-buttons button { border: 0; background: transparent; }
 .region-buttons button:hover, .motion:hover, .map-tools button:hover { background: var(--selected); }
 .region-buttons button[aria-pressed=true] { background: var(--navy); color: white; }
-.site-toggle[aria-pressed=true] { color: var(--site); background: #e5f2f2; border-color: #aac7ca; }
-.site-toggle::before { content: "■"; display: inline-block; margin-right: .35rem; font-size: .75em; }
+.site-toggle { display: inline-flex; align-items: center; gap: .34rem; }
+.site-toggle[aria-pressed=true] { color: var(--navy); background: var(--selected); border-color: #b8cbd9; }
+.factory-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.22rem;
+  height: 1.22rem;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+}
+.factory-icon::after {
+  content: "";
+  width: 66%;
+  height: 66%;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21V4h4v10l5-3v3l5-3v3l4-3v10zM7 17.5h1m4 0h1m4 0h1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.site-toggle .factory-icon { width: 1rem; height: 1rem; }
 .map-tools { position: absolute; top: .8rem; right: .8rem; display: grid; }
 .map-tools button {
   width: 2.45rem;
@@ -319,24 +335,44 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .pin:hover, .pin[aria-pressed=true] { border-color: var(--navy); background: var(--selected); }
 .pin[aria-pressed=true]::before { background: var(--orange); box-shadow: 0 0 0 1px var(--orange); }
 .site-pin {
+  z-index: 1;
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   padding: 0;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%,-50%);
   border: 0;
   background: transparent;
   box-shadow: none;
 }
-.site-pin::before, .site-pin[aria-pressed=true]::before {
-  width: .85rem;
-  height: .85rem;
-  border-radius: .2rem;
-  background: var(--site);
-  box-shadow: 0 0 0 1px #075f6860;
+.site-pin::before { display: none; }
+.site-pin .factory-icon {
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid white;
+  box-shadow: 0 1px 4px #14202b69;
 }
-.site-pin:hover, .site-pin[aria-pressed=true] { z-index: 1; background: #e5f2f2; }
+.site-pin:hover, .site-pin[aria-pressed=true] { z-index: 2; background: transparent; }
+.site-pin:hover .factory-icon, .site-pin[aria-pressed=true] .factory-icon { box-shadow: 0 0 0 2px var(--navy); }
+.site-pin-label {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 3px);
+  transform: translateY(-50%);
+  visibility: hidden;
+  padding: .12rem .3rem;
+  border: 1px solid #cbd6dd;
+  border-radius: .24rem;
+  background: #fff;
+  box-shadow: var(--map-shadow);
+  color: var(--navy);
+  font-size: .75rem;
+  font-weight: 680;
+}
+.site-pin-label.shown { visibility: visible; }
+.site-pin-label.on-left { right: calc(100% + 3px); left: auto; }
+.site-pin[aria-pressed=true] .site-pin-label { border-color: var(--navy); }
 
 .panel { border-left: 1px solid var(--line); }
 .panel-top { padding: .94rem 1rem .78rem; border-bottom: 1px solid var(--line); }
@@ -404,9 +440,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .map-sector > summary strong { color: var(--navy); font-size: .9rem; }
 .map-sector > summary small { color: var(--muted); font-size: .77rem; }
 .map-sector .panel-list { padding: .46rem .46rem .5rem; }
-.site-list > summary strong { color: var(--site); }
-.site-facts { padding: .5rem .65rem; background: #eaf3f4; border-radius: .35rem; font-size: .9rem; line-height: 1.55; }
-.site-entry { border-left-color: #aac7ca; }
+.site-facts { padding: .5rem .65rem; background: var(--soft); border-radius: .35rem; font-size: .9rem; line-height: 1.55; }
+.site-entry { grid-template-columns: auto minmax(0, 1fr); column-gap: .45rem; }
+.site-entry .factory-icon { grid-row: span 2; align-self: center; }
 .issue-detail { margin: .22rem; padding: .12rem .5rem .35rem; border-left: 2px solid #9bb1c5; }
 .issue-detail p { margin: .25rem 0; font-size: .88rem; line-height: 1.48; }
 .panel-jump, .jump-metric {
