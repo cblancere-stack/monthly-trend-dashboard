@@ -7,7 +7,7 @@ async function fetchJSON(path){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
  try{const response=await fetch(path,{cache:'no-store',signal:controller.signal});if(!response.ok)throw new Error(`HTTP ${response.status}`);return await response.json();}finally{clearTimeout(timer);}
 }
-function showLoadError(message){const box=el('error');box.hidden=false;box.replaceChildren(node('p',message));const link=node('a','최신 화면 다시 열기');const url=new URL(location.href);url.searchParams.set('v','20261120-order');link.href=url.href;link.className='quiet-button';box.append(link);}
+function showLoadError(message){const box=el('error');box.hidden=false;box.replaceChildren(node('p',message));const link=node('a','최신 화면 다시 열기');const url=new URL(location.href);url.searchParams.set('v','20261218-header');link.href=url.href;link.className='quiet-button';box.append(link);}
 
 const frequencyNames={monthly:'월간',annual:'연간',quarterly:'분기',snapshot:'확인 시점',decision:'정책 결정'};
 function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
@@ -47,6 +47,31 @@ function selectCategory(id, scroll=true){
  render();
  if(scroll)el('filters').scrollIntoView({block:'start'});
 }
+const headlineMetricIds = ['provided-m-4-1', 'provided-m-4-2', 'provided-m-4-3', 'provided-m-6-15'];
+
+function renderHeadlineMetrics() {
+ const strip = el('headline-metrics');
+ const metrics = headlineMetricIds
+  .map(id => report.metrics.find(metric => metric.id === id))
+  .filter(metric => /\d/.test(metric?.valueText ?? ''));
+ const cards = metrics.map(metric => {
+  const card = node('article', undefined, 'headline-metric');
+  const period = metricDisplay(metric).period || metric.basis;
+  const reading = node('div', undefined, 'headline-metric-reading');
+  reading.append(node('strong', metric.valueText));
+  if (metric.deltaText) reading.append(node('span', metric.deltaText, 'headline-metric-change'));
+  card.append(node('h2', metric.title), reading);
+  const context = node('p', undefined, 'headline-metric-context');
+  if (period) context.append(node('span', period));
+  if (safeURL(metric.source?.url)) context.append(sourceLink(metric.source));
+  if (context.childElementCount) card.append(context);
+  return card;
+ });
+ strip.replaceChildren(...cards);
+ strip.style.setProperty('--headline-columns', cards.length);
+ strip.hidden = cards.length === 0;
+}
+
 function renderMonthlyBrief(home){
  const brief=report.sectorBriefs?.[category];
  el('month-brief').hidden=!home;
@@ -329,9 +354,20 @@ function render(){
 }
 async function loadReport(path){
  el('loading').hidden=false;el('error').hidden=true;
+ el('headline-metrics').hidden=true;el('report-dates').hidden=true;
  try{const priorKind=report?.kind;report=await fetchJSON(path);if(!Array.isArray(report.metrics)||!Array.isArray(report.news))throw new Error('보고서 형식 오류');
  const provided=report.kind==='summary';if(priorKind!==report.kind)category='home';
- const [y,m]=report.month.split('-');el('report-title').textContent=`${y}년 ${Number(m)}월 ${provided?'월간 요약보고서':'동향 브리핑'}`;el('edition').textContent=provided?(report.origin==='independent'?(report.publicationMode==='historical'?'월말 기준 보고서':report.phase==='enriched'?'보강판':'1차 보고서'):'월간 동향보고서'):report.provisional?'월간 요약 · 잠정':'월간 요약 · 자동 갱신';el('cutoff-label').textContent=provided&&report.origin!=='independent'?'작성 기준일':'작성 기준일';el('cutoff').textContent=report.cutoff.replaceAll('-','.');el('updated-at').textContent=provided?(report.origin==='independent'?(report.publicationMode==='historical'?'작성 '+report.updatedAt.replaceAll('-','.')+' · 월말 기준 재현':report.phase==='enriched'?'보강 '+report.updatedAt.replaceAll('-','.'):'5일 1차 보고서'):report.revisedAt?'수정 '+report.revisedAt.replaceAll('-','.'):'기준월·발표일 구분'):`${report.reviewedAt?'자료 검토 '+report.reviewedAt.replaceAll('-','.'):'자동 수집 자료'}${report.checkedAt?' · 자동 확인 '+report.checkedAt.slice(0,10).replaceAll('-','.') : ''}`;el('headline').textContent=report.headline;
+ const cutoff = el('cutoff');
+ cutoff.dateTime = report.cutoff;
+ cutoff.textContent = report.cutoff.replaceAll('-','.');
+ el('updated-at').textContent = provided
+  ? report.origin === 'independent'
+    ? report.publicationMode === 'historical' ? '월말 기준 재현'
+      : report.phase === 'enriched' ? '보강 '+report.updatedAt.replaceAll('-','.') : '1차 보고서'
+    : report.revisedAt ? '수정 '+report.revisedAt.replaceAll('-','.') : ''
+  : report.reviewedAt ? '자료 검토 '+report.reviewedAt.replaceAll('-','.') : '';
+ renderHeadlineMetrics();
+ el('report-dates').hidden = false;
  el('filters').replaceChildren();for(const sector of [{id:'home',label:'동향보고서 요약'},...sectors]){const b=node('button',sector.label);b.dataset.category=sector.id;b.classList.toggle('selected',sector.id===category);b.setAttribute('aria-pressed',String(sector.id===category));el('filters').append(b);}render();el('report').hidden=false;
  }catch(e){el('report').hidden=true;showLoadError(e.name==='AbortError'?'자료 응답이 지연되고 있습니다. 최신 화면 다시 열기를 눌러 주세요.':'보고서를 불러오지 못했습니다. 최신 화면 다시 열기를 눌러 주세요.');console.error(e);}finally{el('loading').hidden=true;}
 }
@@ -344,12 +380,17 @@ el('filters').addEventListener('click',e=>{
  if(button&&report)selectCategory(button.dataset.category);
 });
 el('print-button').addEventListener('click',()=>window.print());
-document.querySelectorAll('.brand, .sidebar nav a').forEach(link=>link.addEventListener('click',()=>{
+document.querySelectorAll('.brand, .report-nav a').forEach(link=>link.addEventListener('click',()=>{
  if(!report)return;
  if(link.hash==='#overview')selectCategory('home',false);
  else if(category==='home')selectCategory('macro',false);
  if(link.hash==='#sources')el('sources').querySelector('details').open=true;
- document.querySelectorAll('.sidebar nav a').forEach(item=>item.classList.toggle('active',item.hash===link.hash));
+ document.querySelectorAll('.report-nav a').forEach(item => {
+  const active = item.hash === link.hash;
+  item.classList.toggle('active', active);
+  if (active) item.setAttribute('aria-current', 'location');
+  else item.removeAttribute('aria-current');
+ });
 }));
 el('section-links').addEventListener('click',event=>{
  if(event.target.closest('a')?.hash==='#sources')el('sources').querySelector('details').open=true;
