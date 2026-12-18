@@ -8,7 +8,7 @@ async function fetchJSON(path){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
  try{const response=await fetch(path,{cache:'no-store',signal:controller.signal});if(!response.ok)throw new Error(`HTTP ${response.status}`);return await response.json();}finally{clearTimeout(timer);}
 }
-function showLoadError(message){const box=el('error');box.hidden=false;box.replaceChildren(node('p',message));const link=node('a','최신 화면 다시 열기');const url=new URL(location.href);url.searchParams.set('v','20261218-focus');link.href=url.href;link.className='quiet-button';box.append(link);}
+function showLoadError(message){const box=el('error');box.hidden=false;box.replaceChildren(node('p',message));const link=node('a','최신 화면 다시 열기');const url=new URL(location.href);url.searchParams.set('v','20261218-reading');link.href=url.href;link.className='quiet-button';box.append(link);}
 
 const frequencyNames={monthly:'월간',annual:'연간',quarterly:'분기',snapshot:'확인 시점',decision:'정책 결정'};
 function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
@@ -81,37 +81,53 @@ function renderHeadlineMetrics(metrics) {
  const cards=metrics.map(metric=>{
   const card=node('article',undefined,'headline-metric');
   const period=metricDisplay(metric).period||metric.basis;
-  const reading=node('div',undefined,'headline-metric-reading');
-  reading.append(node('strong',metric.valueText));
-  if(metric.deltaText)reading.append(node('span',metric.deltaText,'headline-metric-change'));
-  card.append(node('h2',metric.title),reading);
+  const label=node('h2',metric.title);
+  label.title=metric.title;
+  const value=node('strong',metric.valueText,'headline-metric-value');
+  value.title=metric.valueText;
+  value.classList.toggle('compound',metric.valueText.length>20);
+  const change=node('span',metric.deltaText||'','headline-metric-change');
+  if(metric.deltaText)change.title=metric.deltaText;
   const context=node('p',undefined,'headline-metric-context');
-  if(period)context.append(node('span',period));
-  if(safeURL(metric.source?.url))context.append(sourceLink(metric.source));
-  if(context.childElementCount)card.append(context);
+  if(period){
+   const basis=node('span',period);
+   basis.title=period;
+   context.append(basis);
+  }
+  if(safeURL(metric.source?.url)){
+   const link=sourceLink(metric.source);
+   link.title=link.textContent;
+   context.append(link);
+  }
+  card.append(label,value,change,context);
   return card;
  });
  strip.replaceChildren(...cards);
- strip.style.setProperty('--headline-columns',cards.length);
- strip.hidden=cards.length===0;
+ strip.scrollLeft=0;
+ strip.hidden=false;
 }
 
 function renderMonthlyBrief(home, metrics){
  const brief=report.sectorBriefs?.[category];
- const headline=home?(metrics.length?'':report.headline):brief?.judgment;
- el('month-brief').hidden=!headline&&!metrics.length;
+ const headline=home&&!metrics.length?report.headline:'';
+ el('month-brief').hidden=!home||(!headline&&!metrics.length);
  el('headline').textContent=headline||'';
  el('headline').hidden=!headline;
+ const sectorHeadline=home?'':brief?.judgment||metrics[0]?.meaning||'';
+ el('sector-headline-text').textContent=sectorHeadline;
+ el('sector-headline').hidden=!sectorHeadline;
+
  const highlights=el('month-highlights');
- highlights.style.setProperty('--brief-columns',metrics.length);
- highlights.replaceChildren(...metrics.map(metric=>{
+ const overviewMetrics=home?metrics:[];
+ highlights.style.setProperty('--brief-columns',overviewMetrics.length);
+ highlights.replaceChildren(...overviewMetrics.map(metric=>{
   const item=node('li');
   item.append(node('strong',metric.title));
   if(metric.meaning)item.append(node('span',metric.meaning));
   if(metric.impact&&metric.impact!==metric.meaning)item.append(node('span',metric.impact));
   return item;
  }));
- highlights.hidden=!metrics.length;
+ highlights.hidden=!overviewMetrics.length;
 
  const details=el('sector-brief');
  details.hidden=home||!brief;

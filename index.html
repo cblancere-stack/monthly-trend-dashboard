@@ -7,14 +7,14 @@
   <meta name="color-scheme" content="light"><title>월간 동향 대시보드</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="assets/style.css?v=20261218-focus">
-  <script src="assets/app.js?v=20261218-focus" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=20261218-reading">
+  <script src="assets/app.js?v=20261218-reading" defer></script>
   <script>
   window.addEventListener('error',function(event){
     if(event.target&&event.target.tagName==='SCRIPT'||event.filename&&event.filename.indexOf('/assets/app.js')!==-1){
       var box=document.getElementById('error'),loading=document.getElementById('loading');
       if(loading)loading.hidden=true;
-      if(box){box.hidden=false;box.textContent='화면 파일을 불러오지 못했습니다. 아래 최신 화면 열기를 눌러 주세요.';var a=document.createElement('a');a.href='?v=20261218-focus';a.textContent='최신 화면 열기';a.style.display='block';box.appendChild(a);}
+      if(box){box.hidden=false;box.textContent='화면 파일을 불러오지 못했습니다. 아래 최신 화면 열기를 눌러 주세요.';var a=document.createElement('a');a.href='?v=20261218-reading';a.textContent='최신 화면 열기';a.style.display='block';box.appendChild(a);}
     }
   },true);
   </script>
@@ -43,10 +43,10 @@
     <div id="loading" role="status">보고서를 불러오는 중입니다.<small style="display:block;margin-top:12px;font-size:12px">처음 접속하면 자료를 내려받는 데 잠시 걸릴 수 있습니다.</small></div><noscript><p role="alert">이 대시보드는 JavaScript가 필요합니다. 브라우저에서 JavaScript를 허용해 주세요.</p></noscript>
     <div id="error" role="alert" hidden></div>
     <div id="report" class="report-layout" hidden>
-      <aside class="sector-sidebar" aria-labelledby="sector-nav-title">
+      <nav class="sector-sidebar" aria-labelledby="sector-nav-title">
         <h2 id="sector-nav-title">산업분야</h2>
         <div role="group" aria-label="분야 선택" id="filters"></div>
-      </aside>
+      </nav>
       <div class="report-content">
       <section class="hero">
         <div class="hero-row"><h1 id="report-title"></h1></div>
@@ -57,6 +57,7 @@
             <ul id="month-highlights"></ul>
           </div>
         </div>
+        <p id="sector-headline" class="sector-headline" hidden><strong>핵심</strong> <span id="sector-headline-text"></span></p>
       </section>
       <section id="sector-home" aria-label="분야별 요약"><div id="sector-home-grid" class="sector-home-grid"></div></section>
       <details id="sector-brief" hidden>
