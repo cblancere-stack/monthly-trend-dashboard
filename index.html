@@ -7,14 +7,14 @@
   <meta name="color-scheme" content="light"><title>월간 동향 대시보드</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="assets/style.css?v=20261218-reading">
-  <script src="assets/app.js?v=20261218-reading" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=20261218-briefline">
+  <script src="assets/app.js?v=20261218-briefline" defer></script>
   <script>
   window.addEventListener('error',function(event){
     if(event.target&&event.target.tagName==='SCRIPT'||event.filename&&event.filename.indexOf('/assets/app.js')!==-1){
       var box=document.getElementById('error'),loading=document.getElementById('loading');
       if(loading)loading.hidden=true;
-      if(box){box.hidden=false;box.textContent='화면 파일을 불러오지 못했습니다. 아래 최신 화면 열기를 눌러 주세요.';var a=document.createElement('a');a.href='?v=20261218-reading';a.textContent='최신 화면 열기';a.style.display='block';box.appendChild(a);}
+      if(box){box.hidden=false;box.textContent='화면 파일을 불러오지 못했습니다. 아래 최신 화면 열기를 눌러 주세요.';var a=document.createElement('a');a.href='?v=20261218-briefline';a.textContent='최신 화면 열기';a.style.display='block';box.appendChild(a);}
     }
   },true);
   </script>
@@ -43,13 +43,32 @@
     <div id="loading" role="status">보고서를 불러오는 중입니다.<small style="display:block;margin-top:12px;font-size:12px">처음 접속하면 자료를 내려받는 데 잠시 걸릴 수 있습니다.</small></div><noscript><p role="alert">이 대시보드는 JavaScript가 필요합니다. 브라우저에서 JavaScript를 허용해 주세요.</p></noscript>
     <div id="error" role="alert" hidden></div>
     <div id="report" class="report-layout" hidden>
-      <nav class="sector-sidebar" aria-labelledby="sector-nav-title">
-        <h2 id="sector-nav-title">산업분야</h2>
-        <div role="group" aria-label="분야 선택" id="filters"></div>
-      </nav>
+      <aside class="report-sidebar">
+        <nav class="sector-sidebar" aria-labelledby="sector-nav-title">
+          <h2 id="sector-nav-title">산업분야</h2>
+          <div role="group" aria-label="분야 선택" id="filters"></div>
+        </nav>
+        <nav class="section-sidebar" id="section-links" aria-labelledby="section-nav-title" hidden>
+          <h2 id="section-nav-title">분야 내 바로가기</h2>
+          <div class="section-nav-items">
+            <a href="#indicators">지표 상세</a>
+            <a href="#briefing">주요 뉴스·현안</a>
+            <a href="#provided-policy">정부정책</a>
+            <a href="#supplement-section">심화 분석</a>
+            <a href="#calendar-section">다음 달 주요 일정</a>
+            <a href="#sources">자료 출처</a>
+          </div>
+        </nav>
+      </aside>
       <div class="report-content">
       <section class="hero">
-        <div class="hero-row"><h1 id="report-title"></h1></div>
+        <div class="hero-row">
+          <h1 id="report-title"></h1>
+          <p id="sector-headline" class="sector-headline" hidden>
+            <span id="sector-headline-text"></span>
+            <span id="sector-headline-values" class="sector-headline-values"></span>
+          </p>
+        </div>
         <div class="summary" id="month-brief">
           <h2 class="summary-label">이달의 핵심</h2>
           <div class="summary-body">
@@ -57,16 +76,12 @@
             <ul id="month-highlights"></ul>
           </div>
         </div>
-        <p id="sector-headline" class="sector-headline" hidden><strong>핵심</strong> <span id="sector-headline-text"></span></p>
       </section>
       <section id="sector-home" aria-label="분야별 요약"><div id="sector-home-grid" class="sector-home-grid"></div></section>
       <details id="sector-brief" hidden>
         <summary>판단 근거와 다음 확인 사항</summary>
         <dl id="sector-brief-body" class="sector-brief-body"></dl>
       </details>
-      <div class="section-links" id="section-links" role="group" aria-label="이 분야의 상세 항목" hidden>
-        <a href="#indicators">지표 상세</a><a href="#briefing">주요 뉴스·현안</a><a href="#provided-policy">정부정책</a><a href="#supplement-section">심화 분석</a><a href="#calendar-section">다음 달 주요 일정</a><a href="#sources">자료 출처</a>
-      </div>
       <section id="indicators"><div class="section-heading"><div><h2>지표 상세</h2></div></div><div class="notice" id="metric-notice"></div><div id="metric-grid" class="metric-grid"></div><div id="pending-panel" class="pending-panel" hidden><h3>원자료 연결 현황</h3><div id="pending-list"></div></div></section>
       <section id="briefing"><div class="section-heading"><div><h2>주요 뉴스·현안</h2></div></div><div id="news-grid" class="news-grid"></div></section>
       <div id="provided-extra" hidden>

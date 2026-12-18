@@ -8,7 +8,7 @@ async function fetchJSON(path){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
  try{const response=await fetch(path,{cache:'no-store',signal:controller.signal});if(!response.ok)throw new Error(`HTTP ${response.status}`);return await response.json();}finally{clearTimeout(timer);}
 }
-function showLoadError(message){const box=el('error');box.hidden=false;box.replaceChildren(node('p',message));const link=node('a','최신 화면 다시 열기');const url=new URL(location.href);url.searchParams.set('v','20261218-reading');link.href=url.href;link.className='quiet-button';box.append(link);}
+function showLoadError(message){const box=el('error');box.hidden=false;box.replaceChildren(node('p',message));const link=node('a','최신 화면 다시 열기');const url=new URL(location.href);url.searchParams.set('v','20261218-briefline');link.href=url.href;link.className='quiet-button';box.append(link);}
 
 const frequencyNames={monthly:'월간',annual:'연간',quarterly:'분기',snapshot:'확인 시점',decision:'정책 결정'};
 function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
@@ -39,7 +39,7 @@ function deltaInfo(m){
 }
 const overviewGroups=[{title:'경제·사회·규제·정치',categories:['macro']},{title:'부동산',categories:['realestate']},{title:'자동차·항공·우주·방산',categories:['mobility','defense']},{title:'AI·휴머노이드·로보틱스',categories:['ai','robotics']},{title:'2차전지·에너지·ESG',categories:['battery','energy']}];
 function setActiveReportLink(hash) {
- for(const item of document.querySelectorAll('.report-nav a')){
+ for(const item of document.querySelectorAll('.report-nav a, #section-links a')){
   const active=item.hash===hash;
   item.classList.toggle('active',active);
   if(active)item.setAttribute('aria-current','location');
@@ -107,15 +107,42 @@ function renderHeadlineMetrics(metrics) {
  strip.hidden=false;
 }
 
+const sectorHeadlineMetrics={
+ macro:[['provided-m-4-1','수출'],['provided-m-4-6','']],
+ realestate:[['provided-m-5-11','매매'],['provided-m-5-13','전세']],
+ mobility:[['provided-m-6-15','수출'],['provided-m-6-17','중국 NEV']],
+ defense:[['provided-m-6-22','수주잔고'],['provided-m-6-20','우주항공청 예산']],
+ ai:[['provided-m-7-27','AA 과제 비용']],
+ robotics:[['provided-m-7-24','ROBO']],
+ battery:[['provided-m-8-30','이차전지'],['provided-m-8-29','양극재']],
+ energy:[['provided-m-8-33','도매전력'],['provided-m-8-31','두바이유']],
+};
+
+function renderSectorHeadline(home, metrics, brief){
+ const title=home?'':brief?.inlineJudgment||brief?.judgment||metrics[0]?.meaning||'';
+ el('sector-headline-text').textContent=title;
+ el('sector-headline').hidden=!title;
+ const values=el('sector-headline-values');
+ values.replaceChildren();
+ if(!title)return;
+ const byId=new Map(metrics.map(metric=>[metric.id,metric]));
+ for(const [id,label] of sectorHeadlineMetrics[category]||[]){
+  const metric=byId.get(id);
+  if(!metric)continue;
+  const period=metric.period&&!metric.period.startsWith(report.month)?periodLabel(metric.period):'';
+  const item=node('span',undefined,'sector-headline-value');
+  item.append(node('span',[period,label].filter(Boolean).join(' ')),node('strong',metric.valueText));
+  values.append(item);
+ }
+}
+
 function renderMonthlyBrief(home, metrics){
  const brief=report.sectorBriefs?.[category];
  const headline=home&&!metrics.length?report.headline:'';
  el('month-brief').hidden=!home||(!headline&&!metrics.length);
  el('headline').textContent=headline||'';
  el('headline').hidden=!headline;
- const sectorHeadline=home?'':brief?.judgment||metrics[0]?.meaning||'';
- el('sector-headline-text').textContent=sectorHeadline;
- el('sector-headline').hidden=!sectorHeadline;
+ renderSectorHeadline(home,metrics,brief);
 
  const highlights=el('month-highlights');
  const overviewMetrics=home?metrics:[];
@@ -451,6 +478,9 @@ document.querySelectorAll('.brand, .report-nav a').forEach(link=>link.addEventLi
  setActiveReportLink(link.hash);
 }));
 el('section-links').addEventListener('click',event=>{
- if(event.target.closest('a')?.hash==='#sources')el('sources').querySelector('details').open=true;
+ const link=event.target.closest('a');
+ if(!link)return;
+ setActiveReportLink(link.hash);
+ if(link.hash==='#sources')el('sources').querySelector('details').open=true;
 });
 init();
