@@ -139,27 +139,10 @@ function renderSectorHeadline(home, metrics, brief){
 
 function renderMonthlyBrief(home, metrics){
  const brief=report.sectorBriefs?.[category];
- const headline=home?(report.overviewJudgment||(!metrics.length?report.headline:'')):'';
- el('month-brief').hidden=!home||(!headline&&!metrics.length);
+ const headline=home?(report.overviewJudgment||report.headline):'';
+ el('month-brief').hidden=!headline;
  el('headline').textContent=headline||'';
- el('headline').hidden=!headline;
  renderSectorHeadline(home,metrics,brief);
-
- const highlights=el('month-highlights');
- const overviewMetrics=home?metrics:[];
- const notesById=new Map((report.overviewHighlights||[]).map(note=>[note.metricId,note]));
- highlights.replaceChildren(...overviewMetrics.map(metric=>{
-  const item=node('li');
-  const note=notesById.get(metric.id);
-  const share=componentShareText(metric);
-  item.append(node('strong',metric.title));
-  if(note?.interpretation||metric.meaning)item.append(node('span',note?.interpretation||metric.meaning));
-  if(share)item.append(node('span',share,'overview-evidence'));
-  if(note?.watch)item.append(node('span','추적할 점 · '+note.watch,'overview-watch'));
-  else if(metric.impact&&metric.impact!==metric.meaning)item.append(node('span',metric.impact));
-  return item;
- }));
- highlights.hidden=!overviewMetrics.length;
 
  const details=el('sector-brief');
  details.hidden=home||!brief;

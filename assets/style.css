@@ -177,13 +177,6 @@ h1{font-size:30px;letter-spacing:-1.2px}
 .hero{padding-top:18px}
 .hero-row{margin:7px 0 16px;gap:12px}
 .hero-row 
-#month-brief{align-items:flex-start;padding:15px 20px;gap:16px}
-#month-brief .summary-label{margin:2px 0 0;padding-right:16px;line-height:1.65}
-.summary-body{min-width:0;flex:1}
-#month-brief #headline{font-size:17px;line-height:1.5;margin:0}
-#month-highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;list-style:none;margin:11px 0 0;padding:10px 0 0;border-top:1px solid #ffffff40}
-#month-highlights li{font-size:13px;line-height:1.55;color:#fff}
-#month-highlights strong{display:block;margin-bottom:2px;color:#d8e8ff;font-size:11px}
 .filter-row{margin:17px 0 13px}
 .sector-summary-stats small{display:block;margin-top:2px;color:var(--muted);font-size:11px;line-height:1.4}
 #sector-brief{background:#fff;border:1px solid var(--border);border-top:3px solid var(--teal);border-radius:5px;padding:12px 15px;margin-bottom:12px}
@@ -211,14 +204,7 @@ h1{font-size:30px;letter-spacing:-1.2px}
 .calendar-table td:nth-child(2){min-width:125px}
 @media(max-width:780px){
   
-  #month-brief{gap:6px;padding:12px 14px}
-  #month-brief .summary-label{padding:0}
-  #month-highlights,.sector-brief-body{grid-template-columns:1fr}
-  #month-highlights strong{display:inline;margin-right:7px}
-}
-@media print{
-  #month-brief{background:var(--teal)!important;color:#fff!important}
-  #month-brief .summary-label,#month-brief #headline{color:#fff!important}
+  .sector-brief-body{grid-template-columns:1fr}
 }
 
 /* Keep each observation next to its value and let longer captions wrap. */
@@ -360,8 +346,6 @@ body:has(#section-links:not([hidden])) .report-nav a:not([href="#overview"]) { d
 .hero { padding-top: 11px; }
 .hero-row { margin: 0 0 9px; }
 h1 { font-size: clamp(22px, 2vw, 28px); font-weight: 740; letter-spacing: -.035em; line-height: 1.3; }
-#month-brief { border-radius: 8px; }
-#month-brief .summary-label { border-color: #aac1d579; }
 
 .report-layout {
   display: grid;
@@ -470,25 +454,21 @@ h1 { font-size: clamp(22px, 2vw, 28px); font-weight: 740; letter-spacing: -.035e
 }
 .sector-headline-value span:empty { display: none; }
 .sector-headline-value strong { font-weight: 770; font-variant-numeric: tabular-nums; }
-#month-brief { display: block; margin-bottom: 14px; }
-#month-brief .summary-label { margin: 0 0 5px; padding: 0; border: 0; }
-#month-highlights {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 22px;
-  margin: 0;
-  padding: 0;
-  border: 0;
+.month-takeaway {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+  margin: 0 0 14px;
+  padding: 12px 15px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--muted);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
 }
-#headline:not([hidden]) + #month-highlights {
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px solid #ffffff40;
-}
-#month-highlights strong { display: block; margin: 0 0 3px; font-size: 14px; }
-#month-highlights span { display: block; }
-#month-highlights span + span { margin-top: 3px; color: #d8e8ff; }
-#month-highlights .overview-evidence { font-variant-numeric: tabular-nums; font-weight: 700; }
-#month-highlights .overview-watch { color: #dceaf7; }
+.month-takeaway h2 { margin: 0; font-size: 13px; font-weight: 720; }
+.month-takeaway p { flex: 1 1 20em; margin: 0; font-size: 16px; font-weight: 660; line-height: 1.5; }
 #sector-brief { margin: 4px 0 0; padding: 0; border: 0; background: transparent; }
 #sector-brief > summary { color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 620; }
 #sector-brief .sector-brief-body { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 8px; }
@@ -547,7 +527,6 @@ h1 { font-size: clamp(22px, 2vw, 28px); font-weight: 740; letter-spacing: -.035e
   #filters button[data-category="home"] { margin-bottom: 0; }
   #filters button.selected { box-shadow: inset 0 -2px var(--teal); }
   .report-content .hero { padding-top: 0; }
-  #month-highlights { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .metric-grid, .metric-grid[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
