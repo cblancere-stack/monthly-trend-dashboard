@@ -437,17 +437,20 @@ h1 { font-size: clamp(22px, 2vw, 28px); font-weight: 740; letter-spacing: -.035e
   justify-content: flex-start;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 5px 13px;
+  gap: 5px 10px;
+}
+.sector-heading-context {
+  flex: 1 1 20rem;
+  min-width: 0;
+  padding-left: 10px;
+  border-left: 1px solid var(--border);
 }
 .sector-headline {
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 5px 11px;
-  min-width: 0;
   margin: 0;
-  padding-left: 12px;
-  border-left: 1px solid var(--border);
   color: var(--ink);
   font-size: clamp(15px, 1.32vw, 18px);
   font-weight: 690;
@@ -484,9 +487,9 @@ h1 { font-size: clamp(22px, 2vw, 28px); font-weight: 740; letter-spacing: -.035e
 #month-highlights strong { display: block; margin: 0 0 2px; font-size: 13px; }
 #month-highlights span { display: block; }
 #month-highlights span + span { color: #d8e8ff; }
-#sector-brief { margin: 0 0 10px; padding: 0; border: 0; background: transparent; }
+#sector-brief { margin: 4px 0 0; padding: 0; border: 0; background: transparent; }
 #sector-brief > summary { color: var(--muted); cursor: pointer; font-size: 12px; font-weight: 620; }
-#sector-brief .sector-brief-body { margin-top: 8px; }
+#sector-brief .sector-brief-body { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 8px; }
 .sector-summary-card, .news-card, .metric-card {
   border: 1px solid var(--border);
   border-radius: 9px;
@@ -536,7 +539,8 @@ h1 { font-size: clamp(22px, 2vw, 28px); font-weight: 740; letter-spacing: -.035e
   .sector-sidebar h2, .section-sidebar h2 { padding: 7px 11px; }
   .section-nav-items { display: flex; overflow-x: auto; scrollbar-width: thin; }
   .section-nav-items a { flex: none; padding: 7px 10px; }
-  .sector-headline { padding-left: 0; border-left: 0; }
+  .sector-heading-context { padding-left: 0; border-left: 0; }
+  #sector-brief .sector-brief-body { grid-template-columns: 1fr; }
   #filters { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
   #filters button { flex: none; min-height: 40px; }
   #filters button[data-category="home"] { margin-bottom: 0; }

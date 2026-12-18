@@ -122,6 +122,7 @@ function renderSectorHeadline(home, metrics, brief){
  const title=home?'':brief?.inlineJudgment||brief?.judgment||metrics[0]?.meaning||'';
  el('sector-headline-text').textContent=title;
  el('sector-headline').hidden=!title;
+ el('sector-heading-context').hidden=home||(!title&&!brief);
  const values=el('sector-headline-values');
  values.replaceChildren();
  if(!title)return;
